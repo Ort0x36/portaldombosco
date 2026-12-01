@@ -152,7 +152,7 @@ var P = (function () {
     if (c) setConta(c.id); else { perfil = p; gravarLS(KP, p); P.perfil = p; }
   }
 
-  var TELAS = {}, depois = [];
+  var TELAS = {}, depois = [], trocouSec = false;
   function render() {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
     document.documentElement.classList.remove("gaveta-on");
@@ -178,12 +178,12 @@ var P = (function () {
     }
     if (r.mod == "chegou" && TELAS.chegou) {  // ponte: pedido que chegou do Portal do Aluno e da Família
       var dest = TELAS.chegou(r);
-      if (pode("pedidos") != "Total") setPerfil("secretaria");
+      if (pode("pedidos") != "Total") { setPerfil("secretaria"); trocouSec = true; }
       history.replaceState(null, "", dest); r = rota();
     }
     var mod = r.mod == "turmas" ? "alunos" : r.mod;
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
-    if (r.q.lead && mod == "matriculas" && !pode("matriculas")) setPerfil("secretaria"); // pedido vindo do site abre sempre na secretaria
+    if (r.q.lead && mod == "matriculas" && (!pode("matriculas") || !conta)) { if (perfil != "secretaria" || !conta) trocouSec = true; setPerfil("secretaria"); } // pedido vindo do site abre sempre na secretaria
     ent.hidden = true; app.hidden = false; body.classList.toggle("perfil-portaria", perfil == "portaria"); body.classList.add("com-perfil"); body.classList.remove("sem-perfil"); body.classList.remove("tela-login");
     montarMenu(); atualizarAcoes();
     var html;
@@ -193,6 +193,9 @@ var P = (function () {
     var chave = location.hash.split("?")[0].replace(/\/lead\/.*$/, ""), nova = chave != ultimaRota; ultimaRota = chave;
     if (!nova && location.hash != ultimoHash) manterRolagem = true;  // abrir ou fechar a gaveta do funil não volta a página para o topo
     ultimoHash = location.hash;
+    // decisão 9: a prévia avisa quando entrou como Secretaria para mostrar onde o pedido chega
+    if (trocouSec && DECISOES.avisoTrocaSecretaria && typeof DS != "undefined") html = DS.alerta({ tom: "info", titulo: "Prévia: entrando como Secretaria para mostrar onde o pedido chega", texto: "Na versão real, cada pessoa entra com a própria conta; o pedido aparece para a secretaria." }) + html;
+    trocouSec = false;
     app.innerHTML = '<div class="vista' + (reduz || !nova ? "" : " entra") + '">' + html + "</div>";
     var h1 = app.querySelector("h1"); document.title = (h1 ? h1.textContent + " | " : "") + "Portal Dom Bosco";
     if (!manterRolagem) scrollTo({ top: 0, behavior: "instant" });
@@ -301,6 +304,7 @@ var P = (function () {
   // ---------- ações (cliques com data-acao, formulários com data-form) ----------
   var ACOES = {}, FORMS = {};
   function iniciar() {
+    try { if (sessionStorage.getItem("pdb-restaurou")) { sessionStorage.removeItem("pdb-restaurou"); setTimeout(function () { toast("Prévia restaurada: os dados fictícios voltaram ao começo."); }, 300); } } catch (e) { }
     abertura();
     var hr = +agora().slice(0, 2), sd = document.getElementById("saud");
     if (sd) sd.textContent = (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", equipe do Dom Bosco";
@@ -327,7 +331,12 @@ var P = (function () {
     ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
     ACOES.sair = function () { if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
     marcarTema(); corBarra();
-    ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: os dados fictícios voltaram ao começo."); if (rota().mod) rerender(false); else montarMenu(); };
+    // Restaurar: volta exatamente ao estado inicial da demonstração (dados, contas e telas); recarrega para limpar o que ficou na memória
+    ACOES.restaurar = function () {
+      restaurar(); try { sessionStorage.setItem("pdb-restaurou", "1"); sessionStorage.setItem("pdb-intro", "1"); } catch (e) { }
+      var c = conta && contaAtiva(contaPor(conta.id)) ? conta : null; if (!c) { gravarLS(KC, null); gravarLS(KP, null); }
+      location.hash = c ? "#/" + PERFIS[c.papel].home : "#/"; location.reload();
+    };
     ACOES.wa = function () { toast(PREVIA_WA); log("Preparou uma mensagem para a família no WhatsApp"); salvar(); };
     ACOES.copiar = function (b) {
       var t = b.closest("[data-msg]"), txt = t ? t.querySelector(".msg").textContent : "";

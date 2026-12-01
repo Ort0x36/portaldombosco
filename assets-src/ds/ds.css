@@ -182,13 +182,13 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
 @media (max-width:759px){
  .ds-tabela,.ds-tabela tbody{display:block}
  .ds-tabela thead{display:none}
- .ds-tabela tr{display:grid;gap:4px;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);margin-bottom:var(--s2);min-height:var(--alt-bt)}
+ .ds-tabela tr{display:grid;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);margin-bottom:var(--s2);min-height:var(--alt-bt)}
  .ds-tabela td{display:block;padding:0;border:0}
  .ds-tabela td.ds-td-fora{display:none}
- .ds-tabela td.ds-td-p{font-weight:700;font-size:17px}
+ .ds-tabela td.ds-td-p{font-weight:700;font-size:16px;line-height:1.35}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}
- .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:6px}}
+ .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}}
 
 /* ---------- 2.15 toast ---------- */
 .ds-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;display:flex;align-items:center;gap:var(--s3);max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:var(--r-lg);background:var(--deep);color:var(--on-deep);box-shadow:var(--sh-alta);font:600 var(--fs-corpo)/1.4 var(--f-tx);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s}

@@ -74,7 +74,9 @@
     var venc = s.pedidos.filter(vencendo), ausHoje = s.ausencias.filter(function (a) { return a.data <= HOJE && a.ate >= HOJE; }), desc = s.aulas.filter(function (a) { return !a.cobre; });
     // EQ3: cada número abre a lista filtrada pelo mesmo critério que contou; sem lista com esse filtro, o número vira texto
     function kpi(v, r, sub, href, cls) { var tag = href ? "a" : "div"; return "<" + tag + ' class="kpi ' + (cls || "") + (href ? "" : " kpi-tx") + '"' + (href ? ' href="' + href + '"' : "") + '><span class="v" data-conta="' + v + '">' + v + '</span><span class="r">' + r + "</span><small>" + sub + "</small></" + tag + ">"; }
-    var h = ph("Direção · " + fdl(HOJE), "Painel do dia", "O que está acontecendo na escola agora, com os números de matrícula e rematrícula de 2027.");
+    var h = ph("Painel · " + fdl(HOJE), "Painel do dia", "O que está acontecendo na escola agora, com os números de matrícula e rematrícula de 2027.");
+    // decisão 5: o que a direção decide fica no topo; o que é de outros setores vai para "Acompanhar a equipe", só leitura
+    if (DECISOES.painelDirecaoSeparado) h += '<section class="cx pv-dir"><h2>Precisa de você hoje</h2><ul class="lista">' + atencao("dir") + "</ul></section>";
     h += '<section class="kpis k7" aria-label="Hoje na escola">' +
       kpi(tot - faltas - saidas, "Presentes (estimativa)", "de " + tot + " alunos, menos faltas avisadas e saídas", "", "ok") +
       kpi(s.atrasos.length, "Atrasos hoje", tarde ? tarde + " no turno da tarde" : "todos no turno da manhã", "#/portaria/hoje?f=atraso", s.atrasos.length > 6 ? "al" : "") +
@@ -105,23 +107,24 @@
       '<div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + rc["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + rc["Pendente"] + '</b></span><span><i style="background:var(--marinho)"></i>Não voltam: <b>' + rc["Não volta"] + "</b></span></div>" +
       '<p class="nota" style="margin-top:12px">' + Math.round(rc["Confirmada"] / rt * 100) + "% dos " + rt + " alunos que seguem em 2027 já confirmaram. Os concluintes do médio e do pré-vestibular ficam de fora da conta.</p></section>" +
       '<section class="cx"><div class="cx-h"><h2>Avisos de segurança</h2><a href="#/config/regras-acesso">Regras de acesso</a></div><ul class="lista">' + U.avisosSeg(4) + "</ul></section></div>" +
-      '<section class="cx"><h2>Precisa de você hoje</h2><ul class="lista">' + atencao() + "</ul></section></div>";
+      (DECISOES.painelDirecaoSeparado ? '<section class="cx"><h2>Acompanhar a equipe</h2><p class="nota" style="margin-bottom:8px">Pendências da secretaria e da coordenação. Quem resolve é cada setor; aqui é só para acompanhar.</p><ul class="lista">' + atencao("equipe") + "</ul></section></div>" : '<section class="cx"><h2>Precisa de você hoje</h2><ul class="lista">' + atencao() + "</ul></section></div>");
     h += '<section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>";
     return h;
   };
-  function atencao() {
-    var s = S(), L = [];
+  function atencao(quem) {
+    var s = S(), L = [], DIR = {};
     var desc = s.aulas.filter(function (a) { return !a.cobre; }).length; if (desc) L.push(["pe", "alerta", P.plural(desc, "aula sem professor", "aulas sem professor") + " hoje", "Escolha quem cobre cada aula.", "#/funcionarios/substituicoes"]);
     var v = s.pedidos.filter(vencendo).length; if (v) L.push(["al", "pedidos", P.plural(v, "pedido vencendo", "pedidos vencendo"), "Declarações e pedidos com prazo até amanhã ou vencido.", "#/pedidos?f=vencendo"]);
     var au = s.pedidos.filter(function (p) { return p.tipo == "Inclusão de autorizado" && p.status == "Aguardando aprovação"; }).length; if (au) L.push(["al", "alunos", P.plural(au, "autorizado de busca para aprovar", "autorizados de busca para aprovar"), "Pedidos feitos pelas famílias no portal.", "#/pedidos?f=autorizados"]);
-    var dv = docsEquipe().filter(function (x) { return x.s == "Vencido"; }).length; if (dv) L.push(["al", "funcionarios", P.plural(dv, "documento da equipe vencido", "documentos da equipe vencidos"), "Primeiros socorros (Lei Lucas) e ASO.", "#/funcionarios/documentos"]);
+    var dv = docsEquipe().filter(function (x) { return x.s == "Vencido"; }).length; if (dv) DIR[L.length] = 1; if (dv) L.push(["al", "funcionarios", P.plural(dv, "documento da equipe vencido", "documentos da equipe vencidos"), "Primeiros socorros (Lei Lucas) e ASO.", "#/funcionarios/documentos"]);
     var lp = s.leads.filter(function (l) { return l.etapa != "Matriculado" && l.data < HOJE; }).length; if (lp) L.push(["al", "matriculas", P.plural(lp, "família de matrícula sem retorno", "famílias de matrícula sem retorno"), "O próximo passo passou da data.", "#/matriculas"]);
     var g = s.ocorrencias.filter(function (o) { return o.grav == "Grave" && o.status != "Encerrada"; }).length; if (g) L.push(["pe", "ocorrencias", P.plural(g, "ocorrência grave em aberto", "ocorrências graves em aberto"), "Acompanhamento da coordenação.", "#/ocorrencias"]);
     var nf = B.A.filter(function (a) { return a.faltas >= LIM_FALTAS; }).length; if (nf) L.push(["al", "alunos", P.plural(nf, "aluno com faltas acima de 30% do permitido", "alunos com faltas acima de 30% do permitido"), "Conversar com a família e avaliar a comunicação ao Conselho Tutelar.", "#/alunos?f=faltas"]);
-    var ct = s.ocorrencias.filter(function (o) { return (o.tipo == "Violência" || o.tipo == "Automutilação ou risco à vida") && !o.ct; }).length; if (ct) L.push(["pe", "ocorrencias", P.plural(ct, "ocorrência para avaliar comunicação ao Conselho Tutelar", "ocorrências para avaliar comunicação ao Conselho Tutelar"), "Violência ou automutilação.", "#/ocorrencias"]);
-    if (P.U.primeirosSocorros) P.U.primeirosSocorros().forEach(function (p) { if (p.ok < p.meta) L.push(["al", "funcionarios", "Primeiros socorros no turno da " + p.tu.toLowerCase() + ": " + p.ok + " de " + p.tot, "A Lei SP 15.661/2015 pede um terço por turno.", "#/funcionarios/documentos"]); });
-    if (U.alertasMetas) U.alertasMetas().forEach(function (x) { L.push(x); });
-    if (!L.length) return '<li><div class="t">Tudo em dia.</div></li>';
+    var ct = s.ocorrencias.filter(function (o) { return (o.tipo == "Violência" || o.tipo == "Automutilação ou risco à vida") && !o.ct; }).length; if (ct) DIR[L.length] = 1; if (ct) L.push(["pe", "ocorrencias", P.plural(ct, "ocorrência para avaliar comunicação ao Conselho Tutelar", "ocorrências para avaliar comunicação ao Conselho Tutelar"), "Violência ou automutilação.", "#/ocorrencias"]);
+    if (P.U.primeirosSocorros) P.U.primeirosSocorros().forEach(function (p) { if (p.ok < p.meta) DIR[L.length] = 1; if (p.ok < p.meta) L.push(["al", "funcionarios", "Primeiros socorros no turno da " + p.tu.toLowerCase() + ": " + p.ok + " de " + p.tot, "A Lei SP 15.661/2015 pede um terço por turno.", "#/funcionarios/documentos"]); });
+    if (U.alertasMetas) U.alertasMetas().forEach(function (x) { DIR[L.length] = 1; L.push(x); });
+    if (quem) L = L.filter(function (x, i) { return quem == "dir" ? DIR[i] : !DIR[i]; });
+    if (!L.length) return '<li><div class="t">' + (quem == "dir" ? "Nada esperando uma decisão da direção agora." : "Tudo em dia.") + "</div></li>";
     return L.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic(x[1]) + '</span><div><a class="t" href="' + x[4] + '" style="text-decoration:none;color:inherit">' + x[2] + '</a><div class="d">' + x[3] + "</div></div></li>"; }).join("");
   }
   function feed(n, filtro, excluir) {
@@ -373,6 +376,10 @@
     if (r.seg[0] == "turmas") return r.seg[1] && P.turma(r.seg[1]) ? telaTurma(P.turma(r.seg[1])) : telaTurmas();
     if (r.seg[0] == "busca-ativa") return telaBusca();
     if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarAluno) return T.desativarAluno(P.aluno(r.seg[0]));
+    if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "financeiro") {  // decisão 6: o endereço do financeiro também respeita o perfil
+      if (!veFin()) return DS.cabecalho({ area: "Alunos e turmas", titulo: "Financeiro do aluno", trilha: [{ rotulo: "Alunos e turmas", href: "#/alunos" }, { rotulo: P.aluno(r.seg[0]).nome, href: "#/alunos/" + r.seg[0] }, { rotulo: "Financeiro" }] }) + DS.vazio({ tom: "bloqueio", titulo: "O financeiro fica com a direção e a secretaria", texto: "A coordenação vê a vida escolar do aluno, mas não a situação das mensalidades.", acao: DS.botao({ rotulo: "Voltar para a ficha", tipo: "secundario", href: "#/alunos/" + r.seg[0] }) });
+      V.fichaId = r.seg[0]; V.fichaAba = "financeiro"; history.replaceState(null, "", "#/alunos/" + r.seg[0]);
+    }
     if (r.seg[0] && P.aluno(r.seg[0])) return ficha(P.aluno(r.seg[0]));
     V.alN = V.alN || 40;
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
@@ -438,16 +445,18 @@
     return L;
   }
   P.U.atencaoAluno = atencaoAluno;
+  function veFin() { return !DECISOES.financeiroSoDirSec || P.perfil == "direcao" || P.perfil == "secretaria"; }
   function ficha(a) {
     var s = S(), t = P.turmaDe(a), pode = P.total("alunos"), rm = s.rematr[a.id], at = atencaoAluno(a);
     if (V.fichaId != a.id) { V.fichaId = a.id; V.fichaAba = "visao"; P.log("Abriu a ficha de um aluno"); P.salvar(); }
+    if (V.fichaAba == "financeiro" && !veFin()) V.fichaAba = "visao";
     var ab = V.fichaAba || "visao", resp = P.respPrincipal(a), fin = a.resp.filter(function (r) { return r.fin; })[0] || a.resp[0];
     var ocAb = s.ocorrencias.filter(function (o) { return o.alunos.indexOf(a.id) > -1 && o.status != "Encerrada"; }).length;
     var h = '<a class="lk" href="#/alunos">Voltar para a lista</a>';
     h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
     if (T.alunoStatus) h += T.alunoStatus(a);
-    h += '<div class="kpis"><div class="kpi ' + (a.faltas >= LIM_FALTAS ? "pe" : "ok") + '"><span class="v">' + String(Math.round((100 - a.faltas) * 10) / 10).replace(".", ",") + '%</span><span class="r">Frequência</span><small>' + String(a.faltas).replace(".", ",") + '% de faltas no ano</small></div><div class="kpi ' + ((s.atrasosMes[a.id] || 0) >= 3 ? "al" : "") + '"><span class="v">' + (s.atrasosMes[a.id] || 0) + '</span><span class="r">Atrasos no mês</span><small>registrados pela portaria</small></div><div class="kpi ' + (ocAb ? "al" : "") + '"><span class="v">' + ocAb + '</span><span class="r">Ocorrências abertas</span><small>coordenação</small></div><div class="kpi"><span class="v" style="font-size:30px">Em dia</span><span class="r">Financeiro</span><small>na educbank (exemplo)</small></div></div>';
-    h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"], ["financeiro", "Financeiro"]].map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
+    h += '<div class="kpis"><div class="kpi ' + (a.faltas >= LIM_FALTAS ? "pe" : "ok") + '"><span class="v">' + String(Math.round((100 - a.faltas) * 10) / 10).replace(".", ",") + '%</span><span class="r">Frequência</span><small>' + String(a.faltas).replace(".", ",") + '% de faltas no ano</small></div><div class="kpi ' + ((s.atrasosMes[a.id] || 0) >= 3 ? "al" : "") + '"><span class="v">' + (s.atrasosMes[a.id] || 0) + '</span><span class="r">Atrasos no mês</span><small>registrados pela portaria</small></div><div class="kpi ' + (ocAb ? "al" : "") + '"><span class="v">' + ocAb + '</span><span class="r">Ocorrências abertas</span><small>coordenação</small></div>' + (veFin() ? '<div class="kpi"><span class="v" style="font-size:30px">Em dia</span><span class="r">Financeiro</span><small>na educbank (exemplo)</small></div>' : "") + '</div>';
+    h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"]].concat(veFin() ? [["financeiro", "Financeiro"]] : []).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {
       h += '<div class="grade g2"><section class="cx"><h2>Atenção</h2>' + (at.length ? '<ul class="lista">' + at.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic("alerta") + '</span><div><div class="t">' + esc(x[1]) + "</div></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nada pendente com ' + U.art(a) + " " + esc(P.primeiro(a.nome)) + ".</p>") + "</section>";
       h += '<section class="cx"><h2>Responsáveis</h2><div class="aut">' + a.resp.map(function (r) { return '<div class="p">' + av(r.nome) + (function () { var ve = P.vinculoEnc(a, r.nome); return ve ? "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · vínculo com " + esc(P.primeiro(a.nome)) + " encerrado em " + fd(ve.em) + " (" + esc(ve.motivo) + ")</small><small>Não vê mais os dados de " + esc(P.primeiro(a.nome)) + " no Portal da Família e saiu da lista de quem pode buscar.</small></div>" + st("Vínculo encerrado", "pe") + "</div>" : "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · " + esc(r.tel) + "</small><small>Login próprio no Portal da Família</small></div>" + (r.fin ? st("Financeiro", "in") : "") + (r.ped ? st("Pedagógico", "ok") : "") + "</div>"; })(); }).join("") + '</div><p class="nota" style="margin-top:12px">Pai e mãe têm acesso ao Portal do Aluno e da Família, cada um com o seu login, e veem só os dados dos próprios filhos.</p></section></div>';

@@ -20,7 +20,19 @@
 
   // ---------- entrada: a tela de login de verdade (o papel vem da conta, ninguém escolhe setor) ----------
   V.lg = V.lg || { passo: 1 };
-  function contaPorLogin(u) { u = String(u || "").trim().toLowerCase(); return P.contas().filter(function (c) { return c.login == u; })[0] || null; }
+  // Decisão 1: CPF fictício e válido de cada conta (calculado do nome, sem mudar o estado salvo)
+  function cpfConta(c) {
+    var h = 7; String(c.nome).split("").forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) % 1000000007; });
+    var n = String(100000000 + h % 899999999).slice(0, 9).split("").map(Number), s = 0, i;
+    for (i = 0; i < 9; i++) s += n[i] * (10 - i); n.push((s * 10) % 11 % 10); s = 0; for (i = 0; i < 10; i++) s += n[i] * (11 - i); n.push((s * 10) % 11 % 10);
+    return DS.mascarar("cpf", n.join(""));
+  }
+  U.cpfConta = cpfConta;
+  function contaPorLogin(u) {
+    u = String(u || "").trim().toLowerCase(); var d = DS.digitos(u);
+    if (DECISOES.loginCpf && d.length == 11 && /^[\d.\-\s]+$/.test(u)) return P.contas().filter(function (c) { return DS.digitos(cpfConta(c)) == d; })[0] || null;
+    return P.contas().filter(function (c) { return c.login == u; })[0] || null;
+  }
   T.pedirLogin = function (h) { V.voltar = h; V.lg = { passo: 1 }; };
   T.demoPreencher = function (id) { var c = P.contaPor(id); if (c) { V.lg = { passo: 1, u: c.login, s: "previa-dombosco" }; } };
   // Tela de login, opção 1 "Dividida com a marca" (molde em assets-src/login/, LOGIN_ESTILO no build.py). Aqui só o conteúdo do formulário.
@@ -49,8 +61,8 @@
     if (g.passo == "esqueci") return g.enviado ? ola("Confira o seu e-mail", "O link chega em instantes.") + '<div class="alerta ok" role="status"><h3>Link enviado</h3><p>Se o endereço estiver cadastrado, o link para criar uma senha nova já foi enviado. Ele vale por 30 minutos. Olhe também a caixa de spam.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar para o login</button>' :
       '<form class="lg-form" data-form="lgEsqueci" novalidate>' + ola("Esqueceu a senha?", "Digite o seu e-mail da escola. Você recebe um link para criar uma senha nova.") + DS.campo({ id: "lg-e", nome: "u", rotulo: "E-mail", valor: g.u || "", inputmode: "email", autocomplete: "username" }) + DS.botao({ rotulo: "Enviar o link", tipo: "primario", grande: true, largo: true, submit: true }) + '<button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>';
     return (V.voltar ? '<p class="lg-falta" role="status">' + INFO + "<span><b>Falta entrar.</b> Depois do login, você volta direto para " + esc(nomePagina(V.voltar)) + ".</span></p>" : "") +
-      '<form class="lg-form" data-form="lgEntrar" novalidate>' + ola("Que bom ver você de novo", "Entre com o seu e-mail da escola e a sua senha.") +
-      DS.campo({ id: "lg-u", nome: "u", rotulo: "E-mail ou CPF", mascara: "email-cpf", valor: g.u || "", erro: g.erro || "" }) +
+      '<form class="lg-form" data-form="lgEntrar" novalidate>' + ola("Que bom ver você de novo", DECISOES.loginCpf ? "Entre com o seu e-mail da escola ou o seu CPF, e a sua senha." : "Entre com o seu e-mail da escola e a sua senha.") +
+      DS.campo({ id: "lg-u", nome: "u", rotulo: DECISOES.loginCpf ? "E-mail ou CPF" : "E-mail da escola", mascara: DECISOES.loginCpf ? "email-cpf" : null, inputmode: "email", autocomplete: "username", valor: g.u || "", erro: g.erro || "" }) +
       DS.campo({ id: "lg-s", nome: "s", rotulo: "Senha", tipo: "senha", valor: g.s || "", autocomplete: "current-password", rotuloDireitaHtml: '<button class="lg-esq" type="button" data-acao="lgEsqueci">Esqueceu a senha?</button>' }) +
       DS.botao({ rotulo: "Entrar", tipo: "primario", grande: true, largo: true, submit: true }) +
       rodLogin() + "</form>";
@@ -77,7 +89,7 @@
     V.lg.u = u; V.lg.s = f.s.value; V.lg.erro = ""; DS.limparErros(f);
     if (!u) { DS.erroCampo(f, "u", "Digite o seu e-mail da escola."); if (!f.s.value) DS.erroCampo(f, "s", "Digite a sua senha.", true); return; }
     if (!f.s.value) { DS.erroCampo(f, "s", "Digite a sua senha."); return; }
-    if (!c) { DS.erroCampo(f, "u", "Não encontramos uma conta com esse e-mail ou CPF. Confira o endereço da escola, por exemplo nome.sobrenome@dombosco.exemplo."); return; }
+    if (!c) { DS.erroCampo(f, "u", (DECISOES.loginCpf && DS.digitos(u).length == 11 ? "Não encontramos uma conta com esse CPF. Confira os números ou entre com o e-mail da escola." : "Não encontramos uma conta com esse e-mail. Confira o endereço da escola, por exemplo nome.sobrenome@dombosco.exemplo.")); return; }
     if (!P.contaAtiva(c)) { V.lg = { passo: "bloq", conta: c.id }; P.log("Tentativa de entrar numa conta encerrada: " + c.nome); S().avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "pe", txt: "Tentativa de entrar na conta encerrada de " + c.nome + ". Ninguém entrou." }); P.salvar(); caixa(); return; }
     if (c.convite && c.convite.st == "Enviado") { V.lg = { passo: "pendente", conta: c.id }; caixa(); return; }
     var regra = S().regrasAcesso[c.papel];
@@ -100,7 +112,7 @@
     ultimoFoco = b; var el = document.getElementById("demo"), eu = P.contaAtual();
     el.innerHTML = '<div class="acoes-top"><h2 id="demo-t">Contas de demonstração</h2><button class="bt dc g-x" type="button" data-acao="fecharCamadas" aria-label="Fechar">' + ic("x") + '</button></div>' +
       '<p class="muted" style="margin-bottom:12px">Só existe na prévia. "Usar esta conta" preenche o login e mostra o acesso acontecendo, com o papel que vem da conta.</p><ul class="demo-l">' +
-      P.contas().map(function (c) { var ok = P.contaAtiva(c); return "<li>" + av(c.nome) + '<div class="demo-n"><b>' + esc(c.nome) + "</b><small>" + esc(papelNome(c) + " · " + cargo(c)) + "</small><small>" + chipSit(c) + (eu && eu.id == c.id ? " " + st("Em uso agora", "in") : "") + '</small></div><button class="bt dc" type="button" data-acao="usarConta" data-id="' + c.id + '">Usar esta conta</button></li>'; }).join("") +
+      P.contas().map(function (c) { var ok = P.contaAtiva(c); return "<li>" + av(c.nome) + '<div class="demo-n"><b>' + esc(c.nome) + "</b><small>" + esc(papelNome(c) + " · " + cargo(c)) + "</small><small>" + esc(c.login) + (DECISOES.loginCpf ? " · CPF " + cpfConta(c) : "") + "</small><small>" + chipSit(c) + (eu && eu.id == c.id ? " " + st("Em uso agora", "in") : "") + '</small></div><button class="bt dc" type="button" data-acao="usarConta" data-id="' + c.id + '">Usar esta conta</button></li>'; }).join("") +
       '</ul><div class="acoes" style="margin-top:14px">' + (eu ? '<button class="bt ln" type="button" data-acao="sairDemo">Sair da conta de ' + esc(primeiro(eu.nome)) + "</button>" : "") + '<button class="bt dc" type="button" data-acao="restaurarDemo">Restaurar a prévia</button></div><p class="nota" style="margin-top:10px">Tudo aqui é fictício e fica só neste aparelho.</p>';
     abrir(el); var x = el.querySelector("[data-acao=usarConta]"); if (x) x.focus();
   };
