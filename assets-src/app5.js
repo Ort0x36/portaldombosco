@@ -34,6 +34,7 @@
     if (g.passo == 2 && c) return '<form class="lg-form" data-form="lgCodigo" novalidate>' + ola("Código de verificação", "Olá, " + esc(primeiro(c.nome)) + ". Digite o código de 6 números do aplicativo autenticador ou do WhatsApp do celular terminado em 0000.") +
       '<div class="campo"><label for="lg-c">Código</label><input type="text" class="cod" id="lg-c" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="' + esc(g.cod || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="lgVolta">Usar outra conta</button></form>' + TERMOS;
     if (g.passo == "bloq" && c) return ola("Entrar", "Este e-mail não tem mais acesso.") + '<div class="alerta pe" role="alert"><h3>Este acesso foi encerrado pela direção em ' + fdc(c.desligada ? c.desligada.em : DADOS.addDias(c.ate, 1)) + '.</h3><p>A conta ' + esc(c.login) + ' não entra mais, de nenhum aparelho. Se for um engano, fale com a direção da escola.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar</button>';
+    if (T.loginExtra) { var ex = T.loginExtra(g, c); if (ex) return ex; }
     if (g.passo == "esqueci") return g.enviado ? ola("Confira o seu e-mail", "O link chega em instantes.") + '<div class="alerta ok" role="status"><h3>Link enviado</h3><p>Se o endereço estiver cadastrado, o link para criar uma senha nova já foi enviado. Ele vale por 30 minutos. Olhe também a caixa de spam.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar para o login</button>' :
       '<form class="lg-form" data-form="lgEsqueci" novalidate>' + ola("Esqueceu a senha?", "Digite o seu e-mail da escola. Você recebe um link para criar uma senha nova.") + '<div class="campo"><label for="lg-e">E-mail</label><input type="text" id="lg-e" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar o link</button><button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>';
     return (V.voltar ? '<p class="lg-falta" role="status">' + INFO + "<span><b>Falta entrar.</b> Depois do login, você volta direto para " + esc(nomePagina(V.voltar)) + ".</span></p>" : "") +
@@ -49,7 +50,7 @@
   function entrar(c) {
     if (!P.setConta(c.id)) { V.lg = { passo: "bloq", conta: c.id }; caixa(); return; }
     var volta = V.voltar; V.voltar = null; V.lg = { passo: 1 };
-    P.log("Entrou no portal"); P.salvar();
+    P.log("Entrou no portal"); P.salvar(); if (U.depoisDoLogin) U.depoisDoLogin();
     P.toast("Olá, " + primeiro(c.nome) + ". Você entrou como " + P.PERFIS[c.papel].nome + ".");
     var m = volta ? volta.replace(/^#\/?/, "").split(/[/?]/)[0] : "";
     P.ir(m && P.pode(m == "turmas" ? "alunos" : m) ? volta : "#/" + P.PERFIS[c.papel].home);
@@ -61,11 +62,13 @@
     if (!f.s.value) { e.textContent = "Digite a sua senha."; f.s.focus(); return; }
     if (!c) { e.textContent = "Não encontramos uma conta com esse e-mail ou CPF."; f.u.focus(); return; }
     if (!P.contaAtiva(c)) { V.lg = { passo: "bloq", conta: c.id }; P.log("Tentativa de entrar numa conta encerrada: " + c.nome); S().avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "pe", txt: "Tentativa de entrar na conta encerrada de " + c.nome + ". Ninguém entrou." }); P.salvar(); caixa(); return; }
+    if (c.convite && c.convite.st == "Enviado") { V.lg = { passo: "pendente", conta: c.id }; caixa(); return; }
     var regra = S().regrasAcesso[c.papel];
     if (regra == "qualquer") return entrar(c);
     if (regra == "aparelho") { P.toast("Aparelho cadastrado da escola reconhecido."); return entrar(c); }
     V.lg = { passo: 2, conta: c.id, cod: V.lg.demo ? "" : "" }; caixa(); var i = document.getElementById("lg-c"); if (i) i.focus();
   };
+  T.entrarConta = entrar; T.caixaLogin = caixa;
   F.lgCodigo = function (f) {
     var c = P.contaPor(V.lg.conta), e = f.querySelector(".erro");
     if (!/^\d{6}$/.test(f.cod.value.trim())) { e.textContent = "O código tem 6 números."; f.cod.focus(); return; }
@@ -124,9 +127,11 @@
     h += '<p class="nota">' + ic("info", "ii") + ' Onde a equipe entra: na versão real, pelo endereço próprio do Portal da Equipe ou pelo app instalado nos aparelhos da escola. O Portal da Equipe não aparece no site público da escola; lá fica só o link do Portal do Aluno e da Família.</p>';
     h += '<section class="cx tbx">' + U.tabela([{ t: "Pessoa", c: "prim" }, { t: "Papel" }, { t: "Situação" }, { t: "Último acesso" }, { t: "Aparelhos" }, { t: "Ação" }], s.contas.map(function (c) {
       var acao = c.papel == "direcao" ? '<span class="nota">A direção não encerra o próprio acesso</span>' : P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "");
-      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11)), c.status == "Desligada" ? "0" : esc(c.aparelhos.join(", ")), acao] };
+      if (U.acaoConvite && U.acaoConvite(c)) acao = U.acaoConvite(c) + " " + acao;
+      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (U.notaConvite ? U.notaConvite(c) : "") + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11)), c.status == "Desligada" ? "0" : esc(c.aparelhos.join(", ")), acao] };
     })) + "</section>";
     h += '<p class="nota">Conta temporária (professor substituto, estagiário): tem data de fim e se encerra sozinha no dia seguinte.</p>';
+    if (U.blocoConvidar) h += U.blocoConvidar();
     var ve = [], AL = s.vinculosEnc || {}; Object.keys(AL).forEach(function (id) { AL[id].forEach(function (x) { ve.push([P.aluno(id), x]); }); });
     h += '<section class="cx"><h2>Famílias e alunos (Portal do Aluno e da Família)</h2><ul class="lista">' +
       '<li><span class="ic">' + ic("trava") + '</span><div><div class="t">Responsável: CPF e código no WhatsApp, sem senha para esquecer</div><div class="d">Se alguém deixa de ser responsável (troca de guarda com decisão judicial), a secretaria encerra o vínculo com aquele aluno, não a conta inteira.</div></div></li>' +

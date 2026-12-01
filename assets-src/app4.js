@@ -22,11 +22,12 @@
     if (sub == "substituicoes") return telaSub();
     if (sub == "documentos") return telaDocs();
     if (sub == "escala") return telaEscala();
+    if (sub == "novo" && P.perfil == "direcao" && T.novoFunc) return T.novoFunc();
     if (sub && P.func(sub) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarFunc) return T.desativarFunc(P.func(sub));
     if (sub && P.func(sub)) return telaFunc(P.func(sub));
     var q = norm(V.fQ), L = B.F.filter(function (f) { return (!V.fS || f.setor == V.fS) && (!q || norm(f.nome + " " + f.cargo).indexOf(q) > -1); });
     var setores = [["", "Todos os setores"]].concat(["Direção", "Coordenação", "Secretaria", "Pedagógico", "Portaria", "Apoio", "Cozinha"]);
-    return ph("Direção · RH", "Funcionários", B.F.length + " pessoas na equipe, com cargo, turno, ausências, substituições e documentos com validade.") + abasFunc("funcionarios") + NAO_SUBST +
+    return ph("Direção · RH", "Funcionários", B.F.length + " pessoas na equipe, com cargo, turno, ausências, substituições e documentos com validade.") + abasFunc("funcionarios") + NAO_SUBST + '<p><a class="bt dc" href="#/funcionarios/novo">' + ic("mais") + "Novo funcionário</a></p>" +
       '<div class="linha2"><div class="busca"><label class="sr" for="f-q">Buscar</label>' + ic("busca") + '<input type="search" id="f-q" data-digita="fBusca" placeholder="Buscar pelo nome ou cargo" value="' + esc(V.fQ || "") + '" autocomplete="off"></div><div class="campo"><label class="sr" for="f-s">Setor</label>' + sel("setor", setores, V.fS || "", "f-s", ' data-muda="fSetor"') + "</div></div>" +
       '<section class="cx tbx" id="f-lista">' + listaF(L) + "</section>";
   };

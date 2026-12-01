@@ -218,4 +218,3 @@
       '<section class="cx"><h2>A cobrança continua na educbank</h2><p>Boletos, Pix, segunda via, negociação e a garantia das mensalidades ficam na educbank, conforme o contrato da escola com ela. O portal só mostra este resumo pela integração e leva a família para "Minhas Faturas".</p><p class="nota" style="margin-top:10px">Na prévia, os números são calculados com as mensalidades fictícias de Configurações e LGPD, Valores.</p></section>';
   }
 })();
-P.iniciar();

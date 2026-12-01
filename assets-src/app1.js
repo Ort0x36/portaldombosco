@@ -14,7 +14,7 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 7 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 8 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
@@ -49,7 +49,7 @@ var P = (function () {
   function contas() { return S.contas || []; }
   function contaPor(id) { return contas().filter(function (c) { return c.id == id; })[0] || null; }
   function contaAtiva(c) { return !!c && (c.status == "Ativa" || (c.status == "Temporária" && c.ate >= HOJE)); }
-  function situacao(c) { return c.status == "Desligada" ? "Desligada em " + fd(c.desligada.em) : c.status == "Temporária" ? (c.ate >= HOJE ? "Temporária até " + fd(c.ate) : "Encerrada em " + fd(DADOS.addDias(c.ate, 1))) : "Ativa"; }
+  function situacao(c) { if (c.convite && c.convite.st == "Enviado" && c.status != "Desligada") return "Convite enviado em " + fd(c.convite.em); return c.status == "Desligada" ? "Desligada em " + fd(c.desligada.em) : c.status == "Temporária" ? (c.ate >= HOJE ? "Temporária até " + fd(c.ate) : "Encerrada em " + fd(DADOS.addDias(c.ate, 1))) : "Ativa"; }
   function aplicarConta(c) {
     conta = c || null; perfil = c ? c.papel : null;
     if (c) { var f = FU[c.func]; PERFIS[c.papel].pessoa = c.nome; PERFIS[c.papel].papel = c.cargo || (f && f.cargo) || PERFIS[c.papel].nome; }
@@ -115,6 +115,7 @@ var P = (function () {
   function aluno(id) { return AL[id]; }
   function turma(id) { return TU[id]; }
   function func(id) { return FU[id]; }
+  function addFunc(f) { if (!FU[f.id]) { B.F.push(f); FU[f.id] = f; } }
   function turmaDe(a) { return TU[a.turma]; }
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
@@ -162,6 +163,7 @@ var P = (function () {
     }
     if (!r.mod && conta && contaAtiva(conta)) { history.replaceState(null, "", "#/" + PERFIS[conta.papel].home); r = rota(); }
     // sem conta: só o pedido vindo do site e a ponte do Portal da Família abrem direto (prévia); o resto pede login
+    if (r.mod == "convite" && TELAS.abrirConvite) { TELAS.abrirConvite(r); history.replaceState(null, "", "#/"); r = rota(); }  // link do convite: tela Criar minha senha
     if (r.mod && !conta && !(r.mod == "chegou" || (r.mod == "matriculas" && r.q.lead))) {
       if (TELAS.pedirLogin) TELAS.pedirLogin(location.hash);
       history.replaceState(null, "", "#/"); r = rota();
@@ -199,6 +201,7 @@ var P = (function () {
     focarTitulo = true;
     var d = depois; depois = []; d.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
     animar(app);
+    if (P.U && P.U.posRender) try { P.U.posRender(r); } catch (e) { console.error(e); }
   }
   var manterRolagem = false, focarTitulo = true, ultimaRota = "", ultimoHash = "";
   function rerender(manter) { manterRolagem = manter !== false; focarTitulo = false; render(); }
@@ -339,6 +342,6 @@ var P = (function () {
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
     vinculoEnc: vinculoEnc, ativo: ativo, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
-    aoRender: function (f) { depois.push(f); }, reduz: reduz, get: function () { return S; }
+    aoRender: function (f) { depois.push(f); }, addFunc: addFunc, reduz: reduz, get: function () { return S; }
   };
 })();

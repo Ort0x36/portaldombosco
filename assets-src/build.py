@@ -3,7 +3,7 @@ Uso: python3 assets-src/build.py   (rodar dentro de sistema/site)
 Junta num arquivo só: app.css + marca.js (desenhos da marca da landing) + dados.js (dados fictícios) + app1..4.js (portal).
 Os desenhos fixos da página (monograma, fachada, ícones da entrada) saem do marca.js pelo node, na hora do build.
 O _ferramentas/publicar.py troca SITE sozinho pelo domínio real da Vercel."""
-import json, pathlib, re, subprocess
+import hashlib, json, pathlib, re, subprocess
 HERE = pathlib.Path(__file__).resolve().parent; SITE_DIR = HERE.parent
 SITE = "https://portaldombosco.vercel.app/"
 OG_VER = 1
@@ -60,7 +60,7 @@ I = {
  "CSS": TEMA + (HERE / "app.css").read_text(encoding="utf-8") + "\n" + LOGIN_CSS,
  # modelos de planilha da implantação (site/modelos/*.csv) entram no JS para a conferência funcionar sem rede
  "JS": "var MODELOS_CSV = " + json.dumps({f.name: f.read_text(encoding="utf-8").lstrip("\ufeff") for f in sorted((SITE_DIR / "modelos").glob("*.csv"))}, ensure_ascii=False) + ";\n" +
-       "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js", "app5.js", "app6.js", "app7.js"]),
+       "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js", "app5.js", "app6.js", "app7.js", "app8.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")
@@ -74,4 +74,21 @@ fav = M["intro"].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
 (SITE_DIR / "favicon.svg").write_text(fav, encoding="utf-8")
 (SITE_DIR / "robots.txt").write_text(("User-agent: *\nDisallow: /\n" if PREVIEW else "User-agent: *\nAllow: /\n") + f"Sitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 (SITE_DIR / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}</loc></url></urlset>\n', encoding="utf-8")
+# ---------- PWA: manifest, service worker (versão = hash do index.html) e página offline (igual ao Portal da Família, sistema/login-opcoes/PWA.md) ----------
+MANIFEST = {
+    "name": "Dom Bosco Equipe", "short_name": "Dom Bosco Equipe", "lang": "pt-BR", "dir": "ltr",
+    "description": "Portal da Equipe do Colégio Dom Bosco Vila Matilde (prévia com dados fictícios).",
+    "start_url": "./?origem=app", "scope": "./", "id": "./", "display": "standalone", "orientation": "any",
+    "background_color": "#0B1F49", "theme_color": "#0B1F49",
+    "icons": [
+        {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    ]
+}
+(SITE_DIR / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+versao = hashlib.sha1((SITE_DIR / "index.html").read_bytes()).hexdigest()[:10]
+(SITE_DIR / "sw.js").write_text((HERE / "sw.src.js").read_text(encoding="utf-8").replace("{{VERSAO}}", versao), encoding="utf-8")
+(SITE_DIR / "offline.html").write_text((HERE / "offline.src.html").read_text(encoding="utf-8").replace("{{MONO}}", pref(M["pn"], "lo")), encoding="utf-8")
+print("sw.js versão", versao)
 print("index.html", (SITE_DIR / "index.html").stat().st_size // 1024, "KB")

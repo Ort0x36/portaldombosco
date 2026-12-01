@@ -8,6 +8,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1F49">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dom Bosco Equipe">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="Dom Bosco Equipe">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
@@ -125,7 +132,8 @@ main{min-width:0;padding:24px 16px 40px;outline:none}
 .cx-h>*{margin:0!important;min-width:0}
 .cx-h a{font-weight:700;color:var(--tealD);text-decoration:none;padding:10px 0;display:inline-block}
 .cx-h a:hover{text-decoration:underline}
-.grade{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.grade{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.pilha-cx{display:grid;gap:16px;align-content:start;min-width:0}
 @media (min-width:760px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){.g32{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .nota{font-size:15px;color:var(--suave)}
@@ -588,6 +596,34 @@ body.menu-on .fab,html.gaveta-on .fab,html.camada-on .fab{display:none}
 .fv{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--nuvem);overflow:hidden;z-index:0}
 .fv::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--teal);opacity:.22;z-index:-1}
 .fv span{font-weight:600}.fv b{font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--marinho)}
+/* ---------- app instalável e convite ---------- */
+.inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;padding:16px;border-radius:20px;background:var(--surface);color:var(--tinta);border:1px solid var(--linha);box-shadow:0 24px 60px -20px rgba(7,15,32,.55);display:grid;gap:14px;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.1)}
+.inst.on{opacity:1;transform:none}
+@media (min-width:981px){.inst{left:auto;right:24px;bottom:24px;width:400px}}
+html.menu-on .inst,body.menu-on .inst{display:none!important}
+.inst-cab{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:start}
+.inst-cab img,.lg-inst img{width:48px;height:48px;border-radius:12px}
+.inst-cab b{display:block;font-size:17px;line-height:1.3}
+.inst-cab span{display:block;font-size:15px;color:var(--suave);line-height:1.4;margin-top:2px}
+.inst-x{width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:12px;background:transparent;color:var(--suave);display:grid;place-items:center;cursor:pointer}
+.inst-x svg{width:20px;height:20px}
+.inst-ac{display:flex;flex-wrap:wrap;gap:10px}
+.inst-ac .bt{flex:1 1 auto}
+.inst-ac .bt svg,.lg-inst .bt svg{width:20px;height:20px}
+.inst-tx{font-size:15px}
+.inst-passos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.inst-passos li{display:flex;gap:10px;align-items:center;font-size:16px}
+.inst-passos .n{width:28px;height:28px;border-radius:50%;background:var(--nuvem);color:var(--marinho);font-weight:700;display:grid;place-items:center;flex:none;font-size:15px}
+.ios-share{width:22px;height:22px;vertical-align:-5px;color:var(--marinho)}
+.lg-regras{list-style:none;margin:-4px 0 0;padding:0;display:grid;gap:6px}
+.lg-regras li{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--suave)}
+.lg-regras .rg-ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--campo);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.lg-regras li.ok{color:var(--tinta)}
+.lg-regras li.ok .rg-ic{background:var(--ok-t);border-color:var(--ok-t);color:var(--surface)}
+.lg-inst{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 12px;align-items:center;padding:14px;border-radius:16px;background:var(--nuvem)}
+.lg-inst b{display:block;font-size:16px}.lg-inst span{display:block;font-size:14px;color:var(--suave)}
+.lg-inst .bt{grid-column:1/-1}
+input[readonly]{background:var(--nuvem);color:var(--suave)}
 
 /* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
 .tela-login main,.com-login main{padding:0}
@@ -639,7 +675,7 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .lg-rt label{font-weight:700;font-size:15px;color:var(--tinta)}
 
 /* LOGIN, estilo 1 "Dividida com a marca": painel marinho com a marca à esquerda, formulário limpo à direita. */
-.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 48px)}
+.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - var(--topo-h,44px));min-height:calc(100dvh - var(--topo-h,44px))}
 .lg-pn{position:relative;overflow:hidden;background:var(--marinhoD);color:#FFFFFF;padding:44px 56px;display:flex;flex-direction:column;gap:28px;min-width:0}
 [data-tema="escuro"] .lg-pn{background:#08122A}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .lg-pn{background:#08122A}}
@@ -666,7 +702,7 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .lg-dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
 @media (min-width:900px){.tela-login header{display:none}}
 @media (max-width:899px){
- .lg-1{grid-template-columns:minmax(0,1fr);min-height:0}
+ .lg-1{grid-template-columns:minmax(0,1fr)}
  .lg-pn{padding:22px 20px 26px;gap:12px}
  .lg-pn .lg-marca,.lg-cr{display:none}
  .lg-esp{display:none}
@@ -675,6 +711,23 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
  .lg-visto{position:static;align-self:flex-start;width:132px;height:auto;margin:-4px 0 -6px -14px;opacity:1}
  .lg-agua{width:240px;right:-60px;bottom:-40px}
  .lg-dir{padding:28px 20px 36px;place-items:start center}
+}
+/* Equipe: sem rodapé, a tela de login ocupa exatamente a altura da tela no computador (sem rolagem); a coluna do formulário rola sozinha só se não couber */
+@media (min-width:900px){
+ .lg-1{height:calc(100vh - var(--topo-h,44px));height:calc(100dvh - var(--topo-h,44px));min-height:0}
+ .lg-dir{overflow-y:auto}
+}
+@media (min-width:900px) and (max-height:860px){
+ .lg-pn{padding:28px 48px;gap:16px}
+ .lg-esp{min-height:24px}
+ .lg-tt{gap:10px}
+ .lg-tt h1{font-size:clamp(40px,4.2vw,54px)}
+ .lg-tt .lead{font-size:17px}
+ .lg-dir{padding:24px 32px}
+ .lg-fm,.lg-form,.lg-box{gap:12px}
+ .lg-ola h2{font-size:34px}
+ .lg-fm input[type=text],.lg-fm input[type=password]{min-height:48px}
+ .lg-fm .bt.gr{min-height:50px}
 }
 
 /* abertura com a marca (modelo abertura-marca.html): crachá com o visto do monograma */
@@ -759,13 +812,6 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
   <div id="app" hidden></div>
  </main>
 </div>
-<footer><div class="fw">
- <p class="rod-av">Prévia com dados fictícios. O portal real conversa com a Secretaria Escolar Digital, a plataforma pedagógica e a educbank, sem substituir nenhum deles.</p>
- <div class="rod-fim">
-  <p>&copy; 2026 Colégio Dom Bosco Vila Matilde · Portal da equipe</p>
-  <p class="credito">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
- </div>
-</div></footer>
 <button class="fab" type="button" data-acao="abrirAcoes" aria-haspopup="dialog" aria-controls="acoes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
 <div class="veu2" id="veu2" data-acao="fecharCamadas" hidden></div>
 <div class="demo-g" id="demo" role="dialog" aria-modal="true" aria-labelledby="demo-t" hidden></div>
@@ -1104,7 +1150,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 7, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 8, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -1279,6 +1325,10 @@ var DADOS_EQUIPE = (function () {
     S.contas = C.map(function (c) { return { id: c[0], func: c[1].id, nome: c[1].nome, papel: c[2], login: login(c[1].nome), status: "Ativa", aparelhos: c[3], ultimo: c[4], sessoes: c[3].length }; });
     var tmp = S.contas[7]; tmp.status = "Temporária"; tmp.ate = addDias(HOJE, 9); tmp.cargo = HOMENS.indexOf(tmp.nome.split(" ")[0]) > -1 ? "Professor substituto" : "Professora substituta"; tmp.motivo = "Cobre a turma " + tInf.serie + " da tarde enquanto a professora está afastada"; tmp.turmas = [tInf.id];
     S.contas[6].turmas = T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }).map(function (t) { return t.id; });
+    // convites de primeiro acesso: quem já criou a senha e uma conta com o convite ainda pendente
+    S.contas.forEach(function (c, i) { c.convite = { st: "Aceito", em: c.status == "Temporária" ? subUteis(HOJE, 2) : subUteis(HOJE, 40 + i * 3), env: c.status == "Temporária" ? subUteis(HOJE, 3) : subUteis(HOJE, 42 + i * 3) }; });
+    var aux = achar(function (f) { return f.cargo == "Auxiliar de secretaria" && f.turno == "Manhã"; });
+    if (aux) S.contas.push({ id: "k9", func: aux.id, nome: aux.nome, papel: "secretaria", login: login(aux.nome), status: "Ativa", aparelhos: [], ultimo: "", sessoes: 0, convite: { st: "Enviado", em: subUteis(HOJE, 1), env: subUteis(HOJE, 1), tok: "7Q4M2K" } });
 
     // implantação: o que acontece depois do contrato assinado (exemplo fictício, a escola começa a usar)
     S.implantacao = [
@@ -1339,7 +1389,7 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 7 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 8 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
@@ -1374,7 +1424,7 @@ var P = (function () {
   function contas() { return S.contas || []; }
   function contaPor(id) { return contas().filter(function (c) { return c.id == id; })[0] || null; }
   function contaAtiva(c) { return !!c && (c.status == "Ativa" || (c.status == "Temporária" && c.ate >= HOJE)); }
-  function situacao(c) { return c.status == "Desligada" ? "Desligada em " + fd(c.desligada.em) : c.status == "Temporária" ? (c.ate >= HOJE ? "Temporária até " + fd(c.ate) : "Encerrada em " + fd(DADOS.addDias(c.ate, 1))) : "Ativa"; }
+  function situacao(c) { if (c.convite && c.convite.st == "Enviado" && c.status != "Desligada") return "Convite enviado em " + fd(c.convite.em); return c.status == "Desligada" ? "Desligada em " + fd(c.desligada.em) : c.status == "Temporária" ? (c.ate >= HOJE ? "Temporária até " + fd(c.ate) : "Encerrada em " + fd(DADOS.addDias(c.ate, 1))) : "Ativa"; }
   function aplicarConta(c) {
     conta = c || null; perfil = c ? c.papel : null;
     if (c) { var f = FU[c.func]; PERFIS[c.papel].pessoa = c.nome; PERFIS[c.papel].papel = c.cargo || (f && f.cargo) || PERFIS[c.papel].nome; }
@@ -1440,6 +1490,7 @@ var P = (function () {
   function aluno(id) { return AL[id]; }
   function turma(id) { return TU[id]; }
   function func(id) { return FU[id]; }
+  function addFunc(f) { if (!FU[f.id]) { B.F.push(f); FU[f.id] = f; } }
   function turmaDe(a) { return TU[a.turma]; }
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
@@ -1487,6 +1538,7 @@ var P = (function () {
     }
     if (!r.mod && conta && contaAtiva(conta)) { history.replaceState(null, "", "#/" + PERFIS[conta.papel].home); r = rota(); }
     // sem conta: só o pedido vindo do site e a ponte do Portal da Família abrem direto (prévia); o resto pede login
+    if (r.mod == "convite" && TELAS.abrirConvite) { TELAS.abrirConvite(r); history.replaceState(null, "", "#/"); r = rota(); }  // link do convite: tela Criar minha senha
     if (r.mod && !conta && !(r.mod == "chegou" || (r.mod == "matriculas" && r.q.lead))) {
       if (TELAS.pedirLogin) TELAS.pedirLogin(location.hash);
       history.replaceState(null, "", "#/"); r = rota();
@@ -1524,6 +1576,7 @@ var P = (function () {
     focarTitulo = true;
     var d = depois; depois = []; d.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
     animar(app);
+    if (P.U && P.U.posRender) try { P.U.posRender(r); } catch (e) { console.error(e); }
   }
   var manterRolagem = false, focarTitulo = true, ultimaRota = "", ultimoHash = "";
   function rerender(manter) { manterRolagem = manter !== false; focarTitulo = false; render(); }
@@ -1664,7 +1717,7 @@ var P = (function () {
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
     vinculoEnc: vinculoEnc, ativo: ativo, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
-    aoRender: function (f) { depois.push(f); }, reduz: reduz, get: function () { return S; }
+    aoRender: function (f) { depois.push(f); }, addFunc: addFunc, reduz: reduz, get: function () { return S; }
   };
 })();
 
@@ -1767,14 +1820,15 @@ var P = (function () {
       Object.keys(segs).map(function (k) { return bar(B.SEG[k], segs[k].oc, segs[k].cap, segs[k].oc + " de " + segs[k].cap); }).join("") +
       '</div><p class="nota" style="margin-top:12px">Rematrículas confirmadas, novos alunos e reservas, contra a capacidade de cada turma.</p></section>' +
       "</div>";
-    h += '<div class="grade g2">' +
+    // coluna da esquerda empilha os cartões curtos; a da direita fica com a lista longa (as duas terminam perto)
+    h += '<div class="grade g2"><div class="pilha-cx">' +
       '<section class="cx"><div class="cx-h"><h2>Rematrícula 2027</h2><a href="#/matriculas/rematricula">Ver alunos</a></div>' +
       '<div class="pilha" role="img" aria-label="Rematrícula: ' + rc["Confirmada"] + " confirmadas, " + rc["Pendente"] + " pendentes, " + rc["Não volta"] + ' não voltam"><i style="width:' + (rc["Confirmada"] / rt * 100) + '%;background:#239394"></i><i style="width:' + (rc["Pendente"] / rt * 100) + '%;background:#FFB21C"></i><i style="width:' + (rc["Não volta"] / rt * 100) + '%;background:var(--marinho)"></i></div>' +
       '<div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + rc["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + rc["Pendente"] + '</b></span><span><i style="background:var(--marinho)"></i>Não voltam: <b>' + rc["Não volta"] + "</b></span></div>" +
       '<p class="nota" style="margin-top:12px">' + Math.round(rc["Confirmada"] / rt * 100) + "% dos " + rt + " alunos que seguem em 2027 já confirmaram. Os concluintes do médio e do pré-vestibular ficam de fora da conta.</p></section>" +
+      '<section class="cx"><div class="cx-h"><h2>Avisos de segurança</h2><a href="#/config/regras-acesso">Regras de acesso</a></div><ul class="lista">' + U.avisosSeg(4) + "</ul></section></div>" +
       '<section class="cx"><h2>Precisa de você hoje</h2><ul class="lista">' + atencao() + "</ul></section></div>";
-    h += '<div class="grade g2"><section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>" +
-      '<section class="cx"><div class="cx-h"><h2>Avisos de segurança</h2><a href="#/config/regras-acesso">Regras de acesso</a></div><ul class="lista">' + U.avisosSeg(4) + "</ul></section></div>";
+    h += '<section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>";
     return h;
   };
   function atencao() {
@@ -2642,11 +2696,12 @@ var P = (function () {
     if (sub == "substituicoes") return telaSub();
     if (sub == "documentos") return telaDocs();
     if (sub == "escala") return telaEscala();
+    if (sub == "novo" && P.perfil == "direcao" && T.novoFunc) return T.novoFunc();
     if (sub && P.func(sub) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarFunc) return T.desativarFunc(P.func(sub));
     if (sub && P.func(sub)) return telaFunc(P.func(sub));
     var q = norm(V.fQ), L = B.F.filter(function (f) { return (!V.fS || f.setor == V.fS) && (!q || norm(f.nome + " " + f.cargo).indexOf(q) > -1); });
     var setores = [["", "Todos os setores"]].concat(["Direção", "Coordenação", "Secretaria", "Pedagógico", "Portaria", "Apoio", "Cozinha"]);
-    return ph("Direção · RH", "Funcionários", B.F.length + " pessoas na equipe, com cargo, turno, ausências, substituições e documentos com validade.") + abasFunc("funcionarios") + NAO_SUBST +
+    return ph("Direção · RH", "Funcionários", B.F.length + " pessoas na equipe, com cargo, turno, ausências, substituições e documentos com validade.") + abasFunc("funcionarios") + NAO_SUBST + '<p><a class="bt dc" href="#/funcionarios/novo">' + ic("mais") + "Novo funcionário</a></p>" +
       '<div class="linha2"><div class="busca"><label class="sr" for="f-q">Buscar</label>' + ic("busca") + '<input type="search" id="f-q" data-digita="fBusca" placeholder="Buscar pelo nome ou cargo" value="' + esc(V.fQ || "") + '" autocomplete="off"></div><div class="campo"><label class="sr" for="f-s">Setor</label>' + sel("setor", setores, V.fS || "", "f-s", ' data-muda="fSetor"') + "</div></div>" +
       '<section class="cx tbx" id="f-lista">' + listaF(L) + "</section>";
   };
@@ -2961,6 +3016,7 @@ var P = (function () {
     if (g.passo == 2 && c) return '<form class="lg-form" data-form="lgCodigo" novalidate>' + ola("Código de verificação", "Olá, " + esc(primeiro(c.nome)) + ". Digite o código de 6 números do aplicativo autenticador ou do WhatsApp do celular terminado em 0000.") +
       '<div class="campo"><label for="lg-c">Código</label><input type="text" class="cod" id="lg-c" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="' + esc(g.cod || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="lgVolta">Usar outra conta</button></form>' + TERMOS;
     if (g.passo == "bloq" && c) return ola("Entrar", "Este e-mail não tem mais acesso.") + '<div class="alerta pe" role="alert"><h3>Este acesso foi encerrado pela direção em ' + fdc(c.desligada ? c.desligada.em : DADOS.addDias(c.ate, 1)) + '.</h3><p>A conta ' + esc(c.login) + ' não entra mais, de nenhum aparelho. Se for um engano, fale com a direção da escola.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar</button>';
+    if (T.loginExtra) { var ex = T.loginExtra(g, c); if (ex) return ex; }
     if (g.passo == "esqueci") return g.enviado ? ola("Confira o seu e-mail", "O link chega em instantes.") + '<div class="alerta ok" role="status"><h3>Link enviado</h3><p>Se o endereço estiver cadastrado, o link para criar uma senha nova já foi enviado. Ele vale por 30 minutos. Olhe também a caixa de spam.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar para o login</button>' :
       '<form class="lg-form" data-form="lgEsqueci" novalidate>' + ola("Esqueceu a senha?", "Digite o seu e-mail da escola. Você recebe um link para criar uma senha nova.") + '<div class="campo"><label for="lg-e">E-mail</label><input type="text" id="lg-e" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar o link</button><button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>';
     return (V.voltar ? '<p class="lg-falta" role="status">' + INFO + "<span><b>Falta entrar.</b> Depois do login, você volta direto para " + esc(nomePagina(V.voltar)) + ".</span></p>" : "") +
@@ -2976,7 +3032,7 @@ var P = (function () {
   function entrar(c) {
     if (!P.setConta(c.id)) { V.lg = { passo: "bloq", conta: c.id }; caixa(); return; }
     var volta = V.voltar; V.voltar = null; V.lg = { passo: 1 };
-    P.log("Entrou no portal"); P.salvar();
+    P.log("Entrou no portal"); P.salvar(); if (U.depoisDoLogin) U.depoisDoLogin();
     P.toast("Olá, " + primeiro(c.nome) + ". Você entrou como " + P.PERFIS[c.papel].nome + ".");
     var m = volta ? volta.replace(/^#\/?/, "").split(/[/?]/)[0] : "";
     P.ir(m && P.pode(m == "turmas" ? "alunos" : m) ? volta : "#/" + P.PERFIS[c.papel].home);
@@ -2988,11 +3044,13 @@ var P = (function () {
     if (!f.s.value) { e.textContent = "Digite a sua senha."; f.s.focus(); return; }
     if (!c) { e.textContent = "Não encontramos uma conta com esse e-mail ou CPF."; f.u.focus(); return; }
     if (!P.contaAtiva(c)) { V.lg = { passo: "bloq", conta: c.id }; P.log("Tentativa de entrar numa conta encerrada: " + c.nome); S().avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "pe", txt: "Tentativa de entrar na conta encerrada de " + c.nome + ". Ninguém entrou." }); P.salvar(); caixa(); return; }
+    if (c.convite && c.convite.st == "Enviado") { V.lg = { passo: "pendente", conta: c.id }; caixa(); return; }
     var regra = S().regrasAcesso[c.papel];
     if (regra == "qualquer") return entrar(c);
     if (regra == "aparelho") { P.toast("Aparelho cadastrado da escola reconhecido."); return entrar(c); }
     V.lg = { passo: 2, conta: c.id, cod: V.lg.demo ? "" : "" }; caixa(); var i = document.getElementById("lg-c"); if (i) i.focus();
   };
+  T.entrarConta = entrar; T.caixaLogin = caixa;
   F.lgCodigo = function (f) {
     var c = P.contaPor(V.lg.conta), e = f.querySelector(".erro");
     if (!/^\d{6}$/.test(f.cod.value.trim())) { e.textContent = "O código tem 6 números."; f.cod.focus(); return; }
@@ -3051,9 +3109,11 @@ var P = (function () {
     h += '<p class="nota">' + ic("info", "ii") + ' Onde a equipe entra: na versão real, pelo endereço próprio do Portal da Equipe ou pelo app instalado nos aparelhos da escola. O Portal da Equipe não aparece no site público da escola; lá fica só o link do Portal do Aluno e da Família.</p>';
     h += '<section class="cx tbx">' + U.tabela([{ t: "Pessoa", c: "prim" }, { t: "Papel" }, { t: "Situação" }, { t: "Último acesso" }, { t: "Aparelhos" }, { t: "Ação" }], s.contas.map(function (c) {
       var acao = c.papel == "direcao" ? '<span class="nota">A direção não encerra o próprio acesso</span>' : P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "");
-      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11)), c.status == "Desligada" ? "0" : esc(c.aparelhos.join(", ")), acao] };
+      if (U.acaoConvite && U.acaoConvite(c)) acao = U.acaoConvite(c) + " " + acao;
+      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (U.notaConvite ? U.notaConvite(c) : "") + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11)), c.status == "Desligada" ? "0" : esc(c.aparelhos.join(", ")), acao] };
     })) + "</section>";
     h += '<p class="nota">Conta temporária (professor substituto, estagiário): tem data de fim e se encerra sozinha no dia seguinte.</p>';
+    if (U.blocoConvidar) h += U.blocoConvidar();
     var ve = [], AL = s.vinculosEnc || {}; Object.keys(AL).forEach(function (id) { AL[id].forEach(function (x) { ve.push([P.aluno(id), x]); }); });
     h += '<section class="cx"><h2>Famílias e alunos (Portal do Aluno e da Família)</h2><ul class="lista">' +
       '<li><span class="ic">' + ic("trava") + '</span><div><div class="t">Responsável: CPF e código no WhatsApp, sem senha para esquecer</div><div class="d">Se alguém deixa de ser responsável (troca de guarda com decisão judicial), a secretaria encerra o vínculo com aquele aluno, não a conta inteira.</div></div></li>' +
@@ -3617,6 +3677,192 @@ var P = (function () {
     return '<div class="kpis"><div class="kpi ok"><span class="v rs">' + reais(mensal) + '</span><span class="r">Recebido em novembro</span><small>mês fechado, pela educbank</small></div><div class="kpi"><span class="v rs">' + reais(mensal) + '</span><span class="r">A receber em dezembro</span><small>vencimento em ' + fd(venc) + '</small></div><div class="kpi al"><span class="v">' + atrasoFam + '</span><span class="r">Famílias com boleto em atraso</span><small>a negociação é feita pela educbank</small></div></div>' +
       '<section class="cx"><h2>A cobrança continua na educbank</h2><p>Boletos, Pix, segunda via, negociação e a garantia das mensalidades ficam na educbank, conforme o contrato da escola com ela. O portal só mostra este resumo pela integração e leva a família para "Minhas Faturas".</p><p class="nota" style="margin-top:10px">Na prévia, os números são calculados com as mensalidades fictícias de Configurações e LGPD, Valores.</p></section>';
   }
+})();
+
+// Portal Dom Bosco | Equipe: app instalável (PWA), aviso "Instalar" e convite de primeiro acesso.
+// Igual ao Portal do Aluno e da Família (sistema/login-opcoes/PWA.md): service worker, aviso uma vez por aparelho
+// depois do login (Android/Chrome com beforeinstallprompt, iPhone com o passo a passo, computador), nunca já instalado.
+// Convite: a direção cria o acesso e manda pelo WhatsApp o link "Criar minha senha" (tela no visual do login).
+(function () {
+  "use strict";
+  var T = P.TELAS, A = P.ACOES, F = P.FORMS, B = P.B, HOJE = P.HOJE, V = P.V, U = P.U;
+  var ic = P.ic, esc = P.esc, st = P.st, fd = P.fd;
+  function S() { return P.S; }
+  function primeiro(n) { return String(n).split(" ")[0]; }
+  var KI = "pdb-instalar", KA = "pdb-inst-agora", adiado = null;
+  function lerLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function gravarLS(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function standalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+  function ios() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+  function celular() { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent); }
+  function plataforma() { if (ios()) return "ios"; if (adiado) return celular() ? "android" : "desk"; return celular() ? "android-menu" : "desk-menu"; }
+  U.standalone = standalone;
+
+  // altura do topo (faixa de prévia + cabeçalho visível): a tela de login ocupa exatamente o resto da tela
+  (function () {
+    var topo = document.querySelector(".topo"); if (!topo) return;
+    function medir() { document.documentElement.style.setProperty("--topo-h", topo.offsetHeight + "px"); }
+    medir(); window.addEventListener("resize", medir);
+    if ("ResizeObserver" in window) new ResizeObserver(medir).observe(topo);
+  })();
+
+  // ---------- service worker ----------
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { }); });
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); adiado = e; });
+  window.addEventListener("appinstalled", function () { gravarLS(KI, "instalado"); fechar(); P.toast("Pronto: o portal está instalado neste aparelho."); });
+
+  // ---------- aviso Instalar ----------
+  var BAIXAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
+  var SHARE = '<svg class="ios-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg>';
+  function conteudo(pl) {
+    var desk = pl == "desk" || pl == "desk-menu";
+    var cab = '<div class="inst-cab"><img src="icons/icon-192.png" alt="" width="48" height="48"><div><b id="inst-t">' + (desk ? "Instale o portal no computador" : "Instale o portal no celular") + "</b><span>Abre como um app, direto da tela de início. Sem loja e quase sem ocupar espaço.</span></div>" +
+      '<button class="inst-x" type="button" data-acao="inst-nao" aria-label="Fechar">' + ic("x") + "</button></div>";
+    if (pl == "android" || pl == "desk") return cab + '<div class="inst-ac"><button class="bt lj" type="button" data-acao="inst-sim">' + BAIXAR + (desk ? "Instalar no computador" : "Instalar") + '</button><button class="bt ln" type="button" data-acao="inst-nao">Agora não</button></div>';
+    if (pl == "ios") return cab + '<ol class="inst-passos"><li><span class="n">1</span><span>Toque em <b>Compartilhar</b> ' + SHARE + ' na barra do Safari.</span></li><li><span class="n">2</span><span>Escolha <b>Adicionar à Tela de Início</b>.</span></li></ol><div class="inst-ac"><button class="bt ln" type="button" data-acao="inst-nao">Entendi</button></div>';
+    if (pl == "android-menu") return cab + '<p class="inst-tx">No menu do navegador (o botão de três pontinhos), toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p><div class="inst-ac"><button class="bt ln" type="button" data-acao="inst-nao">Entendi</button></div>';
+    return cab + '<p class="inst-tx">No Chrome ou no Edge, use o botão de instalar na barra de endereço. No Safari do Mac, use Arquivo e depois Adicionar ao Dock.</p><div class="inst-ac"><button class="bt ln" type="button" data-acao="inst-nao">Entendi</button></div>';
+  }
+  function caixa() { var el = document.getElementById("inst"); if (!el) { el = document.createElement("div"); el.id = "inst"; el.className = "inst"; el.setAttribute("role", "dialog"); el.setAttribute("aria-labelledby", "inst-t"); el.hidden = true; document.body.appendChild(el); } return el; }
+  function mostrar() { if (standalone()) return; var el = caixa(), pl = plataforma(); el.dataset.pl = pl; el.innerHTML = conteudo(pl); el.hidden = false; var to = document.getElementById("toast"); if (to) to.classList.remove("on"); requestAnimationFrame(function () { el.classList.add("on"); }); }
+  function fechar() { var el = document.getElementById("inst"); if (!el) return; el.classList.remove("on"); el.hidden = true; }
+  U.depoisDoLogin = function () { try { sessionStorage.setItem(KA, "1"); } catch (e) { } };
+  U.posRender = function () {
+    var agora = null; try { agora = sessionStorage.getItem(KA); } catch (e) { }
+    if (!agora || !P.contaAtual()) return;
+    try { sessionStorage.removeItem(KA); } catch (e) { }
+    if (standalone() || lerLS(KI)) return;
+    gravarLS(KI, "visto");
+    setTimeout(mostrar, P.reduz ? 0 : 900);
+  };
+  A["inst-sim"] = function () {
+    if (!adiado) { mostrar(); return; }
+    var e = adiado; adiado = null; fechar();
+    try { e.prompt(); (e.userChoice || Promise.resolve({})).then(function (c) { gravarLS(KI, c && c.outcome == "accepted" ? "instalado" : "dispensado"); }); } catch (x) { }
+  };
+  A["inst-nao"] = function () { gravarLS(KI, "dispensado"); fechar(); };
+  A["inst-abrir"] = function () { mostrar(); };
+
+  // ---------- convite de primeiro acesso ----------
+  function base() { return location.origin + location.pathname; }
+  function linkConvite(c) { return base() + "#/convite?c=" + c.id + "&t=" + c.convite.tok; }
+  function msgConvite(c) { return "Olá, " + primeiro(c.nome) + ", seu acesso ao Portal da Equipe Dom Bosco está pronto. Toque aqui para criar sua senha: " + linkConvite(c); }
+  function token() { var a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = ""; for (var i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+  U.notaConvite = function (c) {
+    if (!c.convite) return "";
+    return c.convite.st == "Aceito" ? '<br><span class="nota">Convite aceito em ' + fd(c.convite.em) + "</span>" : '<br><span class="nota">Ainda não criou a senha</span>';
+  };
+  U.acaoConvite = function (c) { return c.convite && c.convite.st == "Enviado" && c.status != "Desligada" ? '<button class="bt dc" type="button" data-acao="convidar" data-id="' + c.id + '">Reenviar convite</button>' : ""; };
+  function abrirConviteDlg(c, novo) {
+    var el = document.getElementById("dlg");
+    el.innerHTML = '<div class="acoes-top"><h2 id="dlg-t">' + (novo ? "Acesso criado" : "Convite de primeiro acesso") + '</h2><button class="bt dc g-x" type="button" data-acao="fecharCamadas" aria-label="Fechar">' + ic("x") + "</button></div>" +
+      '<p style="margin-bottom:10px">' + esc(c.nome) + " · " + esc(P.PERFIS[c.papel].nome) + ". O convite vale por 7 dias. Quando a pessoa criar a senha, a situação muda para Convite aceito.</p>" +
+      U.msgBloco(c.nome + " (" + (c.tel || "celular cadastrado") + ")", msgConvite(c)) +
+      '<div class="acoes" style="margin-top:12px"><button class="bt dc" type="button" data-acao="copiarLink" data-id="' + c.id + '">' + ic("copiar") + 'Copiar o link</button><button class="bt ln" type="button" data-acao="abrirLinkConvite" data-id="' + c.id + '">Abrir o link (prévia)</button></div>' +
+      '<p class="nota" style="margin-top:10px">Na prévia, "Abrir o link" sai da sua conta e mostra o que a pessoa vê ao tocar no link.</p>';
+    U.abrirCamada(el);
+  }
+  A.convidar = function (b) {
+    var c = P.contaPor(b.dataset.id); if (!c) return;
+    c.convite = { st: "Enviado", em: HOJE, env: HOJE, tok: token() };
+    P.log("Enviou o convite de primeiro acesso para " + c.nome); P.salvar(); P.rerender(true); abrirConviteDlg(c, false);
+  };
+  A.copiarLink = function (b) { var c = P.contaPor(b.dataset.id), l = linkConvite(c); try { navigator.clipboard.writeText(l); } catch (e) { } P.toast("Link do convite copiado."); };
+  A.abrirLinkConvite = function (b) { var c = P.contaPor(b.dataset.id); U.fecharCamadas(true); location.hash = "#/convite?c=" + c.id + "&t=" + c.convite.tok; };
+
+  // criar o acesso de alguém da equipe que ainda não tem conta
+  function semConta() { var tem = {}; P.contas().forEach(function (c) { tem[c.func] = 1; }); return B.F.filter(function (f) { return !tem[f.id] && !(S().funcInativos || {})[f.id]; }); }
+  var PAPEIS = [["professor", "Professor"], ["secretaria", "Secretaria"], ["coordenacao", "Coordenação"], ["portaria", "Portaria"], ["direcao", "Direção"]];
+  function papelDe(f) { return f.setor == "Portaria" ? "portaria" : f.setor == "Secretaria" ? "secretaria" : f.setor == "Coordenação" ? "coordenacao" : f.setor == "Direção" ? "direcao" : "professor"; }
+  U.blocoConvidar = function () {
+    var L = semConta().filter(function (f) { return f.setor != "Cozinha" && f.setor != "Apoio"; });
+    return '<form class="cx form" data-form="criarAcesso"><h2>Convidar alguém da equipe</h2><p class="muted">Cria a conta da pessoa e monta a mensagem de WhatsApp com o link para ela criar a senha. Para alguém que acabou de chegar, use Funcionários, Novo funcionário.</p>' +
+      '<div class="linha2"><div class="campo"><label for="cv-f">Pessoa</label><select class="in" id="cv-f" name="func" data-muda="cvPapel">' + L.map(function (f) { return '<option value="' + f.id + '">' + esc(f.nome + " · " + f.cargo) + "</option>"; }).join("") + '</select></div><div class="campo"><label for="cv-p">Papel no portal</label><select class="in" id="cv-p" name="papel">' + PAPEIS.map(function (p) { return '<option value="' + p[0] + '"' + (L[0] && papelDe(L[0]) == p[0] ? " selected" : "") + ">" + p[1] + "</option>"; }).join("") + '</select></div></div><button class="bt gr" type="submit">Criar o acesso e convidar</button></form>';
+  };
+  function login(n) { return n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(" ").filter(function (x, i, l) { return i == 0 || i == l.length - 1; }).join(".") + "@dombosco.exemplo"; }
+  function criarConta(f, papel) {
+    var s = S(), id = "k" + (s.contas.length + 1); while (P.contaPor(id)) id += "x";
+    var c = { id: id, func: f.id, nome: f.nome, papel: papel, login: f.email || login(f.nome), tel: f.tel, status: "Ativa", aparelhos: [], ultimo: "", sessoes: 0, convite: { st: "Enviado", em: HOJE, env: HOJE, tok: token() } };
+    s.contas.push(c); s.avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "in", txt: "Conta de " + f.nome + " criada por " + ((P.contaAtual() || {}).nome || "Direção") + "; convite enviado." });
+    P.log("Criou o acesso de " + f.nome + " (" + P.PERFIS[papel].nome + ") e enviou o convite"); P.salvar();
+    return c;
+  }
+  F.criarAcesso = function (f) { var fu = P.func(f.func.value); if (!fu) return; var c = criarConta(fu, f.papel.value); P.rerender(true); abrirConviteDlg(c, true); };
+  A.cvPapel = function (sel) { var fu = P.func(sel.value), p = document.getElementById("cv-p"); if (fu && p) p.value = papelDe(fu); };
+
+  // cadastro de funcionário novo (com acesso e convite)
+  (S().funcNovos || []).forEach(P.addFunc);
+  T.novoFunc = function () {
+    return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + U.ph("Direção · RH", "Novo funcionário", "Cadastro de quem acabou de chegar. Se a pessoa vai usar o portal, o acesso e o convite saem daqui mesmo.") +
+      '<form class="cx form" data-form="novoFunc" style="max-width:760px" novalidate><div class="campo"><label for="nf-n">Nome completo</label><input type="text" id="nf-n" name="nome" autocomplete="off"></div>' +
+      '<div class="linha2"><div class="campo"><label for="nf-t">Celular com DDD</label><input type="tel" id="nf-t" name="tel" inputmode="tel" placeholder="(11) 91234-5678"></div><div class="campo"><label for="nf-e">E-mail da escola</label><input type="text" id="nf-e" name="email" inputmode="email" placeholder="nome.sobrenome@dombosco.exemplo"></div></div>' +
+      '<div class="linha2"><div class="campo"><label for="nf-c">Cargo</label><input type="text" id="nf-c" name="cargo" placeholder="Ex.: Professora do 2º ano"></div><div class="campo"><label for="nf-s">Setor</label>' + U.sel("setor", ["Pedagógico", "Secretaria", "Coordenação", "Portaria", "Direção", "Apoio", "Cozinha"], "Pedagógico", "nf-s") + "</div></div>" +
+      '<div class="campo"><label for="nf-u">Turno</label>' + U.sel("turno", ["Manhã", "Tarde", "Integral", "Manhã e tarde"], "Manhã", "nf-u") + "</div>" +
+      '<fieldset><legend>Acesso ao portal</legend>' + U.opcs("papel", [["", "Sem acesso"]].concat(PAPEIS), "professor") + "</fieldset>" +
+      U.aoSalvar(["a pessoa entra no cadastro da equipe", "se tiver acesso, a conta é criada e a mensagem de WhatsApp com o link para criar a senha fica pronta", "a situação aparece em Configurações, Contas e acessos: Convite enviado, depois Convite aceito"]) +
+      '<p class="erro" role="alert"></p><button class="bt gr" type="submit">Salvar e convidar</button></form>';
+  };
+  F.novoFunc = function (f) {
+    var e = f.querySelector(".erro"), nome = f.nome.value.trim().replace(/\s+/g, " "), tel = f.tel.value.trim(), papel = (f.querySelector("[name=papel]:checked") || {}).value || "";
+    if (nome.split(" ").length < 2) { e.textContent = "Escreva o nome completo."; f.nome.focus(); return; }
+    if (papel && tel.replace(/\D/g, "").length < 10) { e.textContent = "Para receber o convite, a pessoa precisa de um celular com DDD."; f.tel.focus(); return; }
+    var s = S(); s.funcNovos = s.funcNovos || [];
+    var fu = { id: "fn" + (s.funcNovos.length + 1), nome: nome, cargo: f.cargo.value.trim() || "Professor", setor: f.setor.value, turno: f.turno.value, tel: tel || "não informado", email: f.email.value.trim(), desde: +HOJE.slice(0, 4), vinculo: "CLT", carga: "a definir", docs: [{ nome: "ASO admissional", val: HOJE }, { nome: "Certidão de antecedentes criminais", val: HOJE }, { nome: "Primeiros socorros (Lei Lucas)", val: HOJE }] };
+    s.funcNovos.push(fu); P.addFunc(fu); P.log("Cadastrou o funcionário " + nome);
+    if (!papel) { P.salvar(); P.toast(nome + " entrou no cadastro da equipe."); P.ir("#/funcionarios/" + fu.id); return; }
+    var c = criarConta(fu, papel); P.ir("#/config/contas"); setTimeout(function () { abrirConviteDlg(c, true); }, 60);
+  };
+
+  // ---------- tela Criar minha senha (no visual do login) ----------
+  T.abrirConvite = function (r) {
+    var c = P.contaPor(r.q.c);
+    if (P.contaAtual()) P.sairConta();
+    V.voltar = null; V.lg = { passo: "criar", conta: c ? c.id : null, tok: r.q.t || "", invalido: !c };
+  };
+  function ola(t, s) { return '<div class="lg-ola"><h2>' + t + "</h2><p>" + s + "</p></div>"; }
+  var OLHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function regras(c, s1, s2) {
+    var n = String(s1 || ""), nomes = c ? c.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(" ").filter(function (x) { return x.length > 2; }) : [], b = n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    var usuario = c ? c.login.split("@")[0] : "";
+    return [["tam", "Pelo menos 10 caracteres", n.length >= 10], ["mix", "Letras e números", /[a-zA-Z]/.test(n) && /\d/.test(n)], ["nome", "Sem o seu nome ou o seu e-mail", n.length > 0 && !nomes.some(function (x) { return b.indexOf(x) > -1; }) && (!usuario || b.indexOf(usuario) < 0)], ["igual", "As duas senhas iguais", n.length > 0 && n === s2]];
+  }
+  function listaRegras(c, s1, s2) { return regras(c, s1, s2).map(function (x) { return '<li class="' + (x[2] ? "ok" : "") + '" data-r="' + x[0] + '"><span class="rg-ic" aria-hidden="true">' + (x[2] ? "✓" : "") + "</span>" + x[1] + '<span class="sr">' + (x[2] ? ": cumprida" : ": falta") + "</span></li>"; }).join(""); }
+  T.loginExtra = function (g, c) {
+    if (g.passo == "pendente" && c) return ola("Falta criar a sua senha", "Olá, " + esc(primeiro(c.nome)) + ".") + '<div class="alerta al" role="status"><h3>O seu acesso foi criado pela direção, mas a senha ainda não.</h3><p>Use o link do convite que chegou no seu WhatsApp em ' + fd(c.convite.env || c.convite.em) + '. Se não achar, peça à direção para reenviar.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar</button>';
+    if (g.passo == "criar") {
+      if (!c || g.invalido) return ola("Link de convite inválido", "Este link não abre nenhum convite.") + '<p class="lg-nota">Peça à direção da escola um convite novo.</p><button class="bt ln gr" type="button" data-acao="lgVolta">Ir para o login</button>';
+      if (c.convite && c.convite.st == "Aceito") return ola("Este convite já foi usado", "A senha de " + esc(primeiro(c.nome)) + " já foi criada em " + fd(c.convite.em) + ".") + '<button class="bt lj gr" type="button" data-acao="lgVolta">Entrar com e-mail e senha</button>';
+      if (g.tok && c.convite && g.tok != c.convite.tok) return ola("Este link não vale mais", "A direção enviou um convite mais novo.") + '<p class="lg-nota">Use o link da mensagem mais recente ou peça à direção para reenviar.</p><button class="bt ln gr" type="button" data-acao="lgVolta">Ir para o login</button>';
+      return '<form class="lg-form" data-form="lgCriar" novalidate>' + ola("Criar minha senha", "Olá, " + esc(primeiro(c.nome)) + ". Seu acesso ao Portal da Equipe está pronto. Crie a sua senha para entrar.") +
+        '<div class="campo"><label for="lg-cu">Seu e-mail de acesso</label><input type="text" id="lg-cu" value="' + esc(c.login) + '" readonly autocomplete="username"></div>' +
+        '<div class="campo"><label for="lg-n1">Senha nova</label><div class="lg-in"><input type="password" id="lg-n1" name="s1" autocomplete="new-password" data-digita="lgRegras" aria-describedby="lg-rg"><button class="lg-olho" type="button" data-acao="lgOlhoN" data-alvo="lg-n1" aria-label="Mostrar a senha" aria-pressed="false">' + OLHO + "</button></div></div>" +
+        '<div class="campo"><label for="lg-n2">Repita a senha</label><div class="lg-in"><input type="password" id="lg-n2" name="s2" autocomplete="new-password" data-digita="lgRegras" aria-describedby="lg-rg"><button class="lg-olho" type="button" data-acao="lgOlhoN" data-alvo="lg-n2" aria-label="Mostrar a senha" aria-pressed="false">' + OLHO + "</button></div></div>" +
+        '<ul class="lg-regras" id="lg-rg" aria-live="polite">' + listaRegras(c, "", "") + '</ul><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Continuar</button></form><p class="lg-termos">Acesso só para a equipe do colégio. A conta é pessoal e cada entrada fica registrada.</p>';
+    }
+    if (g.passo == "criarCod" && c) return '<form class="lg-form" data-form="lgCriarCod" novalidate>' + ola("Confirme que é você", "Enviamos um código de 6 números para o WhatsApp do celular terminado em 0000. Na prévia, qualquer código de 6 números serve.") +
+      '<div class="campo"><label for="lg-cc">Código</label><input type="text" class="cod" id="lg-cc" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Ativar o meu acesso</button></form>';
+    if (g.passo == "criado" && c) return ola("Acesso ativado", "Pronto, " + esc(primeiro(c.nome)) + ". A partir de agora você entra com " + esc(c.login) + " e a senha que acabou de criar.") +
+      (standalone() ? "" : '<div class="lg-inst"><img src="icons/icon-192.png" alt="" width="48" height="48"><div><b>Instale o portal neste aparelho</b><span>Abre como um app, direto da tela de início.</span></div><button class="bt ln" type="button" data-acao="inst-abrir">' + BAIXAR + "Instalar</button></div>") +
+      '<button class="bt lj gr" type="button" data-acao="lgEntrarCriado">Entrar no portal</button>';
+    return "";
+  };
+  A.lgRegras = function () { var c = P.contaPor(V.lg.conta), a = document.getElementById("lg-n1"), b = document.getElementById("lg-n2"), ul = document.getElementById("lg-rg"); if (ul && a && b) ul.innerHTML = listaRegras(c, a.value, b.value); var e = document.querySelector("form[data-form=lgCriar] .erro"); if (e) e.textContent = ""; };
+  A.lgOlhoN = function (b) { var i = document.getElementById(b.dataset.alvo), ver = i.type == "password"; i.type = ver ? "text" : "password"; b.setAttribute("aria-pressed", ver); b.setAttribute("aria-label", ver ? "Esconder a senha" : "Mostrar a senha"); };
+  F.lgCriar = function (f) {
+    var c = P.contaPor(V.lg.conta), e = f.querySelector(".erro"), falta = regras(c, f.s1.value, f.s2.value).filter(function (x) { return !x[2]; });
+    if (falta.length) { e.textContent = "Falta: " + falta.map(function (x) { return x[1].toLowerCase(); }).join("; ") + "."; f.s1.focus(); return; }
+    V.lg = { passo: "criarCod", conta: c.id }; T.caixaLogin(); var i = document.getElementById("lg-cc"); if (i) i.focus();
+  };
+  F.lgCriarCod = function (f) {
+    var c = P.contaPor(V.lg.conta), e = f.querySelector(".erro");
+    if (!/^\d{6}$/.test(f.cod.value.trim())) { e.textContent = "O código tem 6 números."; f.cod.focus(); return; }
+    c.convite = { st: "Aceito", em: HOJE, env: c.convite.env || c.convite.em };
+    S().avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "in", txt: c.nome + " criou a senha e ativou o acesso (convite aceito)." });
+    P.salvar(); V.lg = { passo: "criado", conta: c.id }; T.caixaLogin();
+  };
+  A.lgEntrarCriado = function () { var c = P.contaPor(V.lg.conta); if (c) T.entrarConta(c); };
 })();
 P.iniciar();
 

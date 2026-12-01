@@ -7,7 +7,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 7, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 8, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -182,6 +182,10 @@ var DADOS_EQUIPE = (function () {
     S.contas = C.map(function (c) { return { id: c[0], func: c[1].id, nome: c[1].nome, papel: c[2], login: login(c[1].nome), status: "Ativa", aparelhos: c[3], ultimo: c[4], sessoes: c[3].length }; });
     var tmp = S.contas[7]; tmp.status = "Temporária"; tmp.ate = addDias(HOJE, 9); tmp.cargo = HOMENS.indexOf(tmp.nome.split(" ")[0]) > -1 ? "Professor substituto" : "Professora substituta"; tmp.motivo = "Cobre a turma " + tInf.serie + " da tarde enquanto a professora está afastada"; tmp.turmas = [tInf.id];
     S.contas[6].turmas = T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }).map(function (t) { return t.id; });
+    // convites de primeiro acesso: quem já criou a senha e uma conta com o convite ainda pendente
+    S.contas.forEach(function (c, i) { c.convite = { st: "Aceito", em: c.status == "Temporária" ? subUteis(HOJE, 2) : subUteis(HOJE, 40 + i * 3), env: c.status == "Temporária" ? subUteis(HOJE, 3) : subUteis(HOJE, 42 + i * 3) }; });
+    var aux = achar(function (f) { return f.cargo == "Auxiliar de secretaria" && f.turno == "Manhã"; });
+    if (aux) S.contas.push({ id: "k9", func: aux.id, nome: aux.nome, papel: "secretaria", login: login(aux.nome), status: "Ativa", aparelhos: [], ultimo: "", sessoes: 0, convite: { st: "Enviado", em: subUteis(HOJE, 1), env: subUteis(HOJE, 1), tok: "7Q4M2K" } });
 
     // implantação: o que acontece depois do contrato assinado (exemplo fictício, a escola começa a usar)
     S.implantacao = [

@@ -1,5 +1,5 @@
 /* LOGIN, estilo 3 "Cartão central com o monograma": fundo gelo, monograma que desenha o visto, formulário num cartão. */
-.lg-3{min-height:calc(100vh - 48px);display:grid;place-items:center;padding:40px 20px;background:var(--gelo);position:relative;overflow:hidden}
+.lg-3{min-height:calc(100vh - var(--topo-h,44px));min-height:calc(100dvh - var(--topo-h,44px));display:grid;place-items:center;padding:40px 20px;background:var(--gelo);position:relative;overflow:hidden}
 .lg-3:before{content:"";position:absolute;left:50%;top:-38vh;width:120vh;height:60vh;transform:translateX(-50%);border-radius:50%;background:var(--nuvem);z-index:0}
 .lg-col{position:relative;z-index:1;width:min(460px,100%);display:grid;gap:20px;justify-items:center}
 .lg-mono{width:132px;height:92px}

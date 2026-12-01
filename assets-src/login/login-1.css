@@ -1,5 +1,5 @@
 /* LOGIN, estilo 1 "Dividida com a marca": painel marinho com a marca à esquerda, formulário limpo à direita. */
-.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 48px)}
+.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - var(--topo-h,44px));min-height:calc(100dvh - var(--topo-h,44px))}
 .lg-pn{position:relative;overflow:hidden;background:var(--marinhoD);color:#FFFFFF;padding:44px 56px;display:flex;flex-direction:column;gap:28px;min-width:0}
 [data-tema="escuro"] .lg-pn{background:#08122A}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .lg-pn{background:#08122A}}
@@ -26,7 +26,7 @@
 .lg-dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
 @media (min-width:900px){.tela-login header{display:none}}
 @media (max-width:899px){
- .lg-1{grid-template-columns:minmax(0,1fr);min-height:0}
+ .lg-1{grid-template-columns:minmax(0,1fr)}
  .lg-pn{padding:22px 20px 26px;gap:12px}
  .lg-pn .lg-marca,.lg-cr{display:none}
  .lg-esp{display:none}
@@ -35,4 +35,21 @@
  .lg-visto{position:static;align-self:flex-start;width:132px;height:auto;margin:-4px 0 -6px -14px;opacity:1}
  .lg-agua{width:240px;right:-60px;bottom:-40px}
  .lg-dir{padding:28px 20px 36px;place-items:start center}
+}
+/* Equipe: sem rodapé, a tela de login ocupa exatamente a altura da tela no computador (sem rolagem); a coluna do formulário rola sozinha só se não couber */
+@media (min-width:900px){
+ .lg-1{height:calc(100vh - var(--topo-h,44px));height:calc(100dvh - var(--topo-h,44px));min-height:0}
+ .lg-dir{overflow-y:auto}
+}
+@media (min-width:900px) and (max-height:860px){
+ .lg-pn{padding:28px 48px;gap:16px}
+ .lg-esp{min-height:24px}
+ .lg-tt{gap:10px}
+ .lg-tt h1{font-size:clamp(40px,4.2vw,54px)}
+ .lg-tt .lead{font-size:17px}
+ .lg-dir{padding:24px 32px}
+ .lg-fm,.lg-form,.lg-box{gap:12px}
+ .lg-ola h2{font-size:34px}
+ .lg-fm input[type=text],.lg-fm input[type=password]{min-height:48px}
+ .lg-fm .bt.gr{min-height:50px}
 }
