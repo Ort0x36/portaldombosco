@@ -2288,7 +2288,10 @@ var P = (function () {
     var al = P.aluno(d.alunoId) || (Array.isArray(d.alunos) && P.aluno(d.alunos[0]));
     if (!d || (d.tipo != "autorizado" && d.tipo != "pedido") || !al) { P.toast("O link do Portal da Família está incompleto."); return "#/pedidos"; }
     var alunos = (Array.isArray(d.alunos) ? d.alunos : [al.id]).filter(function (id) { return P.aluno(id); });
-    var id = "P-" + (4300 + P.seq()), resp = P.respPrincipal(al).nome, x;
+    // o Portal da Família manda o protocolo dele ("id"): a família e a secretaria veem o mesmo número, sem duplicar
+    var idF = /^P-\d{3,6}$/.test(String(d.id || "")) ? d.id : "";
+    if (idF && ped(idF)) { s.ponte[raw] = idF; V.chegou = idF; return "#/pedidos/" + idF; }
+    var id = idF || "P-" + (4300 + P.seq()), resp = P.respPrincipal(al).nome, x;
     if (d.tipo == "autorizado") {
       var doc = String(d.documento || d.doc || "").replace(/\D/g, "");
       x = { id: id, tipo: "Inclusão de autorizado", aluno: al.id, alunos: alunos, solicitante: corta(d.quemPediu || resp, 60), canal: "Portal da Família", aberto: HOJE, prazo: DADOS.addUteis(HOJE, 1), resp: P.PERFIS.secretaria.pessoa, status: "Aguardando aprovação", obs: "", dados: { nome: corta(d.nome, 60) || "Nome não informado", par: corta(d.parentesco || d.par, 30) || "Outro", doc: doc.slice(-3) || "000", val: /^\d{4}-\d{2}-\d{2}$/.test(d.validade || "") ? d.validade : "2027-12-31", ret: corta(d.retirada || d.formaRetirada || d.ret, 20), veic: corta(d.veiculo || d.veic, 60), obs: corta(d.observacao || d.obs, 80) }, hist: [{ st: "Pedido pelo Portal da Família", em: HOJE, por: corta(d.quemPediu || resp, 60) }] };
