@@ -200,7 +200,7 @@
       '<label class="sr" for="f-origem">Origem</label>' + sel("origem", [["", "Todas as origens"], "Site", "WhatsApp", "Instagram", "Indicação", "Google"], V.origem || "", "f-origem", ' data-muda="filtroOrigem"') +
       '<div class="seg2" role="group" aria-label="Ver como"><button type="button" data-acao="mVista" data-v="lista" aria-pressed="' + (V.mVista != "quadro") + '">Lista</button><button type="button" data-acao="mVista" data-v="quadro" aria-pressed="' + (V.mVista == "quadro") + '">Quadro</button></div></div>';
     h += '<div id="m-lista">' + listaFunil() + "</div>";
-    if (gaveta) h += gaveta;
+    if (gaveta) h = '<div class="funil-fundo" aria-hidden="true" inert>' + h + "</div>" + gaveta;  // com a gaveta aberta, o funil fica fora do leitor de tela e do teclado
     if (V.destaque) {
       var dz = V.destaque; V.destaque = null;
       P.aoRender(function () {

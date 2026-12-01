@@ -188,6 +188,9 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
  .ds-tabela td{display:block;padding:0;border:0}
  .ds-tabela td.ds-td-fora{display:none}
  .ds-tabela td.ds-td-p{font-weight:700;font-size:16px;line-height:1.35}
+ .ds-tabela tr{position:relative}
+ .ds-tabela td.ds-td-p a{display:inline-block;padding:13px 0;margin:-13px 0}
+ .ds-tabela td.ds-td-p a:after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}
  .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}}

@@ -222,6 +222,9 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
  .ds-tabela td{display:block;padding:0;border:0}
  .ds-tabela td.ds-td-fora{display:none}
  .ds-tabela td.ds-td-p{font-weight:700;font-size:16px;line-height:1.35}
+ .ds-tabela tr{position:relative}
+ .ds-tabela td.ds-td-p a{display:inline-block;padding:13px 0;margin:-13px 0}
+ .ds-tabela td.ds-td-p a:after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}
  .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}}
@@ -2532,7 +2535,7 @@ var P = (function () {
       '<label class="sr" for="f-origem">Origem</label>' + sel("origem", [["", "Todas as origens"], "Site", "WhatsApp", "Instagram", "Indicação", "Google"], V.origem || "", "f-origem", ' data-muda="filtroOrigem"') +
       '<div class="seg2" role="group" aria-label="Ver como"><button type="button" data-acao="mVista" data-v="lista" aria-pressed="' + (V.mVista != "quadro") + '">Lista</button><button type="button" data-acao="mVista" data-v="quadro" aria-pressed="' + (V.mVista == "quadro") + '">Quadro</button></div></div>';
     h += '<div id="m-lista">' + listaFunil() + "</div>";
-    if (gaveta) h += gaveta;
+    if (gaveta) h = '<div class="funil-fundo" aria-hidden="true" inert>' + h + "</div>" + gaveta;  // com a gaveta aberta, o funil fica fora do leitor de tela e do teclado
     if (V.destaque) {
       var dz = V.destaque; V.destaque = null;
       P.aoRender(function () {
