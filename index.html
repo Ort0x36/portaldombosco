@@ -2474,6 +2474,7 @@ var P = (function () {
       history.replaceState(null, "", "#/matriculas");
       if (id) { V.destaque = id; setTimeout(function () { P.toast("Novo pedido de visita recebido pelo site. O cartão está em Interessado."); }, 400); }
     }
+    if (r.q.etapa != null && r.q.etapa !== "") { var ne = +r.q.etapa; V.etapaF = ne >= 0 && ne < ETAPAS.length ? ne : null; history.replaceState(null, "", "#/matriculas"); }  // EQ5: etapa no endereço
     var sub = r.seg[0];
     if (sub == "vagas") return telaVagas();
     if (sub == "rematricula") return telaRemat();
@@ -2493,7 +2494,7 @@ var P = (function () {
     var s = S(), pode = P.total("matriculas"), L = s.leads, n = L.length;
     var cont = ETAPAS.map(function (e) { return L.filter(function (l) { return l.etapa == e; }).length; });
     var visit = L.filter(function (l) { return ETAPAS.indexOf(l.etapa) >= 2; }).length, mat = cont[6];
-    var h = ph("Secretaria · captação", "Matrículas 2027", "", pode ? '<a class="bt lj" href="#/matriculas/novo">' + ic("mais") + "Novo interessado</a>" : "");
+    var h = ph("Matrículas 2027 · captação", "Funil de matrículas", "Interessados de todas as origens, da primeira conversa até a matrícula.", pode ? '<a class="bt lj" href="#/matriculas/novo">' + ic("mais") + "Novo interessado</a>" : "");
     if (P.perfil == "secretaria") h += U.blocoHoje();
     h += abasMat("matriculas");
     h += '<section class="fbar-w" aria-label="Funil de matrículas"><div class="fbar" role="group" aria-label="Filtrar por etapa">' + ETAPAS.map(function (e, i) {
@@ -2586,7 +2587,7 @@ var P = (function () {
   function telaLead(l) {
     var pode = P.total("matriculas"), i = ETAPAS.indexOf(l.etapa);
     if (l.novo && pode) { l.novo = false; P.salvar(); }
-    var g = '<div class="veu" data-acao="fecharGaveta"></div><aside class="gaveta" role="dialog" aria-modal="true" aria-labelledby="g-t"><div class="g-top"><div><span class="eb">' + esc(l.etapa) + " · origem: " + esc(l.origem) + '</span><h2 id="g-t">' + esc(l.resp) + '</h2></div><a class="bt dc g-x" href="#/matriculas" aria-label="Fechar">' + ic("x") + "</a></div>";
+    var g = '<div class="veu" data-acao="fecharGaveta"></div><aside class="gaveta" role="dialog" aria-modal="true" aria-labelledby="g-t"><div class="g-top"><div>' + DS.trilha([{ rotulo: "Matrículas 2027", href: "#/matriculas" }, { rotulo: l.resp }]) + '<span class="eb">' + esc(l.etapa) + " · origem: " + esc(l.origem) + '</span><h2 id="g-t">' + esc(l.resp) + '</h2></div><a class="bt dc g-x" href="#/matriculas" aria-label="Fechar">' + ic("x") + "</a></div>";
     g += '<div class="g-c"><dl class="dl">' +
       "<div><dt>Telefone</dt><dd>" + (l.tel ? esc(l.tel) : "Chega com a mensagem do WhatsApp") + "</dd></div>" +
       "<div><dt>" + (l.filhos.length > 1 ? "Alunos" : "Aluno") + "</dt><dd>" + l.filhos.map(function (f) { return esc((f.nome || "Nome não informado") + " · " + (f.serie ? f.serie + " em 2027" : "série a confirmar") + (f.nasc ? " · nascimento " + fdc(f.nasc) : "")); }).join("<br>") + "</dd></div>" +
