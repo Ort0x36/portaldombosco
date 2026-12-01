@@ -273,7 +273,7 @@
     var r = P.rota(), dentro = !!P.perfil && !!r.mod && r.mod != "entrar";
     document.documentElement.classList.toggle("com-acoes", dentro);
     // em tela de formulário a ação principal é o botão do próprio formulário: o "+ Registrar" do celular sai do caminho
-    var form = /\/(nova|novo|encerrar)\b|\/(atraso|saida)\/|\/lead\/|\/chamada/.test(location.hash);
+    var form = /\/(nova|novo|encerrar)\b|\/(atraso|saida)\/|\/lead\/|\/chamada|^#\/portaria/.test(location.hash);
     var fab = document.querySelector(".fab"); if (fab) fab.hidden = !dentro || form;
     fecharCamadas(true);
   };

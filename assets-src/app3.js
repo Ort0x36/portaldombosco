@@ -17,7 +17,8 @@
     return L.map(function (a) {
       var info = av(a.nome) + "<div><b>" + esc(a.nome) + "</b><small>" + esc(nomeT(a.turma)) + (a.sozinho ? " · pode sair sozinho(a)" : "") + "</small></div>";
       if (modo == "atraso" || modo == "saida") return '<a class="ra" href="#/portaria/' + modo + "/" + a.id + '">' + info + ic("seta") + "</a>";
-      return '<div class="ra">' + info + (pode ? '<span class="acoes"><a class="bt dc" href="#/portaria/atraso/' + a.id + '">Atraso</a><a class="bt dc" href="#/portaria/saida/' + a.id + '">Saída</a></span>' : "") + "</div>";
+      // EQ2: nome em cima, inteiro; os dois botões grandes embaixo, metade cada (antes espremiam o nome em 3 linhas)
+      return '<div class="ra ra-2">' + info + (pode ? '<span class="ra-ac">' + DS.botao({ rotulo: "Atraso", tipo: "secundario", grande: true, href: "#/portaria/atraso/" + a.id, icone: "relogio" }) + DS.botao({ rotulo: "Saída", tipo: "secundario", grande: true, href: "#/portaria/saida/" + a.id, icone: "seta" }) + "</span>" : "") + "</div>";
     }).join("");
   }
   function campoBusca(modo, rot) {
@@ -38,23 +39,25 @@
     V.bq = V.bqModo == "home" ? V.bq : ""; V.bqModo = "home";
     var s = S(), dentro = s.visitantes.filter(function (v) { return !v.saida; }).length;
     var h = ph("Portaria · " + P.fdl(HOJE) + " · " + P.agora(), "Quem está chegando ou saindo?", "Busque o aluno pelo nome ou pela turma.");
-    if (!P.total("portaria")) h += so("os registros são feitos pela portaria");
+    var reg = P.total("portaria");
+    if (!reg) h += DS.alerta({ tom: "info", titulo: "Você consulta esta tela", texto: "Quem registra atraso, saída e visitante é a portaria. Aqui você busca o aluno e vê os registros de hoje." });
     h += campoBusca("home", "Buscar aluno");
     if (P.perfil == "portaria") h += U.blocoHoje();
-    h += '<div class="atalhos">' +
+    h += '<div class="atalhos">' + (reg ?
       '<a class="atalho" href="#/portaria/atraso">' + DB.ico("relogio") + "Registrar atraso<small>" + P.plural(s.atrasos.length, "atraso hoje", "atrasos hoje") + "</small></a>" +
-      '<a class="atalho" href="#/portaria/saida">' + DB.ico("escudo") + "Saída antecipada<small>confere os autorizados</small></a>" +
+      '<a class="atalho" href="#/portaria/saida">' + DB.ico("escudo") + "Saída antecipada<small>confere os autorizados</small></a>" : "") +
       '<a class="atalho" href="#/portaria/visitantes">' + DB.ico("conversa") + "Visitantes<small>" + P.plural(dentro, "na escola agora", "na escola agora") + "</small></a>" +
       '<a class="atalho" href="#/portaria/hoje">' + DB.ico("calendario") + "Registros de hoje<small>atrasos, saídas e alertas</small></a></div>";
     h += '<section class="cx"><div class="cx-h"><h2>Últimos registros</h2><a href="#/portaria/hoje">Ver todos</a></div><ul class="lista">' + U.feed(5) + "</ul></section>";
     return h;
   };
   function telaEscolher(modo) {
+    if (!P.total("portaria")) return semPerm();  // EQ2: quem só consulta não entra num fluxo que não pode terminar
     if (V.bqModo != modo) { V.bq = ""; V.bqModo = modo; }
     P.aoRender(function () { var i = document.getElementById("bq"); if (i && innerWidth > 700) i.focus(); });
     return '<a class="lk" href="#/portaria">Voltar para a portaria</a>' + ph("Portaria", modo == "atraso" ? "Registrar atraso" : "Saída antecipada", modo == "atraso" ? "Busque o aluno que chegou atrasado. A hora entra sozinha." : "Busque o aluno. Em seguida, o portal mostra quem pode buscar.") + campoBusca(modo, "Buscar aluno");
   }
-  function semPerm() { return '<a class="lk" href="#/portaria/hoje">Ver os registros de hoje</a>' + ph("Portaria", "Só a portaria registra", "Seu perfil (" + P.nomePerfil() + ") consulta os registros da portaria, mas não registra atraso nem saída.") ; }
+  function semPerm() { return DS.cabecalho({ area: "Portaria", titulo: "Só a portaria registra", voltar: { href: "#/portaria", rotulo: "Voltar para a portaria" }, sobre: "Seu perfil (" + P.nomePerfil() + ") consulta os registros da portaria, mas não registra atraso nem saída." }) + DS.vazio({ tom: "bloqueio", titulo: "Registro de atraso e saída é da portaria", texto: "Para ver o que a portaria registrou hoje, abra os registros do dia.", acao: DS.botao({ rotulo: "Ver os registros de hoje", tipo: "secundario", href: "#/portaria/hoje" }) }); }
 
   // ----- atraso -----
   function msgAtraso(a, x) {

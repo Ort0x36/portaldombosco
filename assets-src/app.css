@@ -590,3 +590,12 @@ html.menu-on .inst,body.menu-on .inst{display:none!important}
 .lg-inst b{display:block;font-size:16px}.lg-inst span{display:block;font-size:14px;color:var(--suave)}
 .lg-inst .bt{grid-column:1/-1}
 input[readonly]{background:var(--nuvem);color:var(--suave)}
+/* ---------- EQ2 portaria: alvos de 48 px ou mais e resultado da busca com o nome inteiro ---------- */
+.res .ra-2{flex-wrap:wrap}
+.res .ra-2>div{flex:1 1 200px}
+.ra-ac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+@media (min-width:760px){.ra-ac{width:auto;min-width:300px}}
+.perfil-portaria .bt,.perfil-portaria .lk,.perfil-portaria .opcs span,.perfil-portaria .abas a,.perfil-portaria .abas button,.perfil-portaria .cx-h a,.perfil-portaria .atalho{min-height:48px}
+.perfil-portaria .cx-h a,.perfil-portaria .lk{display:inline-flex;align-items:center}
+.perfil-portaria .opcs span{padding:10px 16px;font-size:16px}
+.perfil-portaria .lista .t a,.perfil-portaria .lista a{display:inline-flex;align-items:center;min-height:48px}
