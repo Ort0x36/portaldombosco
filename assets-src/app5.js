@@ -29,21 +29,38 @@
   function ola(t, s) { return '<div class="lg-ola"><h2>' + t + "</h2><p>" + s + "</p></div>"; }
   function nomePagina(h) { var m = String(h || "").replace(/^#\/?/, "").split(/[/?]/)[0]; m = m == "turmas" ? "alunos" : m; var x = P.MODS.filter(function (k) { return k.id == m; })[0]; return x ? x.nome : "a página que você pediu"; }
   var TERMOS = '<p class="lg-termos">Acesso só para a equipe do colégio. A conta é pessoal e cada entrada fica registrada.</p>';
+  var SITE_ESCOLA = "https://dombosco-eta.vercel.app/";
+  function rodLogin() { return '<p class="lg-sec"><button type="button" data-acao="lgPrimeiro">Primeiro acesso</button> · <a href="' + SITE_ESCOLA + '" target="_blank" rel="noopener">Site da escola' + DS.ic("externo") + "</a></p>" + TERMOS; }
+  // EQ1: campos do DS (erro ao lado do campo, máscara), código com reenviar em 30 s, ajuda para quem perdeu o número, primeiro acesso explicado
   T.loginBox = function () {
     var g = V.lg, c = g.conta ? P.contaPor(g.conta) : null;
     if (g.passo == 2 && c) return '<form class="lg-form" data-form="lgCodigo" novalidate>' + ola("Código de verificação", "Olá, " + esc(primeiro(c.nome)) + ". Digite o código de 6 números do aplicativo autenticador ou do WhatsApp do celular terminado em 0000.") +
-      '<div class="campo"><label for="lg-c">Código</label><input type="text" class="cod" id="lg-c" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="' + esc(g.cod || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="lgVolta">Usar outra conta</button></form>' + TERMOS;
+      DS.campo({ id: "lg-c", nome: "cod", rotulo: "Código", mascara: "codigo", valor: g.cod || "", ajuda: "Na prévia, qualquer código de 6 números serve." }) +
+      DS.botao({ rotulo: "Entrar", tipo: "primario", grande: true, largo: true, submit: true }) +
+      '<div class="lg-reenv" id="lg-reenv">' + reenviarHtml() + "</div>" +
+      '<p class="lg-sec"><button type="button" data-acao="lgSemNumero">Não tenho mais acesso a este número</button></p>' + (g.semNumero ? DS.alerta({ tom: "info", titulo: "Fale com a secretaria da escola", texto: "Por segurança, o código vai só para o número cadastrado na sua conta. A secretaria confere quem você é e atualiza o número; a direção confirma a troca e o novo número passa a receber o código." }) : "") +
+      '<button class="lk" type="button" data-acao="lgVolta">Usar outra conta</button></form>' + TERMOS;
     if (g.passo == "bloq" && c) return ola("Entrar", "Este e-mail não tem mais acesso.") + '<div class="alerta pe" role="alert"><h3>Este acesso foi encerrado pela direção em ' + fdc(c.desligada ? c.desligada.em : DADOS.addDias(c.ate, 1)) + '.</h3><p>A conta ' + esc(c.login) + ' não entra mais, de nenhum aparelho. Se for um engano, fale com a direção da escola.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar</button>';
+    if (g.passo == "primeiro") return ola("Primeiro acesso", "A conta da equipe é criada pela direção. Ninguém cria a própria conta.") +
+      '<ol class="lg-passos"><li><b>A direção cria o seu acesso</b><span>Com o seu e-mail da escola e o seu celular.</span></li><li><b>Chega uma mensagem no seu WhatsApp</b><span>"Seu acesso ao Portal da Equipe Dom Bosco está pronto. Toque aqui para criar sua senha", com um link que vale 7 dias.</span></li><li><b>Você cria a sua senha</b><span>Pelo link, no próprio celular, com um código de confirmação.</span></li><li><b>Pronto: entre com e-mail e senha</b><span>Se quiser, instale o portal como um app.</span></li></ol>' +
+      DS.alerta({ tom: "info", titulo: "Não recebeu a mensagem?", texto: "Peça à direção para reenviar o convite. Ele aparece em Configurações, Contas e acessos." }) +
+      '<button class="bt ln gr" type="button" data-acao="lgVolta">Voltar para o login</button>';
     if (T.loginExtra) { var ex = T.loginExtra(g, c); if (ex) return ex; }
     if (g.passo == "esqueci") return g.enviado ? ola("Confira o seu e-mail", "O link chega em instantes.") + '<div class="alerta ok" role="status"><h3>Link enviado</h3><p>Se o endereço estiver cadastrado, o link para criar uma senha nova já foi enviado. Ele vale por 30 minutos. Olhe também a caixa de spam.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar para o login</button>' :
-      '<form class="lg-form" data-form="lgEsqueci" novalidate>' + ola("Esqueceu a senha?", "Digite o seu e-mail da escola. Você recebe um link para criar uma senha nova.") + '<div class="campo"><label for="lg-e">E-mail</label><input type="text" id="lg-e" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar o link</button><button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>';
+      '<form class="lg-form" data-form="lgEsqueci" novalidate>' + ola("Esqueceu a senha?", "Digite o seu e-mail da escola. Você recebe um link para criar uma senha nova.") + DS.campo({ id: "lg-e", nome: "u", rotulo: "E-mail", valor: g.u || "", inputmode: "email", autocomplete: "username" }) + DS.botao({ rotulo: "Enviar o link", tipo: "primario", grande: true, largo: true, submit: true }) + '<button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>';
     return (V.voltar ? '<p class="lg-falta" role="status">' + INFO + "<span><b>Falta entrar.</b> Depois do login, você volta direto para " + esc(nomePagina(V.voltar)) + ".</span></p>" : "") +
-      '<form class="lg-form" data-form="lgEntrar" novalidate>' + ola("Que bom ver você de novo", "Entre com o seu e-mail da escola.") +
-      '<div class="campo"><label for="lg-u">E-mail ou CPF</label><input type="text" id="lg-u" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div>' +
-      '<div class="campo"><div class="lg-rt"><label for="lg-s">Senha</label><button type="button" data-acao="lgEsqueci">Esqueceu a senha?</button></div><div class="lg-in"><input type="password" id="lg-s" name="s" autocomplete="current-password" value="' + esc(g.s || "") + '"><button class="lg-olho" type="button" data-acao="lgOlho" aria-label="Mostrar a senha" aria-pressed="false">' + OLHO + "</button></div></div>" +
-      '<p class="erro" role="alert">' + esc(g.erro || "") + '</p><button class="bt lj gr" type="submit">Entrar</button>' +
-      '<p class="lg-sec">Ainda não tem acesso? <button type="button" data-acao="lgAjuda">Fale com a direção</button></p>' + TERMOS + "</form>";
+      '<form class="lg-form" data-form="lgEntrar" novalidate>' + ola("Que bom ver você de novo", "Entre com o seu e-mail da escola e a sua senha.") +
+      DS.campo({ id: "lg-u", nome: "u", rotulo: "E-mail ou CPF", mascara: "email-cpf", valor: g.u || "", erro: g.erro || "" }) +
+      DS.campo({ id: "lg-s", nome: "s", rotulo: "Senha", tipo: "senha", valor: g.s || "", autocomplete: "current-password", rotuloDireitaHtml: '<button class="lg-esq" type="button" data-acao="lgEsqueci">Esqueceu a senha?</button>' }) +
+      DS.botao({ rotulo: "Entrar", tipo: "primario", grande: true, largo: true, submit: true }) +
+      rodLogin() + "</form>";
   };
+  var reenvT = null;
+  function reenviarHtml() { var r = V.lg.reenvAte ? Math.max(0, Math.ceil((V.lg.reenvAte - Date.now()) / 1000)) : 0; return r > 0 ? '<p class="lg-nota" aria-live="polite">Reenviar o código em ' + r + " s</p>" : '<button class="ds-bt-texto" type="button" data-acao="lgReenviar">Reenviar código</button>'; }
+  function tic() { clearTimeout(reenvT); var el = document.getElementById("lg-reenv"); if (!el || V.lg.passo != 2) return; el.innerHTML = reenviarHtml(); if (V.lg.reenvAte > Date.now()) reenvT = setTimeout(tic, 1000); }
+  A.lgReenviar = function (b) { DS.enviando(b, { texto: "Enviando o código" }).then(function () { V.lg.reenvAte = Date.now() + 30000; tic(); P.toast("Prévia: no portal real, um código novo vai para o WhatsApp do celular terminado em 0000.", { tipo: "info" }); }); };
+  A.lgSemNumero = function () { var i = document.getElementById("lg-c"); V.lg.cod = i ? i.value : ""; V.lg.semNumero = true; caixa(); };
+  A.lgPrimeiro = function () { V.lg = { passo: "primeiro" }; caixa(); var h = document.querySelector("#login-box h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } };
   A.lgOlho = function (b) { var i = document.getElementById("lg-s"), ver = i.type == "password"; i.type = ver ? "text" : "password"; b.setAttribute("aria-pressed", ver); b.setAttribute("aria-label", ver ? "Esconder a senha" : "Mostrar a senha"); };
   A.lgAjuda = function () { P.toast("A conta é criada pela direção. Peça o convite: ele chega no seu WhatsApp com o link para criar a senha."); };
   function caixa() { var b = document.getElementById("login-box"); if (b) b.innerHTML = T.loginBox(); }
@@ -56,25 +73,25 @@
     P.ir(m && P.pode(m == "turmas" ? "alunos" : m) ? volta : "#/" + P.PERFIS[c.papel].home);
   }
   F.lgEntrar = function (f) {
-    var u = f.u.value.trim(), c = contaPorLogin(u), e = f.querySelector(".erro");
-    V.lg.u = u; V.lg.s = f.s.value; V.lg.erro = "";
-    if (!u) { e.textContent = "Digite o seu e-mail institucional ou CPF."; f.u.focus(); return; }
-    if (!f.s.value) { e.textContent = "Digite a sua senha."; f.s.focus(); return; }
-    if (!c) { e.textContent = "Não encontramos uma conta com esse e-mail ou CPF."; f.u.focus(); return; }
+    var u = f.u.value.trim(), c = contaPorLogin(u);
+    V.lg.u = u; V.lg.s = f.s.value; V.lg.erro = ""; DS.limparErros(f);
+    if (!u) { DS.erroCampo(f, "u", "Digite o seu e-mail da escola."); if (!f.s.value) DS.erroCampo(f, "s", "Digite a sua senha.", true); return; }
+    if (!f.s.value) { DS.erroCampo(f, "s", "Digite a sua senha."); return; }
+    if (!c) { DS.erroCampo(f, "u", "Não encontramos uma conta com esse e-mail ou CPF. Confira o endereço da escola, por exemplo nome.sobrenome@dombosco.exemplo."); return; }
     if (!P.contaAtiva(c)) { V.lg = { passo: "bloq", conta: c.id }; P.log("Tentativa de entrar numa conta encerrada: " + c.nome); S().avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "pe", txt: "Tentativa de entrar na conta encerrada de " + c.nome + ". Ninguém entrou." }); P.salvar(); caixa(); return; }
     if (c.convite && c.convite.st == "Enviado") { V.lg = { passo: "pendente", conta: c.id }; caixa(); return; }
     var regra = S().regrasAcesso[c.papel];
     if (regra == "qualquer") return entrar(c);
     if (regra == "aparelho") { P.toast("Aparelho cadastrado da escola reconhecido."); return entrar(c); }
-    V.lg = { passo: 2, conta: c.id, cod: V.lg.demo ? "" : "" }; caixa(); var i = document.getElementById("lg-c"); if (i) i.focus();
+    V.lg = { passo: 2, conta: c.id, cod: "", reenvAte: Date.now() + 30000 }; caixa(); tic(); var i = document.getElementById("lg-c"); if (i) i.focus();
   };
   T.entrarConta = entrar; T.caixaLogin = caixa;
   F.lgCodigo = function (f) {
-    var c = P.contaPor(V.lg.conta), e = f.querySelector(".erro");
-    if (!/^\d{6}$/.test(f.cod.value.trim())) { e.textContent = "O código tem 6 números."; f.cod.focus(); return; }
+    var c = P.contaPor(V.lg.conta); DS.limparErros(f);
+    if (!/^\d{6}$/.test(f.cod.value.trim())) { DS.erroCampo(f, "cod", "O código tem 6 números."); return; }
     entrar(c);
   };
-  F.lgEsqueci = function (f) { if (!f.u.value.trim()) { f.querySelector(".erro").textContent = "Digite o seu e-mail institucional."; return; } V.lg = { passo: "esqueci", enviado: true }; caixa(); };
+  F.lgEsqueci = function (f) { if (!f.u.value.trim()) { DS.erroCampo(f, "u", "Digite o seu e-mail da escola."); return; } V.lg = { passo: "esqueci", enviado: true }; caixa(); };
   A.lgEsqueci = function () { V.lg = { passo: "esqueci", u: (document.getElementById("lg-u") || {}).value || "" }; caixa(); var i = document.getElementById("lg-e"); if (i) i.focus(); };
   A.lgVolta = function () { V.lg = { passo: 1 }; caixa(); var i = document.getElementById("lg-u"); if (i) i.focus(); };
 

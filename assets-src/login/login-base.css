@@ -46,3 +46,14 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .lg-box .alerta{margin:0}
 .lg-fm .lg-nota{text-align:center}
 .lg-rt label{font-weight:700;font-size:15px;color:var(--tinta)}
+/* EQ1: campos do design system dentro do login, primeiro acesso, reenviar código */
+.lg-fm .ds-campo>label,.lg-fm .ds-rot-l label{font-size:15px}
+.lg-esq{font-size:15px;font-weight:700;color:var(--tealD);background:none;border:0;cursor:pointer;padding:10px 0;margin:-10px 0}
+.lg-esq:hover{text-decoration:underline}
+.lg-sec a{display:inline-flex;align-items:center;gap:4px}
+.lg-sec a svg{width:16px;height:16px}
+.lg-reenv{text-align:center;min-height:44px;display:grid;place-items:center}
+.lg-passos{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:lgp}
+.lg-passos li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 12px;counter-increment:lgp}
+.lg-passos li:before{content:counter(lgp);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--nuvem);color:var(--marinho);font-weight:700;display:grid;place-items:center}
+.lg-passos b{font-size:16px}.lg-passos span{font-size:15px;color:var(--suave);line-height:1.45}

@@ -105,7 +105,7 @@
 
 /* ---------- 2.8 campo, 2.9 opções ---------- */
 .ds-campo{display:grid;gap:6px;min-width:0}
-.ds-campo>label,.ds-campo .ds-rot{font:700 var(--fs-apoio)/1.3 var(--f-tx);color:var(--text)}
+.ds-campo>label,.ds-campo .ds-rot,.ds-campo .ds-rot-l>label{font:700 var(--fs-apoio)/1.3 var(--f-tx);color:var(--text)}
 .ds-campo .ds-opc{font-weight:500;color:var(--muted)}
 .ds-campo input,.ds-campo select,.ds-campo textarea{width:100%;min-height:var(--alt-bt);padding:10px 14px;border-radius:var(--r);border:1px solid var(--field-line);background:var(--field);color:var(--text);font:400 var(--fs-corpo)/1.4 var(--f-tx)}
 .ds-campo textarea{min-height:110px;resize:vertical}
