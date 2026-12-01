@@ -16,11 +16,16 @@
   T.alunoStatus = function (a) {
     var x = (S().inativos || {})[a.id];
     if (x) return '<div class="alerta al"><h3>Aluno inativo desde ' + fd(x.em) + " (" + esc(x.motivo.toLowerCase()) + ')</h3><p>O histórico continua guardado. A família e o aluno entram no Portal do Aluno e da Família só para documentos, até ' + fdc(x.ate) + ". Arquivado por " + esc(x.por) + ".</p>" + (P.perfil == "direcao" ? '<div class="acoes"><button class="bt dc" type="button" data-acao="reativarAluno" data-id="' + a.id + '">Reativar o aluno</button></div>' : "") + "</div>";
-    return P.perfil == "direcao" ? '<p><a class="bt dc" href="#/alunos/' + a.id + '/desativar">Desativar aluno (transferido, desistente ou concluinte)</a></p>' : "";
+    return "";
+  };
+  // EQ7: ação rara e de impacto fica no fim da ficha, numa seção própria, só para a direção
+  T.alunoArquivo = function (a) {
+    if (P.perfil != "direcao" || (S().inativos || {})[a.id]) return "";
+    return '<section class="cx arquivo"><h2>Arquivo</h2><p class="muted" style="margin:4px 0 12px">Para transferência, desistência ou conclusão. O aluno é arquivado, não apagado: o histórico e os documentos ficam guardados.</p><a class="bt ln" href="#/alunos/' + a.id + '/desativar">Desativar aluno</a></section>';
   };
   T.desativarAluno = function (a) {
     if ((S().inativos || {})[a.id]) return '<a class="lk" href="#/alunos/' + a.id + '">Voltar para a ficha</a>' + U.ph("Alunos", "Este aluno já está inativo", "");
-    return '<a class="lk" href="#/alunos/' + a.id + '">Voltar para a ficha</a>' + U.ph("Direção · alunos", "Desativar " + esc(a.nome), esc(U.nomeT(a.turma)) + ". O aluno é arquivado, não apagado.") +
+    return '<a class="lk" href="#/alunos/' + a.id + '">Voltar para a ficha</a>' + U.ph("Alunos e turmas", "Desativar " + esc(a.nome), esc(U.nomeT(a.turma)) + ". O aluno é arquivado, não apagado.") +
       '<form class="cx form" data-form="desativarAluno" data-id="' + a.id + '" style="max-width:760px"><fieldset><legend>Motivo</legend>' + U.opcs("motivo", ["Transferido", "Desistente", "Concluinte"], "Transferido", ' data-muda="dsResumo" data-id="' + a.id + '"') + '</fieldset><div class="campo"><label for="ds-em">A partir de</label><input type="date" id="ds-em" name="em" value="' + HOJE + '" style="max-width:220px"></div><div class="campo"><label for="ds-o">Observação (opcional)</label><input type="text" id="ds-o" name="obs" placeholder="Ex.: transferido para escola em Guarulhos"></div>' +
       resumoDs(a, "Transferido", HOJE) + '<p class="nota">' + ARQUIVO + '</p><button class="bt pe gr" type="submit">Desativar ' + esc(primeiro(a.nome)) + "</button></form>";
   };
@@ -45,7 +50,7 @@
   };
   T.desativarFunc = function (f) {
     var c = P.contas().filter(function (k) { return k.func == f.id && P.contaAtiva(k); })[0];
-    return '<a class="lk" href="#/funcionarios/' + f.id + '">Voltar para a ficha</a>' + U.ph("Direção · RH", "Desativar " + esc(f.nome), esc(f.cargo) + ". O cadastro é arquivado, não apagado.") +
+    return '<a class="lk" href="#/funcionarios/' + f.id + '">Voltar para a ficha</a>' + U.ph("Funcionários", "Desativar " + esc(f.nome), esc(f.cargo) + ". O cadastro é arquivado, não apagado.") +
       '<form class="cx form" data-form="desativarFunc" data-id="' + f.id + '" style="max-width:760px"><fieldset><legend>Motivo</legend>' + U.opcs("motivo", ["Desligamento", "Fim de contrato", "Afastamento longo"], "Desligamento") + '</fieldset>' +
       U.aoSalvar([esc(primeiro(f.nome)) + " sai das escalas e das listas de substituição", "documentos, ausências e o que fez no portal ficam guardados", c ? "a conta no portal é encerrada em seguida, com a passagem das pendências" : "não tem conta no portal"]) +
       '<p class="nota">' + ARQUIVO + '</p><button class="bt pe gr" type="submit">Desativar ' + esc(primeiro(f.nome)) + "</button></form>";
@@ -159,7 +164,7 @@
   function aviso() { return '<div class="alerta al"><h3>Valores fictícios da prévia</h3><p>Na versão real, as visitas vêm do site da escola e os números de cobrança vêm da educbank, pela integração.</p></div>'; }
   T.resultados = function (r) {
     var sub = r.seg[0] || "";
-    var h = U.ph("Direção", "Resultados e metas", "Site, matrículas, receita e metas, num lugar só. Só a direção vê esta tela.") + U.abas([["resultados", "Site e captação"], ["resultados/receita", "Matrículas e receita"], ["resultados/metas", "Metas"], ["resultados/financeiro", "Financeiro"]], "resultados" + (sub ? "/" + sub : "")) + aviso();
+    var h = U.ph("Resultados e metas", "Resultados e metas", "Site, matrículas, receita e metas, num lugar só. Só a direção vê esta tela.") + U.abas([["resultados", "Site e captação"], ["resultados/receita", "Matrículas e receita"], ["resultados/metas", "Metas"], ["resultados/financeiro", "Financeiro"]], "resultados" + (sub ? "/" + sub : "")) + aviso();
     if (sub == "receita") return h + telaReceita();
     if (sub == "metas") return h + telaMetas();
     if (sub == "financeiro") return h + telaFinanceiro();

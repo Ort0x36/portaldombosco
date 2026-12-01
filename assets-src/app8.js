@@ -114,7 +114,7 @@
   // cadastro de funcionário novo (com acesso e convite)
   (S().funcNovos || []).forEach(P.addFunc);
   T.novoFunc = function () {
-    return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + U.ph("Direção · RH", "Novo funcionário", "Cadastro de quem acabou de chegar. Se a pessoa vai usar o portal, o acesso e o convite saem daqui mesmo.") +
+    return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + U.ph("Funcionários", "Novo funcionário", "Cadastro de quem acabou de chegar. Se a pessoa vai usar o portal, o acesso e o convite saem daqui mesmo.") +
       '<form class="cx form" data-form="novoFunc" style="max-width:760px" novalidate><div class="campo"><label for="nf-n">Nome completo</label><input type="text" id="nf-n" name="nome" autocomplete="off"></div>' +
       '<div class="linha2"><div class="campo"><label for="nf-t">Celular com DDD</label><input type="tel" id="nf-t" name="tel" inputmode="tel" placeholder="(11) 91234-5678"></div><div class="campo"><label for="nf-e">E-mail da escola</label><input type="text" id="nf-e" name="email" inputmode="email" placeholder="nome.sobrenome@dombosco.exemplo"></div></div>' +
       '<div class="linha2"><div class="campo"><label for="nf-c">Cargo</label><input type="text" id="nf-c" name="cargo" placeholder="Ex.: Professora do 2º ano"></div><div class="campo"><label for="nf-s">Setor</label>' + U.sel("setor", ["Pedagógico", "Secretaria", "Coordenação", "Portaria", "Direção", "Apoio", "Cozinha"], "Pedagógico", "nf-s") + "</div></div>" +

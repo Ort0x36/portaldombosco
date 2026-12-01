@@ -386,7 +386,7 @@
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
     var segs = [["", "Todos os segmentos"]].concat(Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }));
     var tur = [["", "Todas as turmas"]].concat(B.T.filter(function (t) { return !V.alSeg || t.seg == V.alSeg; }).map(function (t) { return [t.id, t.nome]; }));
-    return ph("Secretaria", "Alunos e turmas", B.A.length + " alunos em 30 turmas. Toque no aluno para ver a ficha com responsáveis, autorizados de busca, saúde e documentos.") +
+    return ph("Alunos e turmas", "Alunos e turmas", B.A.length + " alunos em 30 turmas. Toque no aluno para ver a ficha com responsáveis, autorizados de busca, saúde e documentos.") +
       abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa"]], "alunos") +
       '<div class="busca"><label class="sr" for="al-q">Buscar aluno</label>' + ic("busca") + '<input type="search" id="al-q" placeholder="Buscar pelo nome do aluno ou do responsável" data-digita="alBusca" value="' + esc(V.alQ || "") + '" autocomplete="off"></div>' +
       '<div class="linha2"><div class="campo"><label for="al-seg">Segmento</label>' + sel("seg", segs, V.alSeg || "", "al-seg", ' data-muda="alSeg"') + '</div><div class="campo"><label for="al-tu">Turma</label>' + sel("tu", tur, V.alTu || "", "al-tu", ' data-muda="alTu"') + "</div></div>" +
@@ -416,10 +416,11 @@
   A.alMais = function () { V.alN += 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
   function telaTurmas() {
     var rows = B.T.map(function (t) { var n = B.A.filter(function (a) { return a.turma == t.id; }).length, p = Math.round(n / t.cap * 100); return { href: "#/alunos/turmas/" + t.id, cells: ['<a href="#/alunos/turmas/' + t.id + '">' + esc(t.nome) + "</a>", B.SEG[t.seg], esc(P.func(t.prof).nome), n + " de " + t.cap + " (" + p + "%)"] }; });
-    return ph("Secretaria", "Alunos e turmas", "As 30 turmas de 2026, com o professor responsável e a ocupação.") + abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa"]], "alunos/turmas") +
+    return ph("Alunos e turmas", "Turmas", "As 30 turmas de 2026, com o professor responsável e a ocupação.") + abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa"]], "alunos/turmas") +
       '<section class="cx tbx">' + tabela([{ t: "Turma", c: "prim" }, { t: "Segmento" }, { t: "Professor(a) responsável" }, { t: "Alunos", c: "num" }], rows) + "</section>";
   }
   function telaTurma(t) {
+    V.fichaDeTurma = t.id;
     var L = B.A.filter(function (a) { return a.turma == t.id && P.ativo(a); }), n = L.length;
     return '<a class="lk" href="#/alunos/turmas">Voltar para as turmas</a>' + ph(B.SEG[t.seg], esc(t.nome), "Professor(a) responsável: " + esc(P.func(t.prof).nome) + " · " + n + " de " + t.cap + " vagas ocupadas · " + esc(t.sala)) +
       '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Idade" }, { t: "Responsável" }, { t: "Atenção" }], L.map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), P.idade(a.nasc) + " anos", esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; })) + "</section>";
@@ -453,7 +454,7 @@
     if (V.fichaAba == "financeiro" && !veFin()) V.fichaAba = "visao";
     var ab = V.fichaAba || "visao", resp = P.respPrincipal(a), fin = a.resp.filter(function (r) { return r.fin; })[0] || a.resp[0];
     var ocAb = s.ocorrencias.filter(function (o) { return o.alunos.indexOf(a.id) > -1 && o.status != "Encerrada"; }).length;
-    var h = '<a class="lk" href="#/alunos">Voltar para a lista</a>';
+    var h = DS.trilha([{ rotulo: "Alunos e turmas", href: "#/alunos" }].concat(V.fichaDeTurma && V.fichaDeTurma == a.turma ? [{ rotulo: nomeT(a.turma), href: "#/alunos/turmas/" + a.turma }] : []).concat([{ rotulo: a.nome }]));
     h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
     if (T.alunoStatus) h += T.alunoStatus(a);
     h += '<div class="kpis"><div class="kpi ' + (a.faltas >= LIM_FALTAS ? "pe" : "ok") + '"><span class="v">' + String(Math.round((100 - a.faltas) * 10) / 10).replace(".", ",") + '%</span><span class="r">Frequência</span><small>' + String(a.faltas).replace(".", ",") + '% de faltas no ano</small></div><div class="kpi ' + ((s.atrasosMes[a.id] || 0) >= 3 ? "al" : "") + '"><span class="v">' + (s.atrasosMes[a.id] || 0) + '</span><span class="r">Atrasos no mês</span><small>registrados pela portaria</small></div><div class="kpi ' + (ocAb ? "al" : "") + '"><span class="v">' + ocAb + '</span><span class="r">Ocorrências abertas</span><small>coordenação</small></div>' + (veFin() ? '<div class="kpi"><span class="v" style="font-size:30px">Em dia</span><span class="r">Financeiro</span><small>na educbank (exemplo)</small></div>' : "") + '</div>';
@@ -488,6 +489,7 @@
     } else if (ab == "financeiro") {
       h += '<section class="cx" style="display:grid;gap:14px;justify-items:start"><h2>Financeiro</h2><p>Mensalidades, boletos e negociação ficam na educbank. O responsável financeiro é ' + esc(fin.nome) + " (" + esc(fin.par.toLowerCase()) + '). O portal não guarda dados de pagamento.</p><a class="bt ln" href="https://minhasfaturas.educbank.com.br/" target="_blank" rel="noopener">' + ic("externo") + "Minhas Faturas (educbank)</a></section>";
     }
+    if (T.alunoArquivo) h += T.alunoArquivo(a);
     return h;
   }
   F.msgLivre = function () { P.toast(P.PREVIA_WA); P.log("Mandou uma mensagem para a família pela ficha do aluno"); P.salvar(); };
@@ -500,7 +502,7 @@
     var L = B.A.filter(function (a) { return a.faltasSeg || a.faltas >= LIM_FALTAS || hojeF[a.id]; }).sort(function (x, y) { return (!!hojeF[y.id] - !!hojeF[x.id]) || (y.faltasSeg || 0) - (x.faltasSeg || 0) || y.faltas - x.faltas; });
     var sel1 = V.ba && P.aluno(V.ba);
     var rows = L.map(function (a) { var r = P.respPrincipal(a), c = s.buscaAtiva[a.id]; return { cells: [pes(a.nome, esc(nomeT(a.turma)), "#/alunos/" + a.id), a.faltasSeg ? st((a.faltasSeg + (hojeF[a.id] ? 1 : 0)) + " dias seguidos", "pe") : hojeF[a.id] ? st("Faltou hoje (chamada)", "al") : '<span class="nota">Nenhuma</span>', String(a.faltas).replace(".", ",") + "%", esc(r.nome) + '<br><span class="nota">' + esc(r.tel) + "</span>", c ? st("Contato em " + fd(c), "ok") : '<button class="bt wa" type="button" data-acao="baMsg" data-id="' + a.id + '">' + ic("wa") + "Mensagem</button>"] }; });
-    return ph("Coordenação · busca ativa", "Alunos e turmas", "Quem está faltando. A escola procura a família antes que as faltas virem evasão, e registra cada contato.") +
+    return ph("Alunos e turmas", "Busca ativa", "Quem está faltando. A escola procura a família antes que as faltas virem evasão, e registra cada contato.") +
       abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa", L.filter(function (a) { return !s.buscaAtiva[a.id]; }).length]], "alunos/busca-ativa") +
       (sel1 ? msgBloco(P.respPrincipal(sel1).nome, "Olá, " + P.respPrincipal(sel1).nome.split(" ")[0] + ". Aqui é a coordenação do Colégio Dom Bosco Vila Matilde. Sentimos falta d" + U.art(sel1) + " " + P.primeiro(sel1.nome) + (sel1.faltasSeg ? " nos últimos " + sel1.faltasSeg + " dias de aula" : " nas aulas") + ". Está tudo bem? Se a família precisar de alguma ajuda da escola, é só responder aqui.") + '<p><button class="bt ok" type="button" data-acao="baFeito" data-id="' + sel1.id + '">' + ic("check") + "Registrar o contato feito</button></p>" : "") +
       '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Faltas seguidas" }, { t: "Faltas no ano" }, { t: "Responsável" }, { t: "Contato" }], rows, "Ninguém com faltas seguidas.") + "</section>";

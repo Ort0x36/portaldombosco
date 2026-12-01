@@ -289,7 +289,7 @@
       history.replaceState(null, "", "#/ocorrencias/nova");
     }
     var quem = P.contaAtual() ? P.contaAtual().nome : P.PERFIS[P.perfil].pessoa;
-    return '<a class="lk" href="#/ocorrencias">Voltar para as ocorrências</a>' + ph("Coordenação", "Nova ocorrência", "Registre o que aconteceu com fatos, sem julgamento. Bullying, violência, automutilação e saúde ficam com acesso restrito.") +
+    return '<a class="lk" href="#/ocorrencias">Voltar para as ocorrências</a>' + ph("Ocorrências", "Nova ocorrência", "Registre o que aconteceu com fatos, sem julgamento. Bullying, violência, automutilação e saúde ficam com acesso restrito.") +
       '<form class="cx form" data-form="novaOc" style="max-width:860px"><p class="nota">Registrado por <b>' + esc(quem) + "</b> · hoje às " + P.agora() + ". Comece pelo aluno: a turma aparece sozinha.</p>" +
       '<div class="campo"><span class="rot" id="oc-al-r">Aluno ou alunos</span><div id="oc-sel" style="display:flex;flex-wrap:wrap;gap:8px">' + chipsOc() + '</div><div class="busca"><label class="sr" for="oc-q">Buscar aluno para incluir</label>' + ic("busca") + '<input type="search" id="oc-q" data-digita="ocBusca" placeholder="Buscar aluno pelo nome" autocomplete="off"></div><div class="res" id="oc-res"></div></div>' +
       '<fieldset><legend>Tipo</legend>' + opcs("tipo", TIPOS, "", ' data-muda="ocTipoNovo"') + "</fieldset><div id=\"oc-ct\"></div>" +

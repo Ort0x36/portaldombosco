@@ -175,7 +175,7 @@
     var outros = P.contas().filter(function (x) { return x.id != c.id && x.papel == c.papel && P.contaAtiva(x); });
     if (!outros.length) outros = P.contas().filter(function (x) { return x.papel == "direcao" && P.contaAtiva(x); });
     var pend = pendencias(c), nm = esc(primeiro(c.nome));
-    var h = '<a class="lk" href="#/config/contas">Voltar para as contas</a>' + U.ph("Configurações · contas", "Encerrar o acesso de " + esc(c.nome), esc(papelNome(c) + " · " + cargo(c)) + ". A conta de " + nm + " deixa de entrar; as outras contas de " + esc(papelNome(c)) + " continuam como estão.");
+    var h = DS.trilha([{ rotulo: "Configurações e LGPD", href: "#/config" }, { rotulo: "Contas e acessos", href: "#/config/contas" }, { rotulo: c.nome }]) + U.ph("Configurações e LGPD", "Encerrar o acesso de " + esc(c.nome), esc(papelNome(c) + " · " + cargo(c)) + ". A conta de " + nm + " deixa de entrar; as outras contas de " + esc(papelNome(c)) + " continuam como estão.");
     h += '<form class="cx form" data-form="encerrar" data-id="' + c.id + '"><ol class="passos">' +
       "<li><b>1. Bloquear agora</b><p>A senha e o código de verificação de " + nm + " deixam de funcionar na hora.</p></li>" +
       "<li><b>2. Encerrar as sessões abertas</b><p>" + P.plural(c.sessoes || c.aparelhos.length, "aparelho com sessão aberta", "aparelhos com sessão aberta") + ": " + esc(c.aparelhos.join(", ")) + ". Saem do portal mesmo com a tela aberta.</p></li>" +

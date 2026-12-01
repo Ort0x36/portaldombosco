@@ -601,3 +601,10 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .perfil-portaria .lista .t a,.perfil-portaria .lista a{display:inline-flex;align-items:center;min-height:48px}
 .kpi.kpi-tx{cursor:default}.kpi.kpi-tx:hover{transform:none}
 .fab.some-at{opacity:0;pointer-events:none;transform:translateY(20px)}
+/* ---------- EQ7 ---------- */
+.aut .p{flex-wrap:wrap}
+.aut .p>div{flex:1 1 180px}
+.aut .p>.st{white-space:normal}
+.bus-bt kbd{font-size:14px}
+@media (min-width:981px){html.com-acoes .reg-bt{background:var(--marinho);color:var(--on-brand)}}
+.arquivo{border-style:dashed}

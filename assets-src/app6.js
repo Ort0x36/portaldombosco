@@ -66,7 +66,7 @@
   }
   function principal(tipo, r) { return tipo == "funcionarios" ? r.nome_completo : tipo == "turmas" ? r.codigo : tipo == "alunos" ? r.aluno_nome + (r.turma_codigo ? " · " + r.turma_codigo : "") : r.nome + (r.aluno_matricula ? " · matrícula " + r.aluno_matricula : ""); }
   function abasImp(at) { return U.abas([["implantacao", "Checklist"], ["implantacao/importar", "Importar planilha"], ["implantacao/modelos", "Modelos"]], at); }
-  var topo = function () { return U.ph("Direção · implantação", "Implantação e importação", "Fechou o contrato, a escola já começa a usar: o que falta, quem cuida e a importação das planilhas que a escola já tem."); };
+  var topo = function () { return U.ph("Implantação e importação", "Implantação e importação", "Fechou o contrato, a escola já começa a usar: o que falta, quem cuida e a importação das planilhas que a escola já tem."); };
 
   T.implantacao = function (r) {
     var sub = r.seg[0];
