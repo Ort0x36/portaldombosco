@@ -21,14 +21,14 @@ Push na `main` publica sozinho na Vercel.
 | Arquivo | O que é |
 |---|---|
 | `assets-src/index.src.html` | Esqueleto da página: abertura com a marca, topo, menu, tela de entrada e rodapé |
-| `assets-src/app.css` | Estilo do portal (cores e fontes da landing) |
+| `assets-src/app.css` | Estilo do portal (cores e fontes da landing). As cores são tokens: os valores do modo claro e do escuro ficam no `build.py` (`CLARO` e `ESCURO`), conforme `sistema/cores-claro-escuro.md` |
 | `assets-src/marca.js` | Cópia do `site/assets-src/marca.js` da landing: monograma DB, fachada e ícones |
 | `assets-src/dados-escola.js` | **Base de dados fictícia comum, reutilizável.** Semente fixa (`SEMENTE = 2027`): ~500 alunos em 30 turmas, responsáveis (financeiro e pedagógico), autorizados de busca (com forma de retirada e veículo), saúde, documentos, 60 funcionários e os avisos da escola. `DADOS.gerarBase()` devolve `{ T, A, F, SEG, SERIES, PROX, familia }` e `DADOS.avisos(base)` os comunicados. Datas contadas a partir de hoje, no fuso de São Paulo. Também funciona no Node (`require`) |
 | `assets-src/dados-equipe.js` | Estado inicial da demonstração deste portal (atrasos do dia, leads, ocorrências, pedidos, ausências, aulas sem professor, registro de acessos), com outra semente |
 | `assets-src/app1.js` | Núcleo: estado, perfis e permissões, rotas (`#/painel`, `#/portaria`...), menu e abertura |
-| `assets-src/app2.js` | Telas: painel, matrículas 2027 (funil, vagas, rematrícula, lead da landing), alunos e turmas (ficha Aluno 360, busca ativa) |
-| `assets-src/app3.js` | Telas: portaria (atraso, saída antecipada, visitantes, registros do dia), ocorrências (e guarda de celular), pedidos das famílias |
-| `assets-src/app4.js` | Telas: funcionários (ausências, substituições, documentos, escala), comunicados, professor (turmas e chamada), configurações e LGPD |
+| `assets-src/app2.js` | Telas: painel, matrículas 2027 (barra do funil, lista "Precisa de ação" / "Próximos dias", quadro opcional, gaveta de detalhe, vagas, rematrícula, lead da landing), alunos e turmas (ficha Aluno 360, busca ativa) |
+| `assets-src/app3.js` | Telas: portaria (atraso, saída antecipada, visitantes, registros do dia), ocorrências (e guarda de celular), pedidos das famílias e a entrada da ponte `#/chegou` |
+| `assets-src/app4.js` | Telas: funcionários (ausências, substituições, documentos, escala), comunicados e agenda (eventos com confirmação), professor (turmas, horário do dia e chamada), configurações e LGPD |
 
 ## O que é prévia
 
@@ -38,11 +38,16 @@ Push na `main` publica sozinho na Vercel.
 - WhatsApp: as mensagens são montadas, mas o número fica vazio. O botão mostra "Prévia: no sistema real, a mensagem vai para o WhatsApp do responsável".
 - Nenhuma foto de criança: alunos e autorizados aparecem com as iniciais.
 - `noindex` enquanto for prévia (`PREVIEW = True` no `build.py`).
+- Aparência: Claro, Escuro ou Sistema (segue o aparelho), no topo, no menu do celular e na entrada. A escolha fica no `localStorage` (`pdb-tema`) e um script no `<head>` aplica antes de desenhar, sem piscar.
 
 ## Ligação com a landing
 
 A landing abre `#/matriculas?lead=<base64url do JSON>` depois que a família envia o formulário de visita (link só na prévia). O JSON tem `resp`, `tel` (opcional), `filhos` (`nome`, `serie`, `nasc`), `periodo`, `dia`, `horario`, `origem`, `duvida` e `lgpd`. O portal cria o cartão "Interessado, origem: site", destaca e não duplica se o mesmo link abrir de novo.
 
+## Ponte com o Portal do Aluno e da Família
+
+Ver `sistema/PONTE.md`. Depois de registrar atraso, ocorrência, comunicado ou evento aparece (só na prévia) o link "Prévia: ver como isso chega no Portal da Família", que abre `https://alunodombosco.vercel.app/#/chegou?d=<base64url do JSON>`. Na volta, `#/chegou?d=` com `tipo` `autorizado` ou `pedido` cria o item em Pedidos das famílias, destacado e sem duplicar.
+
 ## Para o Portal do Aluno e da Família
 
-Copie `assets-src/dados-escola.js` sem mudar nada e chame `DADOS.gerarBase()`: os alunos, turmas, responsáveis, autorizados e avisos saem idênticos aos deste portal. A família da demonstração é `base.familia` (Laura, 3º ano manhã, e Pedro, 7º ano manhã; mãe Camila Ribeiro Santos). Não mude a ordem dos sorteios no arquivo, senão os nomes mudam nos dois portais.
+Copie `assets-src/dados-escola.js` sem mudar nada e chame `DADOS.gerarBase()`: os alunos, turmas, responsáveis, autorizados, avisos (`DADOS.avisos`) e a agenda (`DADOS.eventos`) saem idênticos aos deste portal. Para as mesmas ocorrências, pedidos e atrasos de exemplo, carregue também `dados-equipe.js` e chame `DADOS_EQUIPE.estadoInicial(base)`. A família da demonstração é `base.familia` (Laura, 3º ano manhã, e Pedro, 7º ano manhã; mãe Camila Ribeiro Santos). Não mude a ordem dos sorteios no arquivo, senão os nomes mudam nos dois portais.

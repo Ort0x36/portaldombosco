@@ -16,12 +16,37 @@ M = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True
 def pref(s, p):  # ids únicos: os gradientes gerados aqui não podem colidir com os que o portal gera no navegador
     return re.sub(r'(id="|url\(#)db', r"\g<1>" + p, s)
 
+# ---------- modo claro, escuro e sistema (estudo: sistema/cores-claro-escuro.md) ----------
+SETA = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23{}' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E\")"
+FIXOS = {"--lado": "264px", "--r": "16px", "--f-tt": '"Barlow Condensed",system-ui,sans-serif', "--f-tx": "Figtree,system-ui,sans-serif",
+         "--marinhoD": "#0B1F49", "--petroleo": "#0E5C78", "--teal": "#239394", "--tealL": "#5CC9C6", "--laranja": "#FF891C", "--amarelo": "#FFB21C", "--on-cta": "#1A1206", "--teal-btn": "#11696A"}
+CLARO = {"--gelo": "#F4F8FB", "--surface": "#FFFFFF", "--nuvem": "#E4EEF6", "--linha": "#D3DEEA", "--tinta": "#14223A", "--suave": "#4A5873",
+         "--marinho": "#12306B", "--on-brand": "#FFFFFF", "--navy": "#12306B", "--laranjaD": "#B04F00", "--tealD": "#11696A", "--campo": "#B9C7D8", "--foco": "#B04F00",
+         "--seta": SETA.format("12306B"), "--sh": "0 1px 2px rgba(11,31,73,.06),0 8px 24px -14px rgba(11,31,73,.22)", "--ico-traco": "#0B1F49",
+         "--ok-f": "#E2F3F1", "--ok-t": "#0C5859", "--al-f": "#FFF0DC", "--al-t": "#8A3D00", "--pe-f": "#FDE8E8", "--pe-t": "#A31919", "--in-f": "#E4EEF6", "--in-t": "#12306B", "--ne-f": "#EEF1F5", "--ne-t": "#3B475C",
+         "--pe2-f": "#FFF4F3", "--pe2-b": "#D92D20", "--pe2-t": "#7A1010", "--al2-f": "#FFF8EE", "--al2-t": "#6B3000", "--ok2-f": "#F0FAF8", "--ok2-t": "#0A4A4B",
+         "--msg-f": "#F3F7F2", "--msg-b": "#CFE3D3", "--msg-t": "#0B5A2F",
+         "--av0f": "#DDF1F0", "--av0t": "#0C5859", "--av1f": "#FFE9D2", "--av1t": "#8A3D00", "--av2f": "#E2E9F7", "--av2t": "#12306B", "--av3f": "#FFF3D1", "--av3t": "#6B4A00", "--av4f": "#EDE6F7", "--av4t": "#4B2D7F",
+         "--e0f": "#E4EEF6", "--e0t": "#12306B", "--e1f": "#DCEFF3", "--e1t": "#0B4E5F", "--e2f": "#D3ECE9", "--e2t": "#0C5859", "--e3f": "#FFF0DC", "--e3t": "#8A3D00", "--e4f": "#FFE6C7", "--e4t": "#7A3300", "--e5f": "#E6F4EC", "--e5t": "#14532D", "--e6f": "#11696A", "--e6t": "#FFFFFF"}
+ESCURO = {"--gelo": "#0C1526", "--surface": "#131F35", "--nuvem": "#1B2A45", "--linha": "#2C3D5C", "--tinta": "#E8EEF7", "--suave": "#A9B6CB",
+          "--marinho": "#8DB4F5", "--on-brand": "#0C1526", "--navy": "#16315F", "--laranjaD": "#FFA24D", "--tealD": "#5CC9C6", "--campo": "#3D5279", "--foco": "#FFB21C",
+          "--seta": SETA.format("8DB4F5"), "--sh": "0 0 0 transparent", "--ico-traco": "#DDE6F3",
+          "--ok-f": "#12352F", "--ok-t": "#5BD49A", "--al-f": "#2A2312", "--al-t": "#FFB21C", "--pe-f": "#2E1A1C", "--pe-t": "#FF8A80", "--in-f": "#1B2A45", "--in-t": "#8DB4F5", "--ne-f": "#1B2A45", "--ne-t": "#C9D3E2",
+          "--pe2-f": "#2E1A1C", "--pe2-b": "#FF8A80", "--pe2-t": "#FFC9C3", "--al2-f": "#2A2312", "--al2-t": "#FFD9A0", "--ok2-f": "#12352F", "--ok2-t": "#B8F0D8",
+          "--msg-f": "#10261C", "--msg-b": "#24543A", "--msg-t": "#5BD49A",
+          "--av0f": "#12352F", "--av0t": "#7FE0D2", "--av1f": "#3A2412", "--av1t": "#FFB877", "--av2f": "#1E2E52", "--av2t": "#A9C5F7", "--av3f": "#332A10", "--av3t": "#FFD36B", "--av4f": "#2B2142", "--av4t": "#C9B5F0",
+          "--e0f": "#1B2A45", "--e0t": "#A9C5F7", "--e1f": "#15323C", "--e1t": "#8FDDEB", "--e2f": "#12352F", "--e2t": "#7FE0D2", "--e3f": "#3A2412", "--e3t": "#FFB877", "--e4f": "#40280E", "--e4t": "#FFC98F", "--e5f": "#143522", "--e5t": "#86E0A8", "--e6f": "#5CC9C6", "--e6t": "#0C1526"}
+def bloco(d): return ";".join(k + ":" + v for k, v in d.items())
+TEMA = (":root{" + bloco(FIXOS) + ";" + bloco(CLARO) + ";color-scheme:light}\n"
+        '@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){' + bloco(ESCURO) + ";color-scheme:dark}}\n"
+        ':root[data-tema="escuro"]{' + bloco(ESCURO) + ";color-scheme:dark}\n")
+
 I = {
  "MONO": pref(M["mono"], "dbh"),
  "MONO_INTRO": pref(M["intro"], "dbi"),
  "ESCOLA": pref(M["escola"], "dbe"),
  "ESCOLA2": pref(M["escola"], "dbf"),
- "CSS": (HERE / "app.css").read_text(encoding="utf-8"),
+ "CSS": TEMA + (HERE / "app.css").read_text(encoding="utf-8"),
  "JS": "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")

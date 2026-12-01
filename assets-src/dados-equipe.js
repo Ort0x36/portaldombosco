@@ -7,7 +7,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 3, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 4, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -131,7 +131,10 @@ var DADOS_EQUIPE = (function () {
       var t = turma(a); if (!B.PROX[t.serie]) return;
       var r = R(); S.rematr[a.id] = r < .62 ? { st: "Confirmada", em: subUteis(HOJE, ri(1, 30)) } : r < .93 ? { st: "Pendente" } : { st: "Não volta", mot: pick(MOT) };
     });
-    fam.forEach(function (id) { S.rematr[id] = { st: "Confirmada", em: subUteis(HOJE, 9) }; });
+    // família da demonstração, coerente com o Portal do Aluno e da Família
+    S.rematr[fam[0]] = { st: "Pendente" };                       // Laura: a família confirma on-line no portal dela
+    S.rematr[fam[1]] = { st: "Confirmada", em: "2026-11-18" };   // Pedro
+    S.autExtra[fam[0]] = [{ id: "xsandra", nome: "Sandra Moura", par: "Transporte escolar", doc: "562", val: addDias(HOJE, 12), ret: "Van escolar", veic: "Van branca, placa EKT3F19", obs: "Busca na saída da manhã" }];
 
     // ausências e aulas descobertas
     var profs = F.filter(function (f) { return f.setor == "Pedagógico" && /Professor/.test(f.cargo); });
@@ -152,6 +155,7 @@ var DADOS_EQUIPE = (function () {
 
     // avisos da escola (vêm da base comum, iguais nos dois portais)
     S.comunicados = DADOS.avisos(B);
+    S.eventos = DADOS.eventos(B);
 
     // registro de acessos (auditoria simulada)
     var ACOES = [["Secretaria", "Abriu a ficha de um aluno"], ["Portaria", "Registrou um atraso"], ["Coordenação", "Abriu uma ocorrência de acesso restrito"], ["Secretaria", "Exportou a lista de rematrícula"], ["Direção", "Abriu o painel"], ["Portaria", "Consultou os autorizados de busca"], ["Secretaria", "Atualizou o cadastro de um responsável"], ["Coordenação", "Mudou o status de uma ocorrência"], ["Família", "Pediu uma declaração de matrícula"], ["Direção", "Alterou uma permissão de perfil"]];

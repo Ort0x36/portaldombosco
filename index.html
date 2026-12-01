@@ -19,14 +19,16 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>(function(h){try{var t=localStorage.getItem("pdb-tema");if(t=="claro"||t=="escuro")h.setAttribute("data-tema",t)}catch(e){}})(document.documentElement)</script>
 <script>(function(h){h.classList.add("js");try{if(sessionStorage.getItem("pdb-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("sem-intro")}catch(e){}setTimeout(function(){h.classList.add("sem-intro","intro-fim","pronto")},4000)})(document.documentElement)</script>
 <style>
+:root{--lado:264px;--r:16px;--f-tt:"Barlow Condensed",system-ui,sans-serif;--f-tx:Figtree,system-ui,sans-serif;--marinhoD:#0B1F49;--petroleo:#0E5C78;--teal:#239394;--tealL:#5CC9C6;--laranja:#FF891C;--amarelo:#FFB21C;--on-cta:#1A1206;--teal-btn:#11696A;--gelo:#F4F8FB;--surface:#FFFFFF;--nuvem:#E4EEF6;--linha:#D3DEEA;--tinta:#14223A;--suave:#4A5873;--marinho:#12306B;--on-brand:#FFFFFF;--navy:#12306B;--laranjaD:#B04F00;--tealD:#11696A;--campo:#B9C7D8;--foco:#B04F00;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%2312306B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");--sh:0 1px 2px rgba(11,31,73,.06),0 8px 24px -14px rgba(11,31,73,.22);--ico-traco:#0B1F49;--ok-f:#E2F3F1;--ok-t:#0C5859;--al-f:#FFF0DC;--al-t:#8A3D00;--pe-f:#FDE8E8;--pe-t:#A31919;--in-f:#E4EEF6;--in-t:#12306B;--ne-f:#EEF1F5;--ne-t:#3B475C;--pe2-f:#FFF4F3;--pe2-b:#D92D20;--pe2-t:#7A1010;--al2-f:#FFF8EE;--al2-t:#6B3000;--ok2-f:#F0FAF8;--ok2-t:#0A4A4B;--msg-f:#F3F7F2;--msg-b:#CFE3D3;--msg-t:#0B5A2F;--av0f:#DDF1F0;--av0t:#0C5859;--av1f:#FFE9D2;--av1t:#8A3D00;--av2f:#E2E9F7;--av2t:#12306B;--av3f:#FFF3D1;--av3t:#6B4A00;--av4f:#EDE6F7;--av4t:#4B2D7F;--e0f:#E4EEF6;--e0t:#12306B;--e1f:#DCEFF3;--e1t:#0B4E5F;--e2f:#D3ECE9;--e2t:#0C5859;--e3f:#FFF0DC;--e3t:#8A3D00;--e4f:#FFE6C7;--e4t:#7A3300;--e5f:#E6F4EC;--e5t:#14532D;--e6f:#11696A;--e6t:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){--gelo:#0C1526;--surface:#131F35;--nuvem:#1B2A45;--linha:#2C3D5C;--tinta:#E8EEF7;--suave:#A9B6CB;--marinho:#8DB4F5;--on-brand:#0C1526;--navy:#16315F;--laranjaD:#FFA24D;--tealD:#5CC9C6;--campo:#3D5279;--foco:#FFB21C;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%238DB4F5' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");--sh:0 0 0 transparent;--ico-traco:#DDE6F3;--ok-f:#12352F;--ok-t:#5BD49A;--al-f:#2A2312;--al-t:#FFB21C;--pe-f:#2E1A1C;--pe-t:#FF8A80;--in-f:#1B2A45;--in-t:#8DB4F5;--ne-f:#1B2A45;--ne-t:#C9D3E2;--pe2-f:#2E1A1C;--pe2-b:#FF8A80;--pe2-t:#FFC9C3;--al2-f:#2A2312;--al2-t:#FFD9A0;--ok2-f:#12352F;--ok2-t:#B8F0D8;--msg-f:#10261C;--msg-b:#24543A;--msg-t:#5BD49A;--av0f:#12352F;--av0t:#7FE0D2;--av1f:#3A2412;--av1t:#FFB877;--av2f:#1E2E52;--av2t:#A9C5F7;--av3f:#332A10;--av3t:#FFD36B;--av4f:#2B2142;--av4t:#C9B5F0;--e0f:#1B2A45;--e0t:#A9C5F7;--e1f:#15323C;--e1t:#8FDDEB;--e2f:#12352F;--e2t:#7FE0D2;--e3f:#3A2412;--e3t:#FFB877;--e4f:#40280E;--e4t:#FFC98F;--e5f:#143522;--e5t:#86E0A8;--e6f:#5CC9C6;--e6t:#0C1526;color-scheme:dark}}
+:root[data-tema="escuro"]{--gelo:#0C1526;--surface:#131F35;--nuvem:#1B2A45;--linha:#2C3D5C;--tinta:#E8EEF7;--suave:#A9B6CB;--marinho:#8DB4F5;--on-brand:#0C1526;--navy:#16315F;--laranjaD:#FFA24D;--tealD:#5CC9C6;--campo:#3D5279;--foco:#FFB21C;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%238DB4F5' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");--sh:0 0 0 transparent;--ico-traco:#DDE6F3;--ok-f:#12352F;--ok-t:#5BD49A;--al-f:#2A2312;--al-t:#FFB21C;--pe-f:#2E1A1C;--pe-t:#FF8A80;--in-f:#1B2A45;--in-t:#8DB4F5;--ne-f:#1B2A45;--ne-t:#C9D3E2;--pe2-f:#2E1A1C;--pe2-b:#FF8A80;--pe2-t:#FFC9C3;--al2-f:#2A2312;--al2-t:#FFD9A0;--ok2-f:#12352F;--ok2-t:#B8F0D8;--msg-f:#10261C;--msg-b:#24543A;--msg-t:#5BD49A;--av0f:#12352F;--av0t:#7FE0D2;--av1f:#3A2412;--av1t:#FFB877;--av2f:#1E2E52;--av2t:#A9C5F7;--av3f:#332A10;--av3t:#FFD36B;--av4f:#2B2142;--av4t:#C9B5F0;--e0f:#1B2A45;--e0t:#A9C5F7;--e1f:#15323C;--e1t:#8FDDEB;--e2f:#12352F;--e2t:#7FE0D2;--e3f:#3A2412;--e3t:#FFB877;--e4f:#40280E;--e4t:#FFC98F;--e5f:#143522;--e5t:#86E0A8;--e6f:#5CC9C6;--e6t:#0C1526;color-scheme:dark}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 700;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
-:root{--marinho:#12306B;--marinhoD:#0B1F49;--petroleo:#0E5C78;--teal:#239394;--tealD:#11696A;--tealL:#5CC9C6;--laranja:#FF891C;--laranjaD:#B04F00;--amarelo:#FFB21C;--gelo:#F4F8FB;--nuvem:#E4EEF6;--tinta:#14223A;--suave:#4A5873;--linha:#D3DEEA;--lado:264px;--r:16px;--sh:0 1px 2px rgba(11,31,73,.06),0 8px 24px -14px rgba(11,31,73,.22);
- --ok-f:#E2F3F1;--ok-t:#0C5859;--al-f:#FFF0DC;--al-t:#8A3D00;--pe-f:#FDE8E8;--pe-t:#A31919;--in-f:#E4EEF6;--in-t:#12306B;--ne-f:#EEF1F5;--ne-t:#3B475C;
- --f-tt:"Barlow Condensed",system-ui,sans-serif;--f-tx:Figtree,system-ui,sans-serif}
+
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -41,16 +43,16 @@ h2{font-size:28px}
 h3{font-size:22px}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--laranja);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}
-.pular{position:absolute;left:8px;top:-80px;background:#fff;padding:10px 14px;border-radius:8px;z-index:99}.pular:focus{top:8px}
+.pular{position:absolute;left:8px;top:-80px;background:var(--surface);padding:10px 14px;border-radius:8px;z-index:99}.pular:focus{top:8px}
 .sem-js{margin:16px;padding:16px;border-radius:12px;background:var(--al-f);color:var(--al-t);font-weight:600}
 
 /* ---------- topo ---------- */
 .topo{position:sticky;top:0;z-index:30}
 .faixa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:4px 16px;background:var(--marinhoD);color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;text-align:center}
 .faixa:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amarelo);flex:none}
-header{background:#fff;border-bottom:1px solid var(--linha);color:var(--marinho)}
+header{background:var(--surface);border-bottom:1px solid var(--linha);color:var(--marinho)}
 header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 0;margin:0 16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;min-width:0}
 .logo svg{width:46px;height:32px;flex:none}
@@ -59,7 +61,7 @@ header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px
 .logo small{font-size:14px;font-weight:700;color:var(--tealD);letter-spacing:.04em;margin-top:3px}
 .quem{display:none;align-items:center;gap:10px}
 .quem label{font-size:14px;color:var(--suave);font-weight:600;white-space:nowrap}
-.sel{min-height:44px;border:1.5px solid var(--linha);border-radius:12px;padding:0 38px 0 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%2312306B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/18px;appearance:none;-webkit-appearance:none;font-weight:600;color:var(--marinho);min-width:0;max-width:100%}
+.sel{min-height:44px;border:1.5px solid var(--linha);border-radius:12px;padding:0 38px 0 12px;background:var(--surface) var(--seta) no-repeat right 10px center/18px;appearance:none;-webkit-appearance:none;font-weight:600;color:var(--marinho);min-width:0;max-width:100%}
 .com-perfil .quem{display:flex}
 .quem .av{width:40px;height:40px;font-size:15px}
 @media (max-width:640px){.com-perfil .quem{display:none}}
@@ -75,7 +77,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
 .menu-bt[aria-expanded="true"] i{background:transparent}
 .menu-bt[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
 .menu-bt[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
-.menu{position:fixed;left:0;right:0;top:var(--hh,77px);bottom:0;z-index:29;background:#fff;padding:14px 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.menu{position:fixed;left:0;right:0;top:var(--hh,77px);bottom:0;z-index:29;background:var(--surface);padding:14px 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .menu.on{opacity:1;visibility:visible}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;text-decoration:none}
@@ -117,7 +119,7 @@ main{min-width:0;padding:24px 16px 40px;outline:none}
 .ph-l{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 .ph-l>div{display:grid;gap:8px;min-width:0}
 .acoes{display:flex;flex-wrap:wrap;gap:10px}
-.cx{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:20px;box-shadow:var(--sh);min-width:0}
+.cx{background:var(--surface);border:1px solid var(--linha);border-radius:var(--r);padding:20px;box-shadow:var(--sh);min-width:0}
 .cx>h2,.cx>h3,.cx-h h2,.cx-h h3{margin-bottom:12px}
 .cx-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
 .cx-h>*{margin:0!important;min-width:0}
@@ -133,18 +135,18 @@ main{min-width:0;padding:24px 16px 40px;outline:none}
 .trava svg{width:16px;height:16px}
 
 /* botões */
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;text-align:center;transition:transform .15s,background .15s,box-shadow .15s;background:var(--marinho);color:#fff}
-.bt:hover{transform:translateY(-1px);background:#0F2A5E}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;text-align:center;transition:transform .15s,background .15s,box-shadow .15s;background:var(--marinho);color:var(--on-brand)}
+.bt:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .bt:active{transform:translateY(1px)}
 .bt svg{width:20px;height:20px;flex:none}
-.bt.lj{background:var(--laranja);color:var(--marinhoD)}.bt.lj:hover{background:#FF9B3D}
-.bt.ln{background:#fff;color:var(--marinho);box-shadow:inset 0 0 0 2px var(--marinho)}.bt.ln:hover{background:var(--gelo)}
+.bt.lj{background:var(--laranja);color:var(--on-cta)}.bt.lj:hover{background:#FF9B3D}
+.bt.ln{background:var(--surface);color:var(--marinho);box-shadow:inset 0 0 0 2px var(--marinho)}.bt.ln:hover{background:var(--gelo)}
 .bt.wa{background:#0F7B3F;color:#fff}.bt.wa:hover{background:#0B6633}
 .bt.pe{background:#B42318;color:#fff}.bt.pe:hover{background:#9A1D13}
-.bt.ok{background:var(--tealD);color:#fff}.bt.ok:hover{background:#0D5A5B}
-.bt.dc{background:var(--nuvem);color:var(--marinho)}.bt.dc:hover{background:#D5E3EF}
+.bt.ok{background:var(--teal-btn);color:#fff}.bt.ok:hover{background:#0D5A5B}
+.bt.dc{background:var(--nuvem);color:var(--marinho)}.bt.dc:hover{filter:brightness(.97)}
 .bt.gr{min-height:56px;font-size:17px;border-radius:14px;padding:12px 20px}
-.bt[disabled]{opacity:1;background:#E3E8EF;color:#4A5568;cursor:not-allowed;transform:none;box-shadow:none}
+.bt[disabled]{opacity:1;background:var(--nuvem);color:var(--suave);cursor:not-allowed;transform:none;box-shadow:none}
 .lk{background:none;border:0;padding:10px 0;min-height:44px;color:var(--tealD);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:16px}
 
 /* etiquetas de status */
@@ -154,33 +156,33 @@ main{min-width:0;padding:24px 16px 40px;outline:none}
 .st.sem:before{display:none}
 
 /* avatar de iniciais (nunca foto de aluno) */
-.av{--c1:#DDF1F0;--c2:#0C5859;width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:var(--c1);color:var(--c2);font:700 16px/1 var(--f-tx);letter-spacing:.02em}
-.av.c1{--c1:#FFE9D2;--c2:#8A3D00}.av.c2{--c1:#E2E9F7;--c2:#12306B}.av.c3{--c1:#FFF3D1;--c2:#6B4A00}.av.c4{--c1:#EDE6F7;--c2:#4B2D7F}
+.av{--c1:var(--av0f);--c2:var(--av0t);width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:var(--c1);color:var(--c2);font:700 16px/1 var(--f-tx);letter-spacing:.02em}
+.av.c1{--c1:var(--av1f);--c2:var(--av1t)}.av.c2{--c1:var(--av2f);--c2:var(--av2t)}.av.c3{--c1:var(--av3f);--c2:var(--av3t)}.av.c4{--c1:var(--av4f);--c2:var(--av4t)}
 .av.gr{width:64px;height:64px;font-size:22px}
 
 /* abas */
 .abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px;-webkit-overflow-scrolling:touch}
 .abas::-webkit-scrollbar{display:none}
-.abas a,.abas button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--linha);font-weight:700;font-size:15px;color:var(--marinho);text-decoration:none;cursor:pointer;white-space:nowrap}
-.abas [aria-current="page"],.abas [aria-pressed="true"]{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.abas a,.abas button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--surface);border:1.5px solid var(--linha);font-weight:700;font-size:15px;color:var(--marinho);text-decoration:none;cursor:pointer;white-space:nowrap}
+.abas [aria-current="page"],.abas [aria-pressed="true"]{background:var(--marinho);border-color:var(--marinho);color:var(--on-brand)}
 .abas .n{background:var(--nuvem);color:var(--marinho);border-radius:10px;padding:0 7px;font-size:14px}
-.abas [aria-current="page"] .n,.abas [aria-pressed="true"] .n{background:#fff;color:var(--marinho)}
+.abas [aria-current="page"] .n,.abas [aria-pressed="true"] .n{background:var(--surface);color:var(--marinho)}
 
 /* formulários */
 .form{display:grid;gap:16px}
 .campo{display:grid;gap:6px;min-width:0}
 .campo>label,.campo>.rot,fieldset>legend{font-weight:700;font-size:15px;color:var(--tinta)}
 .campo .aj{font-size:15px;color:var(--suave)}
-input[type=text],input[type=search],input[type=time],input[type=date],input[type=tel],input[type=number],select.in,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #B9C7D8;border-radius:12px;background:#fff;font-size:16px;min-width:0;-webkit-appearance:none;appearance:none}
-select.in{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%2312306B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/18px}
+input[type=text],input[type=search],input[type=time],input[type=date],input[type=tel],input[type=number],select.in,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--campo);border-radius:12px;background:var(--surface);font-size:16px;min-width:0;-webkit-appearance:none;appearance:none}
+select.in{padding-right:40px;background:var(--surface) var(--seta) no-repeat right 12px center/18px}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
-input:focus,select:focus,textarea:focus{border-color:var(--marinho);outline:3px solid rgba(255,137,28,.45);outline-offset:1px}
+input:focus,select:focus,textarea:focus{border-color:var(--marinho);outline:3px solid var(--foco);outline-offset:1px}
 fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .opcs{display:flex;flex-wrap:wrap;gap:8px}
 .opcs label{position:relative;cursor:pointer}
 .opcs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opcs span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid #B9C7D8;background:#fff;font-weight:600;font-size:15px}
-.opcs input:checked+span{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.opcs span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--campo);background:var(--surface);font-weight:600;font-size:15px}
+.opcs input:checked+span{background:var(--marinho);border-color:var(--marinho);color:var(--on-brand)}
 .opcs input:focus-visible+span{outline:3px solid var(--laranja);outline-offset:2px}
 .linha2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.linha2{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -204,7 +206,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 @media (max-width:760px){
  .tb.cartoes thead{display:none}
  .tb.cartoes,.tb.cartoes tbody,.tb.cartoes tr,.tb.cartoes td{display:block;width:100%}
- .tb.cartoes tr{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:6px 14px;margin-bottom:10px}
+ .tb.cartoes tr{background:var(--surface);border:1px solid var(--linha);border-radius:14px;padding:6px 14px;margin-bottom:10px}
  .tb.cartoes td{border:0;padding:6px 0;display:flex;gap:12px;justify-content:space-between;align-items:center;text-align:right;font-size:16px}
  .tb.cartoes td:before{content:attr(data-r);font-weight:700;color:var(--suave);font-size:15px;text-align:left;flex:none;max-width:45%}
  .tb.cartoes td.prim{display:block;text-align:left;padding-top:8px}
@@ -218,7 +220,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1280px){.kpis.k7{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.kpi{display:grid;gap:4px;align-content:start;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s;position:relative;min-width:0}
+.kpi{display:grid;gap:4px;align-content:start;background:var(--surface);border:1px solid var(--linha);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s;position:relative;min-width:0}
 a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,73,.4)}
 .kpi .v{font:700 44px/1 var(--f-tt);color:var(--marinho);font-variant-numeric:tabular-nums}
 .kpi .r{font-weight:700;font-size:15px;line-height:1.3}
@@ -236,7 +238,7 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 .js .bar .tr i.pre{transform:scaleX(0)}
 .bar .bv{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:64px}
 @media (max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .tr{grid-column:1/-1;grid-row:2}}
-.pilha{display:flex;height:22px;border-radius:8px;overflow:hidden;gap:2px;background:#fff}
+.pilha{display:flex;height:22px;border-radius:8px;overflow:hidden;gap:2px;background:var(--surface)}
 .pilha i{display:block;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:15px}
 .leg span{display:inline-flex;align-items:center;gap:8px}
@@ -275,21 +277,21 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 .chk i svg{width:16px;height:16px}
 .chk li.nao i{background:var(--pe-f);color:var(--pe-t)}
 .aut{display:grid;gap:10px}
-.aut .p{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;min-width:0}
+.aut .p{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1.5px solid var(--linha);background:var(--surface);min-width:0}
 .aut .p>div{min-width:0;flex:1}
 .aut .p b{display:block}
 .aut .p small{display:block;font-size:15px;color:var(--suave)}
-.aut .p.venc{border-color:#F3B4AE;background:#FFF8F7}
+.aut .p.venc{border-color:var(--pe2-b);background:var(--pe2-f)}
 
 /* funil de matrículas */
 .etapas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .etapas::-webkit-scrollbar{display:none}
 .funil{display:grid;grid-auto-flow:column;grid-auto-columns:260px;gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 @media (max-width:640px){.funil{grid-auto-columns:84%}}
-.col{scroll-snap-align:start;background:#EAF0F6;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:200px}
+.col{scroll-snap-align:start;background:var(--nuvem);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:200px}
 .col>h3{font:700 15px/1.2 var(--f-tx);color:var(--marinho);display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 4px;margin:0}
-.col>h3 span{background:#fff;border-radius:10px;padding:2px 9px;font-size:14px}
-.ld{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--linha);display:grid;gap:8px;box-shadow:0 1px 2px rgba(11,31,73,.06);transition:box-shadow .2s;min-width:0}
+.col>h3 span{background:var(--surface);border-radius:10px;padding:2px 9px;font-size:14px}
+.ld{background:var(--surface);border-radius:14px;padding:12px;border:1px solid var(--linha);display:grid;gap:8px;box-shadow:0 1px 2px rgba(11,31,73,.06);transition:box-shadow .2s;min-width:0}
 .ld.novo{box-shadow:0 0 0 3px var(--laranja),0 12px 30px -12px rgba(255,137,28,.7)}
 .js .ld.chegou{animation:chega .9s cubic-bezier(.2,.9,.3,1.2) 1}
 @keyframes chega{0%{transform:translateY(-14px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
@@ -301,33 +303,33 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 .ld .ac .bt{min-height:44px;font-size:15px;padding:8px 12px}
 .org{font-size:14px;font-weight:700;color:var(--tealD)}
 .org.site{color:var(--laranjaD)}
-.selo-novo{display:inline-flex;align-self:start;justify-self:start;background:var(--laranja);color:var(--marinhoD);font-weight:700;font-size:14px;border-radius:8px;padding:3px 9px}
+.selo-novo{display:inline-flex;align-self:start;justify-self:start;background:var(--laranja);color:var(--on-cta);font-weight:700;font-size:14px;border-radius:8px;padding:3px 9px}
 
 /* portaria (celular primeiro) */
 .busca{position:relative}
 .busca input{min-height:58px;font-size:18px;padding-left:50px;border-radius:16px;border-width:2px}
 .busca svg{position:absolute;left:16px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--suave);pointer-events:none}
 .res{display:grid;gap:8px}
-.res .ra{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--linha);text-decoration:none;color:inherit;min-height:64px;width:100%;text-align:left;cursor:pointer}
+.res .ra{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--linha);text-decoration:none;color:inherit;min-height:64px;width:100%;text-align:left;cursor:pointer}
 .res .ra:hover{border-color:var(--marinho)}
 .res .ra>div{min-width:0;flex:1}
 .res .ra b{display:block;font-size:17px}
 .res .ra small{display:block;font-size:15px;color:var(--suave)}
 .atalhos{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:900px){.atalhos{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.atalho{display:grid;gap:8px;justify-items:start;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--linha);text-decoration:none;color:var(--marinho);font-weight:700;font-size:17px;line-height:1.25;min-height:112px;box-shadow:var(--sh);transition:transform .15s}
+.atalho{display:grid;gap:8px;justify-items:start;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--linha);text-decoration:none;color:var(--marinho);font-weight:700;font-size:17px;line-height:1.25;min-height:112px;box-shadow:var(--sh);transition:transform .15s}
 .atalho:hover{transform:translateY(-2px)}
 .atalho svg{width:40px;height:40px}
 .atalho small{font-weight:600;font-size:14px;color:var(--suave)}
 .alerta{border-radius:16px;padding:16px;display:grid;gap:10px;border:2px solid}
-.alerta.pe{background:#FFF4F3;border-color:#D92D20;color:#7A1010}
-.alerta.al{background:#FFF8EE;border-color:var(--laranja);color:#6B3000}
-.alerta.ok{background:#F0FAF8;border-color:var(--teal);color:#0A4A4B}
+.alerta.pe{background:var(--pe2-f);border-color:var(--pe2-b);color:var(--pe2-t)}
+.alerta.al{background:var(--al2-f);border-color:var(--laranja);color:var(--al2-t)}
+.alerta.ok{background:var(--ok2-f);border-color:var(--teal);color:var(--ok2-t)}
 .alerta h3{color:inherit;font-size:24px}
 .alerta p{font-size:16px}
-.msg{background:#F3F7F2;border:1px solid #CFE3D3;border-radius:14px;padding:14px;white-space:pre-wrap;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
-.msg-r{font-size:14px;font-weight:700;color:#0B5A2F;letter-spacing:.06em;text-transform:uppercase}
-.visto{width:56px;height:56px;border-radius:50%;background:var(--tealD);display:grid;place-items:center;flex:none}
+.msg{background:var(--msg-f);border:1px solid var(--msg-b);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.msg-r{font-size:14px;font-weight:700;color:var(--msg-t);letter-spacing:.06em;text-transform:uppercase}
+.visto{width:56px;height:56px;border-radius:50%;background:var(--teal-btn);display:grid;place-items:center;flex:none}
 .visto svg{width:30px;height:30px}
 .visto path{stroke-dasharray:40;stroke-dashoffset:0}
 .js .visto.anima path{animation:visto .6s .1s ease-out both}
@@ -336,7 +338,7 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 .fluxo{display:flex;flex-wrap:wrap;gap:6px}
 .fluxo span{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:10px;background:var(--ne-f);color:var(--ne-t);font-size:14px;font-weight:700}
 .fluxo span.feito{background:var(--ok-f);color:var(--ok-t)}
-.fluxo span.atual{background:var(--marinho);color:#fff}
+.fluxo span.atual{background:var(--marinho);color:var(--on-brand)}
 
 /* entrada (perfis) */
 .entrada{max-width:1240px;margin:0 auto;display:grid;gap:28px}
@@ -349,7 +351,7 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 .hero .lead{font-size:18px;color:var(--suave);max-width:58ch;line-height:1.6}
 .cena{position:relative;max-width:440px;width:100%;justify-self:center}
 .cena .esc{width:100%;height:auto}
-.cena .bolha{position:absolute;display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 12px 30px -12px rgba(11,31,73,.45);font-size:14px;line-height:1.3;max-width:230px;color:var(--tinta)}
+.cena .bolha{position:absolute;display:flex;gap:10px;align-items:center;background:var(--surface);border-radius:14px;padding:10px 12px;box-shadow:0 12px 30px -12px rgba(11,31,73,.45);font-size:14px;line-height:1.3;max-width:230px;color:var(--tinta)}
 .cena .bolha b{display:block;color:var(--marinho);font-size:15px}
 .cena .bolha svg{width:32px;height:32px;flex:none}
 .cena .b1{left:-6px;top:18%}.cena .b2{right:-6px;top:52%}
@@ -358,7 +360,7 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 .perfis{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.perfis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){.perfis{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.perfil{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px;border-radius:18px;background:#fff;border:1.5px solid var(--linha);text-decoration:none;color:inherit;box-shadow:var(--sh);transition:transform .18s,border-color .18s,box-shadow .18s;position:relative}
+.perfil{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px;border-radius:18px;background:var(--surface);border:1.5px solid var(--linha);text-decoration:none;color:inherit;box-shadow:var(--sh);transition:transform .18s,border-color .18s,box-shadow .18s;position:relative}
 @media (min-width:1100px){.perfil{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px}}
 .perfil:hover{transform:translateY(-4px);border-color:var(--marinho);box-shadow:0 18px 36px -18px rgba(11,31,73,.45)}
 .perfil svg{width:52px;height:52px;grid-row:span 3}
@@ -373,7 +375,7 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 .pronto .perfis .perfil:hover{transition-delay:0s}
 .aviso-p{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:16px;background:var(--nuvem)}
 .aviso-p p{font-size:16px;max-width:70ch}
-.liga{display:grid;gap:12px;padding:20px;border-radius:18px;background:var(--marinho);color:#fff}
+.liga{display:grid;gap:12px;padding:20px;border-radius:18px;background:var(--navy);color:#fff;border:1px solid var(--linha)}
 .liga h2{color:#fff}
 .liga p{color:#E4EEF6;font-size:17px;max-width:70ch}
 .liga a{color:#fff}
@@ -381,7 +383,7 @@ a.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(11,31,7
 /* rodapé (modelo rodape-credito.html) */
 body>footer{padding:8px 16px 28px;color:var(--suave)}
 body>footer .fw{max-width:1240px;margin:0 auto}
-.rod-fim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:32px;padding-top:20px;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35);font-size:15px;line-height:1.5}
+.rod-fim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:32px;padding-top:20px;border-top:1px solid var(--linha);font-size:15px;line-height:1.5}
 .rod-fim p{margin:0}
 .rod-fim a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.rod-fim{flex-direction:column;align-items:flex-start;gap:6px}}
@@ -398,6 +400,92 @@ ol.lista .ic{font-weight:700}
 .vista>.lk:first-child{justify-self:start;margin:-12px 0 -8px}
 .lista a.t{display:inline-block;padding:9px 0;min-height:40px}
 .dl dd a{display:inline-block;padding:9px 0}
+.pportal{font-size:15px}.pportal a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 0;color:inherit;font-weight:700;text-underline-offset:3px}
+/* matrículas: barra do funil, lista e gaveta */
+.fbar-w{display:grid;gap:10px}
+.fbar{display:flex;gap:3px;border-radius:14px;overflow:hidden}
+.fbar button{flex:1 1 0;min-width:72px;display:grid;gap:2px;align-content:center;text-align:left;border:0;padding:10px 12px;min-height:64px;cursor:pointer;font:inherit;transition:filter .15s,box-shadow .15s}
+.fbar button:hover{filter:brightness(.96)}
+.fbar button b{font:700 26px/1 var(--f-tt)}
+.fbar button span{font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.fbar button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--marinho)}
+.fbar button:last-child[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--amarelo)}
+@media (max-width:700px){.fbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));border-radius:12px}}
+.fres{font-size:16px;color:var(--suave);font-weight:600}
+.fres .lk{padding:0 0 0 4px;min-height:0;font-size:16px}
+.mctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mctl .busca{flex:1 1 240px}
+.busca.pq input{min-height:46px;font-size:16px;padding-left:44px;border-width:1.5px;border-radius:12px}
+.busca.pq svg{left:14px;width:20px;height:20px}
+.mctl select.in{width:auto;flex:0 1 auto;min-height:46px}
+.seg2{display:inline-flex;border:1.5px solid var(--linha);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg2 button{border:0;background:var(--surface);min-height:44px;padding:0 16px;font-weight:700;font-size:15px;color:var(--marinho);cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--marinho);color:var(--on-brand)}
+.lgr{background:var(--surface);border:1px solid var(--linha);border-radius:var(--r);padding:18px 20px 6px;box-shadow:var(--sh);margin-bottom:16px}
+.lgr>h2{font-size:24px}
+.lgr>h2 .muted{font:700 16px var(--f-tx);margin-left:4px}
+.lgr>.nota{margin-top:2px}
+.lfun{list-style:none;margin:8px 0 0;padding:0}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;border-top:1px solid var(--linha);background:var(--surface)}
+.lr-a{display:grid;gap:3px;padding:14px 4px;text-decoration:none;color:inherit;min-width:0;border-radius:10px}
+.lr-a:hover .lr-n{text-decoration:underline;text-underline-offset:3px}
+.lr-n{font-weight:700;font-size:17px;color:var(--tinta);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.lr-s{font-size:15px;color:var(--tinta)}
+.lr-s .org,.lr .org{color:var(--suave);font-weight:400}
+.lr-p{font-size:15px;color:var(--suave)}
+.lr-p b{color:var(--marinho)}
+.lr-p.atr b{color:var(--pe-t)}
+.lr-d{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.etq{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap}
+.lr-b{min-height:44px;font-size:15px;padding:8px 14px}
+.lr-b svg{width:18px;height:18px}
+.lr.novo{box-shadow:inset 4px 0 0 var(--laranja);background:var(--al2-f)}
+.lr.novo .lr-a{padding-left:14px}
+.js .lr.chegou,.js .qc.chegou{animation:chega .9s cubic-bezier(.2,.9,.3,1.2) 1}
+.js .lr.mudou{animation:mudou 1.2s ease-out 1}
+@keyframes mudou{0%{background:var(--ok-f)}100%{background:var(--surface)}}
+@media (max-width:640px){.lr{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:12px}.lr-a{padding-bottom:8px}.lr-d{justify-content:space-between;padding:0 4px}.lgr{padding:14px 14px 4px}}
+.quadro{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.qcol{background:var(--nuvem);border-radius:14px;padding:8px;display:grid;gap:8px;align-content:start}
+.qcol h3{font:700 15px/1.2 var(--f-tx);color:var(--marinho);display:flex;justify-content:space-between;padding:4px}
+.qc{display:grid;gap:2px;background:var(--surface);border-radius:10px;padding:8px 10px;text-decoration:none;color:inherit;border:1px solid var(--linha)}
+.qc:hover{border-color:var(--marinho)}
+.qc b{font-size:15px;line-height:1.3}
+.qc small{font-size:14px;color:var(--suave);line-height:1.35}
+.qc small.atr{color:var(--pe-t)}
+.qc.novo{box-shadow:inset 3px 0 0 var(--laranja)}
+.veu{position:fixed;inset:0;background:rgba(11,31,73,.45);z-index:40;cursor:pointer}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--surface);z-index:41;display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(11,31,73,.5)}
+.js .gaveta{animation:gEntra .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes gEntra{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.g-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid var(--linha)}
+.g-top .eb{font:700 14px/1.3 var(--f-tx);letter-spacing:.1em;text-transform:uppercase;color:var(--laranjaD)}
+.g-top h2{margin-top:4px}
+.g-x{min-width:46px;padding:0}
+.g-c{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 20px 28px;display:grid;gap:4px;align-content:start}
+.g-b{padding:16px 0;border-top:1px solid var(--linha)}
+.g-b h3{margin-bottom:8px}
+html.gaveta-on,html.gaveta-on body{overflow:hidden}
+/* etapas do funil (pares de fundo e texto nos dois modos) */
+.e0{background:var(--e0f);color:var(--e0t)}.e1{background:var(--e1f);color:var(--e1t)}.e2{background:var(--e2f);color:var(--e2t)}.e3{background:var(--e3f);color:var(--e3t)}.e4{background:var(--e4f);color:var(--e4t)}.e5{background:var(--e5f);color:var(--e5t)}.e6{background:var(--e6f);color:var(--e6t)}
+@media (max-width:700px){.fbar button:last-child{grid-column:1/-1}}
+/* ícones ilustrados da marca: o contorno marinho vira claro no escuro */
+svg [stroke="#0B1F49"]{stroke:var(--ico-traco)}
+svg [fill="#0B1F49"]{fill:var(--ico-traco)}
+.cena .bolha{border:1px solid var(--linha)}
+/* aparência: claro, escuro e sistema */
+.temas{display:inline-flex;border:1.5px solid var(--linha);border-radius:12px;overflow:hidden;background:var(--surface);max-width:100%}
+.temas button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--surface);color:var(--marinho);min-height:44px;padding:0 12px;font-weight:700;font-size:15px;cursor:pointer;flex:1 1 auto;justify-content:center}
+.temas button+button{border-left:1.5px solid var(--linha)}
+.temas button svg{width:18px;height:18px;flex:none}
+.temas button[aria-pressed="true"]{background:var(--marinho);color:var(--on-brand)}
+.temas-topo{display:none}
+@media (min-width:981px){.temas-topo{display:inline-flex}.menu .temas{display:none}}
+.menu .temas{width:100%}
+.aparencia{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.aparencia p{font-weight:700}
+.temas button{min-width:0}
+@media (max-width:340px){.temas{width:100%}.temas button svg{display:none}.temas button{padding:0 6px}}
 
 /* abertura com a marca (modelo abertura-marca.html): crachá com o visto do monograma */
 :root{--in-fundo:#0B1F49;--in-cor:#fff;--in-destaque:#FF891C}
@@ -443,6 +531,7 @@ ol.lista .ic{font-weight:700}
  <header id="hd"><div class="hd">
   <a class="logo" href="#/" aria-label="Portal Dom Bosco, Equipe: tela de entrada"><svg class="mono" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbh1d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E5C78"/><stop offset="1" stop-color="#239394"/></linearGradient><linearGradient id="dbh1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbh1b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbh1d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><span class="lt"><b>Portal Dom Bosco</b><small>Equipe</small></span></a>
   <div class="quem"><label for="perfil-topo">Ver como</label><select class="sel" id="perfil-topo" data-perfil-sel></select></div>
+  <div class="temas temas-topo" role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div>
   <button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
  </div></header>
 </div>
@@ -453,6 +542,7 @@ ol.lista .ic{font-weight:700}
    <li><a href="#/painel">Direção</a></li><li><a href="#/matriculas">Secretaria</a></li><li><a href="#/ocorrencias">Coordenação</a></li><li><a href="#/portaria">Portaria</a></li><li><a href="#/professor">Professor</a></li>
   </ul></div>
   <div class="mpe">
+   <div class="temas " role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div>
    <p>Prévia com dados fictícios. As ações ficam guardadas só neste aparelho.</p>
    <button class="bt dc" type="button" data-acao="restaurar">Restaurar a prévia</button>
    <p class="cred">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
@@ -491,6 +581,7 @@ ol.lista .ic{font-weight:700}
     <h2 id="t-liga">Ligado ao site de matrículas</h2>
     <p>Quando uma família pede visita no site da escola, o pedido entra aqui como "Interessado, origem: site", com os filhos, a série de 2027 e o período. Teste: preencha o formulário de visita em <a href="https://dombosco-eta.vercel.app/#visita" target="_blank" rel="noopener">dombosco-eta.vercel.app</a> e toque no link da prévia que aparece depois do envio.</p>
    </section>
+   <div class="aparencia"><p>Aparência</p><div class="temas " role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div></div>
    <div class="aviso-p">
     <p>Todos os nomes, telefones e registros desta prévia foram gerados por computador. Nada aqui é de aluno, família ou funcionário real. O que você fizer fica guardado só neste aparelho.</p>
     <button class="bt ln" type="button" data-acao="restaurar">Restaurar a prévia</button>
@@ -625,7 +716,7 @@ if (typeof module !== "undefined") module.exports = DB;
 // Semente fixa: qualquer aparelho e qualquer portal geram exatamente os mesmos alunos, turmas, responsáveis, autorizados,
 // funcionários e avisos. Nomes brasileiros comuns combinados ao acaso; telefones no formato (11) 9XXXX-0000. Nenhum dado real.
 // Uso: DADOS.gerarBase() -> { T: turmas, A: alunos, F: funcionários, SEG, SERIES, PROX, familia: [ids da família da demonstração] }
-//      DADOS.avisos(base) -> comunicados da escola; DADOS.HOJE e as funções de data no fuso de São Paulo.
+//      DADOS.avisos(base) -> comunicados da escola; DADOS.eventos(base) -> agenda; DADOS.HOJE e as funções de data no fuso de São Paulo.
 // Não mude a ordem dos sorteios: mudar a ordem muda todos os nomes nos dois portais.
 var DADOS = (function () {
   "use strict";
@@ -794,10 +885,25 @@ var DADOS = (function () {
     return L;
   }
 
+  // ---------- agenda da escola (eventos): a mesma nos dois portais ----------
+  function eventos(B) {
+    var A = B.A, T = B.T, w = diaSemana(HOJE);
+    function nT(f) { return A.filter(function (a) { return f(T.filter(function (t) { return t.id == a.turma; })[0]); }).length; }
+    var sab = addDias(HOJE, ((6 - w + 7) % 7) || 7), sex = addDias(HOJE, ((5 - w + 7) % 7) || 7);
+    var t3 = T.filter(function (t) { return t.serie == "3ª série"; })[0];
+    return [
+      { id: "ev1", titulo: "Reunião de pais do 4º bimestre", data: sab, hora: "08:00", local: "Salas de aula, por turma", pub: { tipo: "escola" }, confirma: true, total: A.length, f: .58 },
+      { id: "ev2", titulo: "Feira de Ciências do 6º ao 9º ano", data: sex, hora: "14:00", local: "Pátio coberto", pub: { tipo: "segmento", valor: "fund2" }, confirma: true, total: nT(function (t) { return t.seg == "fund2"; }), f: .41 },
+      { id: "ev3", titulo: "Conselho de classe: sem aula à tarde", data: addUteis(HOJE, 6), hora: "13:00", local: "Escola", pub: { tipo: "escola" }, confirma: false, total: A.length, f: 0 },
+      { id: "ev4", titulo: "Festa de encerramento da Educação Infantil", data: addDias(sab, 7), hora: "09:00", local: "Quadra coberta", pub: { tipo: "segmento", valor: "infantil" }, confirma: true, total: nT(function (t) { return t.seg == "infantil"; }), f: .33 },
+      { id: "ev5", titulo: "Formatura do 3º ano do médio", data: addDias(sab, 13), hora: "19:30", local: "Quadra coberta", pub: { tipo: "turma", valor: t3.id }, confirma: true, total: nT(function (t) { return t.id == t3.id; }), f: .27 }
+    ].map(function (e) { e.sim = Math.round(e.total * e.f); e.nao = e.confirma ? Math.round(e.total * e.f * .08) : 0; delete e.f; return e; });
+  }
+
   // gerador de sorteio para quem usa esta base (o Portal da Equipe cria o estado da demonstração com outra semente)
   function sorteio(s) { R = rng(s); return { R: function () { return R(); }, ri: ri, pick: pick, chance: chance, tel: tel, docRG: docRG, placa: placa, veiculo: veiculo }; }
 
-  return { SEMENTE: SEMENTE, gerarBase: gerarBase, avisos: avisos, sorteio: sorteio, rng: rng, NOMES: { MENINAS: MENINAS, MENINOS: MENINOS, SOBRE: SOBRE, MULHERES: MULHERES, HOMENS: HOMENS, AVOS_F: AVOS_F, AVOS_M: AVOS_M }, HOJE: HOJE, addDias: addDias, addUteis: addUteis, subUteis: subUteis, diaSemana: diaSemana, agoraHM: agoraHM, pad: pad, ETAPAS: ["Interessado", "Visita agendada", "Visitou", "Pré-matrícula", "Documentos", "Contrato assinado", "Matriculado"] };
+  return { SEMENTE: SEMENTE, gerarBase: gerarBase, avisos: avisos, eventos: eventos, sorteio: sorteio, rng: rng, NOMES: { MENINAS: MENINAS, MENINOS: MENINOS, SOBRE: SOBRE, MULHERES: MULHERES, HOMENS: HOMENS, AVOS_F: AVOS_F, AVOS_M: AVOS_M }, HOJE: HOJE, addDias: addDias, addUteis: addUteis, subUteis: subUteis, diaSemana: diaSemana, agoraHM: agoraHM, pad: pad, ETAPAS: ["Interessado", "Visita agendada", "Visitou", "Pré-matrícula", "Documentos", "Contrato assinado", "Matriculado"] };
 })();
 if (typeof module !== "undefined") module.exports = DADOS;
 
@@ -810,7 +916,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 3, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 4, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -934,7 +1040,10 @@ var DADOS_EQUIPE = (function () {
       var t = turma(a); if (!B.PROX[t.serie]) return;
       var r = R(); S.rematr[a.id] = r < .62 ? { st: "Confirmada", em: subUteis(HOJE, ri(1, 30)) } : r < .93 ? { st: "Pendente" } : { st: "Não volta", mot: pick(MOT) };
     });
-    fam.forEach(function (id) { S.rematr[id] = { st: "Confirmada", em: subUteis(HOJE, 9) }; });
+    // família da demonstração, coerente com o Portal do Aluno e da Família
+    S.rematr[fam[0]] = { st: "Pendente" };                       // Laura: a família confirma on-line no portal dela
+    S.rematr[fam[1]] = { st: "Confirmada", em: "2026-11-18" };   // Pedro
+    S.autExtra[fam[0]] = [{ id: "xsandra", nome: "Sandra Moura", par: "Transporte escolar", doc: "562", val: addDias(HOJE, 12), ret: "Van escolar", veic: "Van branca, placa EKT3F19", obs: "Busca na saída da manhã" }];
 
     // ausências e aulas descobertas
     var profs = F.filter(function (f) { return f.setor == "Pedagógico" && /Professor/.test(f.cargo); });
@@ -955,6 +1064,7 @@ var DADOS_EQUIPE = (function () {
 
     // avisos da escola (vêm da base comum, iguais nos dois portais)
     S.comunicados = DADOS.avisos(B);
+    S.eventos = DADOS.eventos(B);
 
     // registro de acessos (auditoria simulada)
     var ACOES = [["Secretaria", "Abriu a ficha de um aluno"], ["Portaria", "Registrou um atraso"], ["Coordenação", "Abriu uma ocorrência de acesso restrito"], ["Secretaria", "Exportou a lista de rematrícula"], ["Direção", "Abriu o painel"], ["Portaria", "Consultou os autorizados de busca"], ["Secretaria", "Atualizou o cadastro de um responsável"], ["Coordenação", "Mudou o status de uma ocorrência"], ["Família", "Pediu uma declaração de matrícula"], ["Direção", "Alterou uma permissão de perfil"]];
@@ -983,7 +1093,7 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 3 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 4 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
@@ -1006,7 +1116,7 @@ var P = (function () {
     { id: "ocorrencias", nome: "Ocorrências", perm: { direcao: "Total", coordenacao: "Total", professor: "Só as que abriu" } },
     { id: "pedidos", nome: "Pedidos das famílias", perm: { direcao: "Consulta", secretaria: "Total", coordenacao: "Consulta" } },
     { id: "funcionarios", nome: "Funcionários", perm: { direcao: "Total", coordenacao: "Substituições" } },
-    { id: "comunicados", nome: "Comunicados", perm: { direcao: "Total", secretaria: "Total", coordenacao: "Total" } },
+    { id: "comunicados", nome: "Comunicados e agenda", perm: { direcao: "Total", secretaria: "Total", coordenacao: "Total", professor: "Consulta" } },
     { id: "professor", nome: "Minhas turmas e chamada", perm: { professor: "Total" } },
     { id: "config", nome: "Configurações e LGPD", perm: { direcao: "Total" } }
   ];
@@ -1098,6 +1208,7 @@ var P = (function () {
   var TELAS = {}, depois = [];
   function render() {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
+    document.documentElement.classList.remove("gaveta-on");
     fecharMenu();
     if (!r.mod) {
       app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil");
@@ -1105,15 +1216,23 @@ var P = (function () {
       document.querySelectorAll(".perfil").forEach(function (a) { a.classList.toggle("atual", a.dataset.perfil == perfil); });
       montarMenu(); scrollTo({ top: 0, behavior: "instant" }); return;
     }
+    if (r.mod == "chegou" && TELAS.chegou) {  // ponte: pedido que chegou do Portal do Aluno e da Família
+      var dest = TELAS.chegou(r);
+      if (pode("pedidos") != "Total") setPerfil("secretaria");
+      history.replaceState(null, "", dest); r = rota();
+    }
     var mod = r.mod == "turmas" ? "alunos" : r.mod;
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
+    if (r.q.lead && mod == "matriculas" && !pode("matriculas")) setPerfil("secretaria"); // pedido vindo do site abre sempre na secretaria
     ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil");
     montarMenu();
     var html;
     if (!MOD[mod] || !TELAS[r.mod]) html = TELAS.naoachei(r);
     else if (!pode(mod)) html = TELAS.semacesso(mod);
     else { try { html = TELAS[r.mod](r); } catch (e) { console.error(e); html = TELAS.naoachei(r); } }
-    var nova = location.hash.split("?")[0] != ultimaRota; ultimaRota = location.hash.split("?")[0];
+    var chave = location.hash.split("?")[0].replace(/\/lead\/.*$/, ""), nova = chave != ultimaRota; ultimaRota = chave;
+    if (!nova && location.hash != ultimoHash) manterRolagem = true;  // abrir ou fechar a gaveta do funil não volta a página para o topo
+    ultimoHash = location.hash;
     app.innerHTML = '<div class="vista' + (reduz || !nova ? "" : " entra") + '">' + html + "</div>";
     var h1 = app.querySelector("h1"); document.title = (h1 ? h1.textContent + " | " : "") + "Portal Dom Bosco";
     if (!manterRolagem) scrollTo({ top: 0, behavior: "instant" });
@@ -1123,7 +1242,7 @@ var P = (function () {
     var d = depois; depois = []; d.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
     animar(app);
   }
-  var manterRolagem = false, focarTitulo = true, ultimaRota = "";
+  var manterRolagem = false, focarTitulo = true, ultimaRota = "", ultimoHash = "";
   function rerender(manter) { manterRolagem = manter !== false; focarTitulo = false; render(); }
 
   // números que contam e barras que crescem
@@ -1139,11 +1258,11 @@ var P = (function () {
 
   // ---------- menu (modelo menu-celular.html) ----------
   var MENUS = {
-    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados", "comunicados"], ["config", "Configurações e LGPD", "config"]],
-    secretaria: [["matriculas", "Matrículas 2027", "matriculas"], ["pedidos", "Pedidos das famílias", "pedidos"], ["alunos", "Alunos e turmas", "alunos"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados", "comunicados"]],
-    coordenacao: [["ocorrencias", "Ocorrências", "ocorrencias"], ["alunos", "Alunos e turmas", "alunos"], ["alunos/busca-ativa", "Busca ativa", "busca"], ["funcionarios/substituicoes", "Substituições", "funcionarios"], ["matriculas", "Matrículas 2027 (consulta)", "matriculas"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados", "comunicados"]],
+    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados e agenda", "comunicados"], ["config", "Configurações e LGPD", "config"]],
+    secretaria: [["matriculas", "Matrículas 2027", "matriculas"], ["pedidos", "Pedidos das famílias", "pedidos"], ["alunos", "Alunos e turmas", "alunos"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
+    coordenacao: [["ocorrencias", "Ocorrências", "ocorrencias"], ["alunos", "Alunos e turmas", "alunos"], ["alunos/busca-ativa", "Busca ativa", "busca"], ["funcionarios/substituicoes", "Substituições", "funcionarios"], ["matriculas", "Matrículas 2027 (consulta)", "matriculas"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
     portaria: [["portaria", "Buscar aluno", "busca"], ["portaria/atraso", "Registrar atraso", "relogio"], ["portaria/saida", "Saída antecipada", "saida"], ["portaria/visitantes", "Visitantes", "visitante"], ["portaria/hoje", "Registros de hoje", "lista"]],
-    professor: [["professor", "Minhas turmas", "alunos"], ["professor/chamada", "Chamada", "lista"], ["ocorrencias", "Minhas ocorrências", "ocorrencias"], ["ocorrencias/nova", "Nova ocorrência", "mais"]]
+    professor: [["professor", "Minhas turmas", "alunos"], ["professor/chamada", "Chamada", "lista"], ["ocorrencias", "Minhas ocorrências", "ocorrencias"], ["ocorrencias/nova", "Nova ocorrência", "mais"], ["comunicados/agenda", "Agenda da escola", "comunicados"]]
   };
   function contagem(alvo) {
     if (alvo == "pedidos") return S.pedidos.filter(function (p) { return (p.status == "Novo" || p.status == "Em andamento" || p.status == "Aguardando aprovação") && p.prazo <= DADOS.addUteis(HOJE, 1); }).length;
@@ -1204,6 +1323,19 @@ var P = (function () {
     setTimeout(sai, 2800);
   }
 
+  // ---------- aparência: claro, escuro ou sistema (a escolha vale para o aparelho) ----------
+  var KT = "pdb-tema", mqEscuro = matchMedia("(prefers-color-scheme: dark)");
+  function temaAtual() { var t = lerLS(KT); return t == "claro" || t == "escuro" ? t : "sistema"; }
+  function escuro() { var t = document.documentElement.getAttribute("data-tema"); return t ? t == "escuro" : mqEscuro.matches; }
+  function corBarra() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", escuro() ? "#0C1526" : "#0B1F49"); }
+  function marcarTema() { var t = temaAtual(); document.querySelectorAll("[data-tema-bt]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.temaBt == t)); }); }
+  function aplicarTema(t) {
+    var h = document.documentElement;
+    if (t == "claro" || t == "escuro") h.setAttribute("data-tema", t); else h.removeAttribute("data-tema");
+    gravarLS(KT, t == "claro" || t == "escuro" ? t : null); marcarTema(); corBarra();
+  }
+  if (mqEscuro.addEventListener) mqEscuro.addEventListener("change", corBarra); else if (mqEscuro.addListener) mqEscuro.addListener(corBarra);
+
   // ---------- ações (cliques com data-acao, formulários com data-form) ----------
   var ACOES = {}, FORMS = {};
   function iniciar() {
@@ -1230,6 +1362,8 @@ var P = (function () {
       if (FORMS[f.dataset.form]) FORMS[f.dataset.form](f, e);
     });
     window.addEventListener("hashchange", render);
+    ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
+    marcarTema(); corBarra();
     ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: os dados fictícios voltaram ao começo."); if (rota().mod) rerender(false); else montarMenu(); };
     ACOES.wa = function () { toast(PREVIA_WA); log("Preparou uma mensagem para a família no WhatsApp"); salvar(); };
     ACOES.copiar = function (b) {
@@ -1285,6 +1419,13 @@ var P = (function () {
   function bar(rot, v, max, txt, cor) { var p = max ? Math.min(100, v / max * 100) : 0; return '<div class="bar"><span class="bl">' + rot + '</span><span class="tr" aria-hidden="true"><i class="pre" style="width:100%;transform:scaleX(' + (p / 100).toFixed(3) + ")" + (cor ? ";background:" + cor : "") + '"></i></span><span class="bv">' + (txt || v) + "</span></div>"; }
   P.U = { ph: ph, abas: abas, filtros: filtros, tabela: tabela, pes: pes, msgBloco: msgBloco, visto: visto, so: so, norm: norm, art: art, Art: Art, ele: ele, nomeT: nomeT, opcs: opcs, sel: sel, bar: bar, serie27: serie27 };
   var U = P.U;
+  // ponte entre os portais (ver sistema/PONTE.md): na prévia, a ação abre o outro portal com os dados no endereço
+  var PORTAL_FAMILIA = "https://alunodombosco.vercel.app/";
+  function b64url(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function b64urlLer(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), by = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) by[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(by)); }
+  U.ponte = function (o) { o.v = 1; return '<p class="pportal"><a href="' + PORTAL_FAMILIA + "#/chegou?d=" + b64url(o) + '" target="_blank" rel="noopener">' + ic("externo", "ii") + " Prévia: ver como isso chega no Portal da Família</a></p>"; };
+  U.b64urlLer = b64urlLer;
+  U.turmasProf = function () { return B.T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }); };
 
   // barras: a classe pre zera a escala; o animar() do núcleo tira a classe e a barra cresce até o valor
   var cssBar = document.createElement("style");
@@ -1342,8 +1483,8 @@ var P = (function () {
       "</div>";
     h += '<div class="grade g2">' +
       '<section class="cx"><div class="cx-h"><h2>Rematrícula 2027</h2><a href="#/matriculas/rematricula">Ver alunos</a></div>' +
-      '<div class="pilha" role="img" aria-label="Rematrícula: ' + rc["Confirmada"] + " confirmadas, " + rc["Pendente"] + " pendentes, " + rc["Não volta"] + ' não voltam"><i style="width:' + (rc["Confirmada"] / rt * 100) + '%;background:#239394"></i><i style="width:' + (rc["Pendente"] / rt * 100) + '%;background:#FFB21C"></i><i style="width:' + (rc["Não volta"] / rt * 100) + '%;background:#12306B"></i></div>' +
-      '<div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + rc["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + rc["Pendente"] + '</b></span><span><i style="background:#12306B"></i>Não voltam: <b>' + rc["Não volta"] + "</b></span></div>" +
+      '<div class="pilha" role="img" aria-label="Rematrícula: ' + rc["Confirmada"] + " confirmadas, " + rc["Pendente"] + " pendentes, " + rc["Não volta"] + ' não voltam"><i style="width:' + (rc["Confirmada"] / rt * 100) + '%;background:#239394"></i><i style="width:' + (rc["Pendente"] / rt * 100) + '%;background:#FFB21C"></i><i style="width:' + (rc["Não volta"] / rt * 100) + '%;background:var(--marinho)"></i></div>' +
+      '<div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + rc["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + rc["Pendente"] + '</b></span><span><i style="background:var(--marinho)"></i>Não voltam: <b>' + rc["Não volta"] + "</b></span></div>" +
       '<p class="nota" style="margin-top:12px">' + Math.round(rc["Confirmada"] / rt * 100) + "% dos " + rt + " alunos que seguem em 2027 já confirmaram. Os concluintes do médio e do pré-vestibular ficam de fora da conta.</p></section>" +
       '<section class="cx"><h2>Precisa de atenção</h2><ul class="lista">' + atencao() + "</ul></section></div>";
     h += '<section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>";
@@ -1412,33 +1553,55 @@ var P = (function () {
     if (sub == "novo" && P.total("matriculas")) return telaNovoLead();
     return telaFunil();
   };
-  function telaFunil() {
-    var s = S(), pode = P.total("matriculas"), o = V.origem || "", L = s.leads.filter(function (l) { return !o || l.origem == o; });
-    var h = ph("Secretaria · captação", "Matrículas 2027", "Cada família que pede informação vira um cartão. Quando a etapa muda, mova o cartão: o histórico fica registrado com data e quem mudou.", pode ? '<a class="bt lj" href="#/matriculas/novo">' + ic("mais") + "Novo interessado</a>" : "");
+  // ----- funil: barra de etapas no topo, lista "Precisa de ação" / "Próximos dias" e gaveta de detalhe -----
+  var CURTO = ["Interessado", "Visita marcada", "Visitou", "Pré-matrícula", "Documentos", "Contrato", "Matriculado"];
+
+  function etq(e) { var i = Math.max(0, ETAPAS.indexOf(e)); return '<span class="etq e' + i + '">' + CURTO[i] + "</span>"; }
+  function filtrados() {
+    var q = norm(V.mq), o = V.origem || "";
+    return S().leads.filter(function (l) { return (!o || l.origem == o) && (!V.etapaF && V.etapaF !== 0 || ETAPAS.indexOf(l.etapa) == V.etapaF) && (!q || norm(l.resp + " " + l.filhos.map(function (f) { return f.nome; }).join(" ")).indexOf(q) > -1); });
+  }
+  function telaFunil(gaveta) {
+    var s = S(), pode = P.total("matriculas"), L = s.leads, n = L.length;
+    var cont = ETAPAS.map(function (e) { return L.filter(function (l) { return l.etapa == e; }).length; });
+    var visit = L.filter(function (l) { return ETAPAS.indexOf(l.etapa) >= 2; }).length, mat = cont[6];
+    var h = ph("Secretaria · captação", "Matrículas 2027", "", pode ? '<a class="bt lj" href="#/matriculas/novo">' + ic("mais") + "Novo interessado</a>" : "");
     h += abasMat("matriculas");
-    h += '<div class="linha2" style="align-items:end"><div class="campo"><label for="f-origem">Origem</label>' + sel("origem", [["", "Todas as origens"], "Site", "WhatsApp", "Instagram", "Indicação", "Google"], o, "f-origem", ' data-muda="filtroOrigem"') + '</div><p class="nota">' + P.plural(L.length, "família", "famílias") + " no funil" + (pode ? "" : ". Seu perfil só consulta.") + "</p></div>";
-    h += '<div class="etapas" role="group" aria-label="Ir para a etapa">' + ETAPAS.map(function (e, i) { var n = L.filter(function (l) { return l.etapa == e; }).length; return '<button type="button" class="bt dc" style="min-height:44px;flex:none;font-size:15px" data-acao="irEtapa" data-i="' + i + '">' + e + " · " + n + "</button>"; }).join("") + "</div>";
-    h += '<div class="funil" id="funil">' + ETAPAS.map(function (e, i) {
-      var C = L.filter(function (l) { return l.etapa == e; });
-      C.sort(function (a, b) { return (b.id == V.destaque) - (a.id == V.destaque) || (a.data < b.data ? -1 : 1); });
-      return '<section class="col" id="col-' + i + '" aria-label="' + e + '"><h3>' + e + "<span>" + C.length + "</span></h3>" + (C.length ? C.map(function (l) { return cartao(l, i, pode); }).join("") : '<p class="nota" style="padding:4px">Nenhuma família nesta etapa.</p>') + "</section>";
-    }).join("") + "</div>";
+    h += '<section class="fbar-w" aria-label="Funil de matrículas"><div class="fbar" role="group" aria-label="Filtrar por etapa">' + ETAPAS.map(function (e, i) {
+      return '<button type="button" class="e' + i + '" data-acao="fEtapa" data-i="' + i + '" aria-pressed="' + (V.etapaF === i) + '" style="flex-grow:' + Math.max(cont[i], 2) + '"><b>' + cont[i] + "</b><span>" + CURTO[i] + "</span></button>";
+    }).join("") + '</div><p class="fres">' + n + " famílias · " + mat + " matriculadas · da visita à matrícula: " + (visit ? Math.round(mat / visit * 100) : 0) + "%" + (V.etapaF != null ? ' · <button type="button" class="lk" data-acao="fEtapa" data-i="">Ver todas as etapas</button>' : "") + "</p></section>";
+    h += '<div class="mctl"><div class="busca pq"><label class="sr" for="m-q">Buscar família</label>' + ic("busca") + '<input type="search" id="m-q" placeholder="Buscar família ou aluno" data-digita="mBusca" value="' + esc(V.mq || "") + '" autocomplete="off"></div>' +
+      '<label class="sr" for="f-origem">Origem</label>' + sel("origem", [["", "Todas as origens"], "Site", "WhatsApp", "Instagram", "Indicação", "Google"], V.origem || "", "f-origem", ' data-muda="filtroOrigem"') +
+      '<div class="seg2" role="group" aria-label="Ver como"><button type="button" data-acao="mVista" data-v="lista" aria-pressed="' + (V.mVista != "quadro") + '">Lista</button><button type="button" data-acao="mVista" data-v="quadro" aria-pressed="' + (V.mVista == "quadro") + '">Quadro</button></div></div>';
+    h += '<div id="m-lista">' + listaFunil() + "</div>";
+    if (gaveta) h += gaveta;
     if (V.destaque) {
       var dz = V.destaque; V.destaque = null;
-      P.aoRender(function () {
-        var el = document.getElementById("ld-" + dz); if (!el) return;
-        el.classList.add("chegou");
-        var y = el.getBoundingClientRect().top + scrollY - 140; scrollTo({ top: Math.max(0, y), behavior: P.reduz ? "auto" : "smooth" });
-      });
+      P.aoRender(function () { var el = document.getElementById("ld-" + dz); if (!el) return; el.classList.add("chegou"); var y = el.getBoundingClientRect().top + scrollY - 160; if (!gaveta) scrollTo({ top: Math.max(0, y), behavior: P.reduz ? "auto" : "smooth" }); });
     }
     return h;
   }
-  function cartao(l, i, pode) {
-    var atras = l.data < HOJE && i < 6;
-    return '<article class="ld' + (l.novo ? " novo" : "") + '" id="ld-' + l.id + '">' + (l.novo ? '<span class="selo-novo">Novo, veio do site</span>' : "") +
-      "<b>" + esc(l.resp) + '</b><span class="f">' + esc(filhosTxt(l)) + "<br>Período: " + esc(l.per) + '</span><span class="org' + (l.origem == "Site" ? " site" : "") + '">Origem: ' + esc(l.origem) + "</span>" +
-      '<p class="pp"><strong>Próximo passo:</strong> ' + esc(l.prox) + " · " + (atras ? '<span style="color:var(--pe-t);font-weight:700">' + rel(l.data) + "</span>" : rel(l.data)) + "</p>" +
-      '<div class="ac">' + (pode && i < 6 ? '<button class="bt dc" type="button" data-acao="avancar" data-id="' + l.id + '">Mover para ' + ETAPAS[i + 1] + "</button>" : "<span></span>") + '<a class="bt ln" href="#/matriculas/lead/' + l.id + '" aria-label="Abrir o cartão de ' + esc(l.resp) + '">Abrir</a></div></article>';
+  function listaFunil() {
+    var pode = P.total("matriculas"), L = filtrados();
+    if (!L.length) return '<div class="vazio">Nenhuma família com esse filtro.</div>';
+    if (V.mVista == "quadro") return '<div class="quadro">' + ETAPAS.map(function (e, i) {
+      var C = L.filter(function (l) { return l.etapa == e; }).sort(function (a, b) { return (b.novo ? 1 : 0) - (a.novo ? 1 : 0) || (a.data < b.data ? -1 : 1); });
+      return '<section class="qcol"><h3>' + CURTO[i] + " <span>" + C.length + "</span></h3>" + C.map(function (l) { return '<a class="qc' + (l.novo ? " novo" : "") + '" id="ld-' + l.id + '" href="#/matriculas/lead/' + l.id + '"><b>' + esc(l.resp) + "</b><small" + (l.data < HOJE && i < 6 ? ' class="atr"' : "") + ">" + esc(l.prox) + " · " + rel(l.data) + "</small></a>"; }).join("") + "</section>";
+    }).join("") + "</div>";
+    var ord = function (a, b) { return (b.novo ? 1 : 0) - (a.novo ? 1 : 0) || (a.data < b.data ? -1 : a.data > b.data ? 1 : 0); };
+    var acao = L.filter(function (l) { return l.etapa != "Matriculado" && l.data <= HOJE; }).sort(ord);
+    var prox = L.filter(function (l) { return l.etapa != "Matriculado" && l.data > HOJE; }).sort(ord);
+    var feitos = L.filter(function (l) { return l.etapa == "Matriculado"; }).sort(ord);
+    function grupo(t, X, sub) { return X.length ? '<section class="lgr"><h2>' + t + ' <span class="muted">' + X.length + "</span></h2>" + (sub ? '<p class="nota">' + sub + "</p>" : "") + '<ul class="lfun">' + X.map(function (l) { return linha(l, pode); }).join("") + "</ul></section>" : ""; }
+    return grupo("Precisa de ação", acao, "Próximo passo para hoje ou já passou da data.") + grupo("Próximos dias", prox) + grupo("Matriculadas", feitos);
+  }
+  function linha(l, pode) {
+    var i = ETAPAS.indexOf(l.etapa), atr = l.data < HOJE && i < 6;
+    var alunos = l.filhos.map(function (f) { return (f.nome ? primeiroN(f.nome) : "Aluno") + " · " + (f.serie ? serie27(f.serie) : "série a confirmar"); }).join(", ");
+    return '<li class="lr' + (l.novo ? " novo" : "") + '" id="ld-' + l.id + '"><a class="lr-a" href="#/matriculas/lead/' + l.id + '"><span class="lr-n">' + esc(l.resp) + (l.novo ? ' <span class="selo-novo">Chegou agora pelo site</span>' : "") + "</span>" +
+      '<span class="lr-s">' + esc(alunos) + ' <span class="org">· ' + esc(l.origem) + "</span></span>" +
+      '<span class="lr-p' + (atr ? " atr" : "") + '">' + esc(l.prox) + " · <b>" + rel(l.data) + "</b></span></a>" +
+      '<div class="lr-d">' + etq(l.etapa) + (pode && i < 6 ? '<button class="bt dc lr-b" type="button" data-acao="avancar" data-id="' + l.id + '" aria-label="Avançar ' + esc(l.resp) + " para " + ETAPAS[i + 1] + '">Avançar ' + ic("seta") + "</button>" : "") + "</div></li>";
   }
   function moverLead(l, etapa) {
     var i = ETAPAS.indexOf(etapa); if (i < 0 || l.etapa == etapa) return;
@@ -1446,30 +1609,6 @@ var P = (function () {
     l.hist.push({ etapa: etapa, em: HOJE, por: P.nomePerfil(), hora: P.agora() });
     P.log("Moveu uma família do funil para " + etapa); P.salvar();
   }
-  A.filtroOrigem = function (c) { V.origem = c.value; P.rerender(true); };
-  A.irEtapa = function (b) { var c = document.getElementById("col-" + b.dataset.i), f = document.getElementById("funil"); if (c && f) f.scrollTo({ left: c.offsetLeft - f.offsetLeft - 2, behavior: P.reduz ? "auto" : "smooth" }); };
-  A.avancar = function (b) {
-    var l = lead(b.dataset.id); if (!l) return;
-    var i = ETAPAS.indexOf(l.etapa); if (i >= 6) return;
-    var el = document.getElementById("ld-" + l.id), r0 = el.getBoundingClientRect(), f = document.getElementById("funil"), sl = f ? f.scrollLeft : 0;
-    moverLead(l, ETAPAS[i + 1]);
-    P.rerender(true);
-    f = document.getElementById("funil"); if (f) f.scrollLeft = sl;
-    var el2 = document.getElementById("ld-" + l.id); if (!el2) return;
-    var col = el2.closest(".col"), fr = f.getBoundingClientRect(), cr = col.getBoundingClientRect();
-    var visivel = cr.left >= fr.left - 2 && cr.right <= fr.right + 2;
-    if (visivel && !P.reduz) {
-      var r1 = el2.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
-      el2.style.transition = "none"; el2.style.transform = "translate(" + dx + "px," + dy + "px)"; el2.style.position = "relative"; el2.style.zIndex = "2";
-      requestAnimationFrame(function () { requestAnimationFrame(function () { el2.style.transition = "transform .55s cubic-bezier(.2,.8,.25,1)"; el2.style.transform = "none"; setTimeout(function () { el2.style.zIndex = ""; }, 600); }); });
-    } else {
-      f.scrollTo({ left: col.offsetLeft - f.offsetLeft - 2, behavior: P.reduz ? "auto" : "smooth" });
-      el2.classList.add("chegou");
-    }
-    var btn = el2.querySelector("button[data-acao=avancar]");
-    P.toast(l.resp + " passou para " + l.etapa + ".");
-    if (btn) btn.focus({ preventScroll: true }); else { var a = el2.querySelector("a"); if (a) a.focus({ preventScroll: true }); }
-  };
   function msgLead(l) {
     var p = P.PERFIS[P.perfil === "direcao" ? "direcao" : "secretaria"].pessoa.split(" ")[0], nomes = l.filhos.map(function (f) { return f.nome ? primeiroN(f.nome) : ""; }).filter(Boolean), quem = nomes.length ? nomes.join(" e ") : "seu filho";
     var r = primeiroN(l.resp), i = ETAPAS.indexOf(l.etapa);
@@ -1481,30 +1620,60 @@ var P = (function () {
       "Olá, " + r + "! Contrato recebido, obrigada. A matrícula de " + quem + " para 2027 está sendo concluída e logo mandamos a confirmação.",
       "Olá, " + r + "! Boas-vindas ao Dom Bosco! Segue a lista de material e o calendário de 2027 de " + quem + ". Qualquer dúvida, estamos por aqui."][i];
   }
+  A.filtroOrigem = function (c) { V.origem = c.value; document.getElementById("m-lista").innerHTML = listaFunil(); };
+  A.mBusca = function (i) { V.mq = i.value; document.getElementById("m-lista").innerHTML = listaFunil(); };
+  A.fEtapa = function (b) { var i = b.dataset.i === "" ? null : +b.dataset.i; V.etapaF = V.etapaF === i ? null : i; P.rerender(true); };
+  A.mVista = function (b) { V.mVista = b.dataset.v; P.rerender(true); };
+  A.avancar = function (b) {
+    var l = lead(b.dataset.id); if (!l) return;
+    var i = ETAPAS.indexOf(l.etapa); if (i >= 6) return;
+    var el = document.getElementById("ld-" + l.id), r0 = el.getBoundingClientRect();
+    moverLead(l, ETAPAS[i + 1]);
+    document.getElementById("m-lista").innerHTML = listaFunil();
+    var el2 = document.getElementById("ld-" + l.id);
+    P.toast(l.resp + " passou para " + l.etapa + ".");
+    if (!el2) return;
+    if (!P.reduz) {
+      var r1 = el2.getBoundingClientRect(), dy = r0.top - r1.top;
+      el2.style.transition = "none"; el2.style.transform = "translateY(" + dy + "px)"; el2.style.position = "relative"; el2.style.zIndex = "2";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el2.style.transition = "transform .55s cubic-bezier(.2,.8,.25,1)"; el2.style.transform = "none"; el2.classList.add("mudou"); setTimeout(function () { el2.style.zIndex = ""; }, 600); }); });
+    } else el2.classList.add("mudou");
+    var bt2 = el2.querySelector("[data-acao=avancar]") || el2.querySelector("a"); if (bt2) bt2.focus({ preventScroll: true });
+    // barra do funil: atualiza os números sem redesenhar a tela
+    var cont = ETAPAS.map(function (e) { return S().leads.filter(function (x) { return x.etapa == e; }).length; });
+    document.querySelectorAll(".fbar button").forEach(function (bb, k) { bb.querySelector("b").textContent = cont[k]; bb.style.flexGrow = Math.max(cont[k], 2); });
+  };
   function telaLead(l) {
     var pode = P.total("matriculas"), i = ETAPAS.indexOf(l.etapa);
     if (l.novo && pode) { l.novo = false; P.salvar(); }
-    var h = '<a class="lk" href="#/matriculas">' + "Voltar para o funil</a>";
-    h += ph("Matrículas 2027 · " + esc(l.etapa), esc(l.resp), "No funil desde " + fdc(l.criado) + " · origem: " + esc(l.origem) + (l.origemTxt ? " (conheceu por: " + esc(l.origemTxt) + ")" : ""));
-    h += '<div class="fluxo" aria-label="Etapas">' + ETAPAS.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '"' + (k == i ? ' aria-current="step"' : "") + ">" + (k + 1) + ". " + e + "</span>"; }).join("") + "</div>";
-    h += '<div class="grade g2"><section class="cx"><h2>Dados da família</h2><dl class="dl">' +
-      "<div><dt>Responsável</dt><dd>" + esc(l.resp) + "</dd></div>" +
-      "<div><dt>Telefone</dt><dd>" + (l.tel ? esc(l.tel) : "Chega junto com a mensagem do WhatsApp") + "</dd></div>" +
+    var g = '<div class="veu" data-acao="fecharGaveta"></div><aside class="gaveta" role="dialog" aria-modal="true" aria-labelledby="g-t"><div class="g-top"><div><span class="eb">' + esc(l.etapa) + " · origem: " + esc(l.origem) + '</span><h2 id="g-t">' + esc(l.resp) + '</h2></div><a class="bt dc g-x" href="#/matriculas" aria-label="Fechar">' + ic("x") + "</a></div>";
+    g += '<div class="g-c"><dl class="dl">' +
+      "<div><dt>Telefone</dt><dd>" + (l.tel ? esc(l.tel) : "Chega com a mensagem do WhatsApp") + "</dd></div>" +
       "<div><dt>" + (l.filhos.length > 1 ? "Alunos" : "Aluno") + "</dt><dd>" + l.filhos.map(function (f) { return esc((f.nome || "Nome não informado") + " · " + (f.serie ? f.serie + " em 2027" : "série a confirmar") + (f.nasc ? " · nascimento " + fdc(f.nasc) : "")); }).join("<br>") + "</dd></div>" +
       "<div><dt>Período</dt><dd>" + esc(l.per) + "</dd></div>" +
       (l.dia ? "<div><dt>Visita pedida</dt><dd>" + esc(l.dia) + (l.horario && l.dia.indexOf("Combinar") ? ", " + esc(l.horario.toLowerCase()) : "") + "</dd></div>" : "") +
       (l.obs ? "<div><dt>Dúvida</dt><dd>" + esc(l.obs) + "</dd></div>" : "") +
       (l.origem == "Site" ? "<div><dt>LGPD</dt><dd>" + (l.lgpd ? "Autorizou o uso dos dados para a visita e a matrícula" : "Sem o aceite registrado") + "</dd></div>" : "") +
-      "</dl></section>";
-    h += '<section class="cx"><h2>Etapa e próximo passo</h2>' + (pode ? '<form class="form" data-form="etapaLead" data-id="' + l.id + '">' +
-      '<div class="campo"><label for="l-etapa">Etapa</label>' + sel("etapa", ETAPAS, l.etapa, "l-etapa") + "</div>" +
-      '<div class="campo"><label for="l-prox">Próximo passo</label><input type="text" id="l-prox" name="prox" value="' + esc(l.prox) + '"></div>' +
-      '<div class="campo"><label for="l-data">Data</label><input type="date" id="l-data" name="data" value="' + l.data + '"></div>' +
-      '<button class="bt" type="submit">Salvar</button></form>' : '<dl class="dl"><div><dt>Etapa</dt><dd>' + esc(l.etapa) + "</dd></div><div><dt>Próximo passo</dt><dd>" + esc(l.prox) + " · " + fd(l.data) + "</dd></div></dl>" + so()) + "</section></div>";
-    h += msgBloco(l.resp, msgLead(l));
-    h += '<section class="cx"><h2>Histórico</h2><ul class="lista">' + l.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.etapa) + '</div><div class="d">' + fdc(x.em) + (x.hora ? " às " + x.hora : "") + " · " + esc(x.por) + "</div></div></li>"; }).join("") + "</ul></section>";
-    return h;
+      "<div><dt>No funil desde</dt><dd>" + fdc(l.criado) + "</dd></div></dl>";
+    if (pode) {
+      g += '<form class="form g-b" data-form="etapaLead" data-id="' + l.id + '"><div class="campo"><label for="l-etapa">Etapa</label>' + sel("etapa", ETAPAS, l.etapa, "l-etapa") + '</div><div class="campo"><label for="l-prox">Próximo passo</label><input type="text" id="l-prox" name="prox" value="' + esc(l.prox) + '"></div><div class="campo"><label for="l-data">Data</label><input type="date" id="l-data" name="data" value="' + l.data + '"></div><button class="bt" type="submit">Salvar</button></form>';
+      g += '<div class="g-b"><div class="acoes"><button class="bt wa" type="button" data-acao="wa">' + ic("wa") + 'WhatsApp</button><button class="bt ln" type="button" data-acao="visitaForm">' + ic("relogio") + "Marcar visita</button></div>" +
+        (V.visita == l.id ? '<form class="form" data-form="marcarVisita" data-id="' + l.id + '" style="margin-top:12px"><div class="linha2"><div class="campo"><label for="v-d">Dia</label><input type="date" id="v-d" name="dia" value="' + DADOS.addUteis(HOJE, 1) + '" min="' + HOJE + '"></div><div class="campo"><label for="v-h">Hora</label><input type="time" id="v-h" name="hora" value="09:00"></div></div><button class="bt ok" type="submit">Confirmar visita</button></form>' : "") +
+        '<p class="msg-r" style="margin-top:14px">Mensagem pronta</p><div class="msg">' + esc(msgLead(l)) + "</div></div>";
+    } else g += so();
+    g += '<div class="g-b"><h3>Histórico</h3><ul class="lista">' + l.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.etapa) + '</div><div class="d">' + fdc(x.em) + (x.hora ? " às " + x.hora : "") + " · " + esc(x.por) + "</div></div></li>"; }).join("") + "</ul></div></div></aside>";
+    P.aoRender(function () { document.documentElement.classList.add("gaveta-on"); var x = document.querySelector(".g-x"); if (x) x.focus({ preventScroll: true }); });
+    return telaFunil(g);
   }
+  A.fecharGaveta = function () { P.ir("#/matriculas"); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".gaveta")) P.ir("#/matriculas"); });
+  A.visitaForm = function () { var id = P.rota().seg[1]; V.visita = V.visita == id ? null : id; P.rerender(true); };
+  F.marcarVisita = function (f) {
+    var l = lead(f.dataset.id), d = f.dia.value || DADOS.addUteis(HOJE, 1);
+    if (ETAPAS.indexOf(l.etapa) < 1) moverLead(l, "Visita agendada");
+    l.prox = "Receber a família na visita às " + (f.hora.value || "09:00"); l.data = d; V.visita = null;
+    P.log("Marcou uma visita de matrícula"); P.salvar(); P.toast("Visita marcada para " + P.fdl(d) + " às " + (f.hora.value || "09:00") + "."); P.rerender(true);
+  };
   F.etapaLead = function (f) {
     var l = lead(f.dataset.id), e = f.etapa.value;
     if (e != l.etapa) moverLead(l, e);
@@ -1533,7 +1702,7 @@ var P = (function () {
     var vg = vagas27(), rows = [], tot = { cap: 0, oc: 0 };
     B.T.forEach(function (t) {
       var x = vg[t.id], oc = x.rem + x.novos + x.res, liv = Math.max(0, t.cap - oc), p = Math.round(oc / t.cap * 100); tot.cap += t.cap; tot.oc += oc;
-      rows.push({ cells: ["<b>" + esc(t.nome) + "</b>", B.SEG[t.seg], t.cap, x.rem, x.novos, x.res, liv ? "<b>" + liv + "</b>" : st("Lotada", "pe"), '<span style="display:inline-flex;align-items:center;gap:8px;width:100%;max-width:150px"><span class="tr" style="flex:1;height:10px;border-radius:5px;background:var(--nuvem);overflow:hidden;display:block"><i style="display:block;height:100%;width:' + p + '%;background:' + (p >= 90 ? "#B04F00" : "#239394") + '"></i></span>' + p + "%</span>"] });
+      rows.push({ cells: ["<b>" + esc(t.nome) + "</b>", B.SEG[t.seg], t.cap, x.rem, x.novos, x.res, liv ? "<b>" + liv + "</b>" : st("Lotada", "pe"), '<span style="display:inline-flex;align-items:center;gap:8px;width:100%;max-width:150px"><span class="tr" style="flex:1;height:10px;border-radius:5px;background:var(--nuvem);overflow:hidden;display:block"><i style="display:block;height:100%;width:' + p + '%;background:' + (p >= 90 ? "var(--laranjaD)" : "#239394") + '"></i></span>' + p + "%</span>"] });
     });
     return ph("Matrículas 2027", "Vagas por turma", "Quantas vagas cada turma de 2027 ainda tem. Conta as rematrículas confirmadas, os novos alunos com contrato e as reservas de vaga.") + abasMat("matriculas/vagas") +
       '<div class="kpis"><div class="kpi"><span class="v" data-conta="' + tot.cap + '">' + tot.cap + '</span><span class="r">Vagas em 2027</span><small>30 turmas</small></div><div class="kpi ok"><span class="v" data-conta="' + tot.oc + '">' + tot.oc + '</span><span class="r">Ocupadas</span><small>' + Math.round(tot.oc / tot.cap * 100) + '% do total</small></div><div class="kpi al"><span class="v" data-conta="' + (tot.cap - tot.oc) + '">' + (tot.cap - tot.oc) + '</span><span class="r">Livres</span><small>para novos alunos</small></div><div class="kpi"><span class="v" data-conta="' + remCont()["Pendente"] + '">' + remCont()["Pendente"] + '</span><span class="r">Rematrículas pendentes</span><small>ainda podem ocupar vaga</small></div></div>' +
@@ -1543,7 +1712,7 @@ var P = (function () {
     var c = remCont(), rt = c["Confirmada"] + c["Pendente"] + c["Não volta"];
     V.remF = V.remF || "Pendente"; V.remN = V.remN || 30;
     return ph("Matrículas 2027", "Rematrícula", "Os alunos de 2026 que seguem em 2027. Confirme quem já assinou e lembre as famílias que ainda não responderam.") + abasMat("matriculas/rematricula") +
-      '<section class="cx"><div class="pilha" role="img" aria-label="' + c["Confirmada"] + " confirmadas, " + c["Pendente"] + " pendentes, " + c["Não volta"] + ' não voltam"><i style="width:' + (c["Confirmada"] / rt * 100) + '%;background:#239394"></i><i style="width:' + (c["Pendente"] / rt * 100) + '%;background:#FFB21C"></i><i style="width:' + (c["Não volta"] / rt * 100) + '%;background:#12306B"></i></div><div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + c["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + c["Pendente"] + '</b></span><span><i style="background:#12306B"></i>Não voltam: <b>' + c["Não volta"] + "</b></span></div></section>" +
+      '<section class="cx"><div class="pilha" role="img" aria-label="' + c["Confirmada"] + " confirmadas, " + c["Pendente"] + " pendentes, " + c["Não volta"] + ' não voltam"><i style="width:' + (c["Confirmada"] / rt * 100) + '%;background:#239394"></i><i style="width:' + (c["Pendente"] / rt * 100) + '%;background:#FFB21C"></i><i style="width:' + (c["Não volta"] / rt * 100) + '%;background:var(--marinho)"></i></div><div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + c["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + c["Pendente"] + '</b></span><span><i style="background:var(--marinho)"></i>Não voltam: <b>' + c["Não volta"] + "</b></span></div></section>" +
       filtros([["Pendente", "Pendentes", c["Pendente"]], ["Confirmada", "Confirmadas", c["Confirmada"]], ["Não volta", "Não voltam", c["Não volta"]], ["", "Todos", rt]], V.remF, "remFiltro", "Situação da rematrícula") +
       '<div class="busca"><label class="sr" for="rem-q">Buscar aluno</label>' + ic("busca") + '<input type="search" id="rem-q" placeholder="Buscar pelo nome ou pela turma" data-digita="remBusca" value="' + esc(V.remQ || "") + '" autocomplete="off"></div>' +
       '<section class="cx tbx" id="rem-lista">' + listaRem() + "</section>";
@@ -1642,7 +1811,7 @@ var P = (function () {
     h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"], ["financeiro", "Financeiro"]].map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {
       h += '<div class="grade g2"><section class="cx"><h2>Atenção</h2>' + (at.length ? '<ul class="lista">' + at.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic("alerta") + '</span><div><div class="t">' + esc(x[1]) + "</div></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nada pendente com ' + U.art(a) + " " + esc(P.primeiro(a.nome)) + ".</p>") + "</section>";
-      h += '<section class="cx"><h2>Responsáveis</h2><div class="aut">' + a.resp.map(function (r) { return '<div class="p">' + av(r.nome) + "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · " + esc(r.tel) + "</small></div>" + (r.fin ? st("Financeiro", "in") : "") + (r.ped ? st("Pedagógico", "ok") : "") + "</div>"; }).join("") + "</div></section></div>";
+      h += '<section class="cx"><h2>Responsáveis</h2><div class="aut">' + a.resp.map(function (r) { return '<div class="p">' + av(r.nome) + "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · " + esc(r.tel) + "</small><small>Login próprio no Portal da Família</small></div>" + (r.fin ? st("Financeiro", "in") : "") + (r.ped ? st("Pedagógico", "ok") : "") + "</div>"; }).join("") + '</div><p class="nota" style="margin-top:12px">Pai e mãe têm acesso ao Portal do Aluno e da Família, cada um com o seu login, e veem só os dados dos próprios filhos.</p></section></div>';
       h += '<section class="cx"><div class="cx-h"><h2>Autorizados de busca</h2>' + (pode ? '<button class="bt dc" type="button" data-acao="autForm">' + ic("mais") + "Incluir autorizado</button>" : "") + '</div><div class="aut">' + P.auts(a).map(function (u) { return autCard(u); }).join("") + "</div>" +
         (V.autForm == a.id ? '<form class="form" data-form="autIncluir" data-id="' + a.id + '" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--linha)"><div class="linha2"><div class="campo"><label for="ai-n">Nome completo</label><input type="text" id="ai-n" name="nome" required></div><div class="campo"><label for="ai-p">Parentesco</label>' + sel("par", ["Avó", "Avô", "Tia", "Tio", "Madrinha", "Padrinho", "Irmã maior de idade", "Irmão maior de idade", "Transporte escolar", "Outro"], "Avó", "ai-p") + '</div></div><div class="linha2"><div class="campo"><label for="ai-d">Três últimos números do documento</label><input type="text" id="ai-d" name="doc" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" required></div><div class="campo"><label for="ai-v">Vale até</label><input type="date" id="ai-v" name="val" value="2027-12-31"></div></div><div class="linha2"><div class="campo"><label for="ai-r">Forma de retirada</label>' + sel("ret", ["A pé", "Carro", "Moto", "Van escolar"], "A pé", "ai-r") + '</div><div class="campo"><label for="ai-c">Veículo (modelo, cor e placa)</label><input type="text" id="ai-c" name="veic" placeholder="Opcional"></div></div><div class="campo"><label for="ai-o">Observação</label><input type="text" id="ai-o" name="obs" placeholder="Ex.: busca às terças"></div><p class="erro" role="alert"></p><div class="acoes"><button class="bt" type="submit">Salvar autorizado</button><button class="bt dc" type="button" data-acao="autForm">Cancelar</button></div></form>' : "") +
         '<p class="nota" style="margin-top:12px">A portaria consulta esta lista na hora da saída e confere o documento.</p></section>';
@@ -1653,7 +1822,7 @@ var P = (function () {
     } else if (ab == "frequencia") {
       var atr = s.atrasos.filter(function (x) { return x.aluno == a.id; }), sai = s.saidas.filter(function (x) { return x.aluno == a.id; });
       if (a.faltas >= LIM_FALTAS) h += '<div class="alerta al"><h3>Faltas acima de 30% do permitido</h3><p>' + esc(P.primeiro(a.nome)) + " faltou " + String(a.faltas).replace(".", ",") + "% das aulas do ano. O limite legal é 25%, e a LDB (art. 12, VIII) pede que a escola informe ao Conselho Tutelar os alunos com faltas acima de 30% desse limite. Antes, a escola conversa com a família. A conta exata deve ser confirmada com a secretaria e a supervisão de ensino.</p></div>";
-      h += '<section class="cx"><h2>Frequência</h2><div class="barras">' + U.bar("Faltas no ano", a.faltas, 25, String(a.faltas).replace(".", ",") + "% de 25%", a.faltas >= LIM_FALTAS ? "#B04F00" : "#239394") + '</div><dl class="dl" style="margin-top:12px"><div><dt>Faltas seguidas</dt><dd>' + (a.faltasSeg ? a.faltasSeg + ' dias <a href="#/alunos/busca-ativa" style="color:var(--marinho);font-weight:700;display:inline-block;padding:6px 0">Ver na busca ativa</a>' : "Nenhuma agora") + "</dd></div><div><dt>Atrasos no mês</dt><dd>" + (s.atrasosMes[a.id] || 0) + "</dd></div><div><dt>Saídas antecipadas hoje</dt><dd>" + sai.length + '</dd></div></dl><p class="nota" style="margin-top:12px">A frequência vem do diário de classe. Na prévia, os números são fictícios.</p></section>';
+      h += '<section class="cx"><h2>Frequência</h2><div class="barras">' + U.bar("Faltas no ano", a.faltas, 25, String(a.faltas).replace(".", ",") + "% de 25%", a.faltas >= LIM_FALTAS ? "var(--laranjaD)" : "#239394") + '</div><dl class="dl" style="margin-top:12px"><div><dt>Faltas seguidas</dt><dd>' + (a.faltasSeg ? a.faltasSeg + ' dias <a href="#/alunos/busca-ativa" style="color:var(--marinho);font-weight:700;display:inline-block;padding:6px 0">Ver na busca ativa</a>' : "Nenhuma agora") + "</dd></div><div><dt>Atrasos no mês</dt><dd>" + (s.atrasosMes[a.id] || 0) + "</dd></div><div><dt>Saídas antecipadas hoje</dt><dd>" + sai.length + '</dd></div></dl><p class="nota" style="margin-top:12px">A frequência vem do diário de classe. Na prévia, os números são fictícios.</p></section>';
       h += '<section class="cx"><h2>Hoje na portaria</h2><ul class="lista">' + (atr.concat(sai).length ? atr.map(function (x) { return '<li><span class="h">' + x.hora + '</span><div><div class="t">Atraso</div><div class="d">' + esc(x.motivo + " · " + x.trouxe) + "</div></div></li>"; }).join("") + sai.map(function (x) { return '<li><span class="h">' + x.hora + '</span><div><div class="t">' + (x.autorizado ? "Saída antecipada" : "Saída não liberada") + '</div><div class="d">' + esc((x.quem || "") + " · " + x.motivo) + "</div></div></li>"; }).join("") : '<li><div class="d">Nenhum registro hoje.</div></li>') + "</ul></section>";
     } else if (ab == "comunicacao") {
       var cs = s.comunicados.filter(function (c) { return c.pub.tipo == "escola" || (c.pub.tipo == "segmento" ? t.seg == c.pub.valor : t.id == c.pub.valor); });
@@ -1783,6 +1952,7 @@ var P = (function () {
       h += '<section class="cx"><div class="ficha-top">' + visto() + '<div><h1 style="font-size:32px">Atraso registrado às ' + ok.hora + '</h1><p class="muted">' + esc(a.nome) + " · " + esc(nomeT(a.turma)) + ". Pode seguir para a sala.</p></div></div></section>";
       if (n >= lim) h += '<div class="alerta al"><h3>' + n + "º atraso de " + esc(P.primeiro(a.nome)) + " neste mês</h3><p>Pela regra do regimento, a partir do " + lim + "º atraso no mês a família recebe um comunicado. A coordenação foi avisada no portal.</p></div>";
       h += msgBloco(P.respPrincipal(a).nome + " (" + P.respPrincipal(a).par.toLowerCase() + ")", msgAtraso(a, ok));
+      h += U.ponte({ tipo: "atraso", id: ok.id, alunoId: a.id, data: HOJE, hora: ok.hora, motivo: ok.motivo, quemTrouxe: ok.trouxe });
       h += '<div class="acoes"><a class="bt lj gr" href="#/portaria/atraso">Registrar outro atraso</a><a class="bt ln gr" href="#/portaria">Voltar para a portaria</a></div>';
       return h;
     }
@@ -1840,7 +2010,7 @@ var P = (function () {
     if (vs.passo == 1) {
       var L = P.auts(a);
       h += '<form class="cx form" data-form="saidaQuem" data-id="' + a.id + '"><fieldset><legend>Quem pode buscar ' + esc(P.primeiro(a.nome)) + '</legend><div class="aut">' +
-        L.map(function (u) { return '<label class="p' + (P.autVencida(u) ? " venc" : "") + '" style="cursor:pointer;position:relative"><input type="radio" name="quem" value="' + u.id + '" style="width:22px;height:22px;flex:none;accent-color:#12306B">' + av(u.nome) + "<div><b>" + esc(u.nome) + "</b><small>" + esc(u.par) + " · documento final " + esc(u.doc) + "</small></div>" + (u.val ? (P.autVencida(u) ? st("Venceu em " + fd(u.val), "pe") : st("Até " + fd(u.val), "ok")) : st("Responsável", "in")) + "</label>"; }).join("") +
+        L.map(function (u) { return '<label class="p' + (P.autVencida(u) ? " venc" : "") + '" style="cursor:pointer;position:relative"><input type="radio" name="quem" value="' + u.id + '" style="width:22px;height:22px;flex:none;accent-color:var(--marinho)">' + av(u.nome) + "<div><b>" + esc(u.nome) + "</b><small>" + esc(u.par) + " · documento final " + esc(u.doc) + "</small></div>" + (u.val ? (P.autVencida(u) ? st("Venceu em " + fd(u.val), "pe") : st("Até " + fd(u.val), "ok")) : st("Responsável", "in")) + "</label>"; }).join("") +
         '<label class="p" style="cursor:pointer;border-style:dashed"><input type="radio" name="quem" value="nao" style="width:22px;height:22px;flex:none;accent-color:#B42318"><span class="ic pe">' + ic("alerta") + "</span><div><b>A pessoa não está na lista</b><small>O portal mostra o que fazer</small></div></label>" +
         '</div></fieldset><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Continuar</button></form>';
       return h;
@@ -1957,6 +2127,7 @@ var P = (function () {
     var pode = P.total("ocorrencias") && P.perfil != "professor", i = FLUXO.indexOf(o.status), a = P.aluno(o.alunos[0]);
     var h = '<a class="lk" href="#/ocorrencias">Voltar para as ocorrências</a>' + ph("Ocorrência " + o.id + (RESTRITO[o.tipo] ? " · acesso restrito" : ""), esc(o.tipo), fdc(o.data) + " às " + o.hora + " · " + esc(o.local) + " · registrada por " + esc(o.por));
     h += '<div class="fluxo" aria-label="Situação">' + FLUXO.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '"' + (k == i ? ' aria-current="step"' : "") + ">" + e + "</span>"; }).join("") + "</div>";
+    if (V.ocNova == o.id) h += '<div class="alerta ok"><h3>Ocorrência registrada</h3><p>A coordenação acompanha a partir daqui. A família recebe no Portal do Aluno e da Família (pai e mãe, cada um com o seu login).</p>' + U.ponte({ tipo: "ocorrencia", id: o.id, alunoId: o.alunos[0], alunos: o.alunos, data: o.data, hora: o.hora, categoria: o.tipo, relato: o.relato.slice(0, 280), providencia: o.prov.slice(0, 200), quemRegistrou: P.perfil == "professor" ? P.PERFIS.professor.papel : P.PERFIS[P.perfil].nome }) + "</div>";
     h += alertaCT(o);
     h += '<div class="grade g2"><section class="cx"><h2>Registro</h2><dl class="dl"><div><dt>Aluno(s)</dt><dd>' + o.alunos.map(function (id) { var x = P.aluno(id); return '<a href="#/alunos/' + id + '" style="color:var(--marinho);font-weight:700">' + esc(x.nome) + "</a> · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Gravidade</dt><dd>" + esc(o.grav) + "</dd></div><div><dt>Relato</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>Providência</dt><dd>" + esc(o.prov) + "</dd></div>" + (o.medida && o.medida != "Nenhuma por enquanto" ? "<div><dt>Medida</dt><dd>" + esc(o.medida) + (o.imped ? ". Impedido de frequentar até " + fdc(DADOS.addDias(o.imped, -1)) + ", liberação em " + fdc(o.imped) : "") + "</dd></div>" : "") + "<div><dt>Anexos</dt><dd>" + (o.anexos ? esc(o.anexos) : "Nenhum") + "</dd></div><div><dt>Ciência da família</dt><dd>" + (o.ciencia ? "Ciente em " + fdc(o.ciencia.em) + " · " + esc(o.ciencia.por) : o.status == "Família comunicada" ? "Aguardando a confirmação no portal da família" : "A família ainda não foi comunicada") + "</dd></div></dl></section>";
     h += '<section class="cx"><h2>Andamento</h2>' + (pode && i < 3 ? '<div class="acoes" style="margin-bottom:14px">' + FLUXO.slice(i + 1).map(function (e) { return '<button class="bt ' + (e == "Encerrada" ? "dc" : "") + '" type="button" data-acao="ocMover" data-id="' + o.id + '" data-v="' + e + '">' + (e == "Família comunicada" ? "Comunicar a família" : e == "Encerrada" ? "Encerrar" : "Passar para " + e.toLowerCase()) + "</button>"; }).join("") + "</div>" : pode ? "" : so()) +
@@ -1987,7 +2158,7 @@ var P = (function () {
       '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Registrar ocorrência</button></form>';
   }
   function chipsOc() { return V.ocSel.length ? V.ocSel.map(function (id) { var a = P.aluno(id); return '<span class="st in sem" style="min-height:44px;padding:4px 6px 4px 12px">' + esc(a.nome) + ' <button type="button" class="bt dc" style="min-height:40px;padding:4px 10px" data-acao="ocRem" data-id="' + id + '" aria-label="Tirar ' + esc(a.nome) + '">' + ic("x") + "</button></span>"; }).join("") : '<span class="nota">Nenhum aluno escolhido ainda.</span>'; }
-  A.ocBusca = function (i) { document.getElementById("oc-res").innerHTML = buscar(i.value, 5).filter(function (a) { return V.ocSel.indexOf(a.id) < 0; }).map(function (a) { return '<button type="button" class="ra" data-acao="ocAdd" data-id="' + a.id + '">' + av(a.nome) + "<div><b>" + esc(a.nome) + "</b><small>" + esc(nomeT(a.turma)) + "</small></div>" + ic("mais") + "</button>"; }).join(""); };
+  A.ocBusca = function (i) { var tp = P.perfil == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null; document.getElementById("oc-res").innerHTML = buscar(i.value, tp ? 400 : 5).filter(function (a) { return V.ocSel.indexOf(a.id) < 0 && (!tp || tp.indexOf(a.turma) > -1); }).slice(0, 5).map(function (a) { return '<button type="button" class="ra" data-acao="ocAdd" data-id="' + a.id + '">' + av(a.nome) + "<div><b>" + esc(a.nome) + "</b><small>" + esc(nomeT(a.turma)) + "</small></div>" + ic("mais") + "</button>"; }).join(""); };
   A.ocAdd = function (b) { V.ocSel.push(b.dataset.id); document.getElementById("oc-sel").innerHTML = chipsOc(); document.getElementById("oc-res").innerHTML = ""; var q = document.getElementById("oc-q"); q.value = ""; q.focus(); };
   A.ocRem = function (b) { V.ocSel = V.ocSel.filter(function (x) { return x != b.dataset.id; }); document.getElementById("oc-sel").innerHTML = chipsOc(); };
   A.ocTipoNovo = function (c) { document.getElementById("oc-ct").innerHTML = CT[c.value] ? alertaCT({ tipo: c.value, ct: { em: "", por: "" } }).replace(/<p><b>Comunicado[\s\S]*?<\/p>/, "<p>Depois de registrar, a direção marca aqui se fez a comunicação.</p>") : RESTRITO[c.value] ? '<p class="trava" style="margin-top:4px">' + ic("trava") + " Este tipo fica com acesso restrito à coordenação e à direção.</p>" : ""; };
@@ -1999,7 +2170,7 @@ var P = (function () {
     var com = f.comunicar.checked, id = "OC-" + P.seq(), hist = [{ st: "Aberta", em: HOJE, por: P.nomePerfil() }];
     if (com) hist.push({ st: "Família comunicada", em: HOJE, por: P.nomePerfil() });
     S().ocorrencias.unshift({ id: id, alunos: V.ocSel.slice(), tipo: tipo, grav: radio(f, "grav") || "Leve", relato: corta(f.relato.value, 600), prov: corta(f.prov.value, 400) || "Em definição pela coordenação.", status: com ? "Família comunicada" : "Aberta", data: HOJE, hora: f.hora.value || P.agora(), por: P.PERFIS[P.perfil].pessoa, local: f.local.value, ciencia: null, hist: hist, ct: null, medida: f.medida.value, imped: f.medida.value == "Suspensão" && f.imped.value > HOJE ? f.imped.value : "" });
-    V.ocSel = []; P.log("Registrou uma ocorrência" + (RESTRITO[tipo] ? " de acesso restrito" : "")); P.salvar(); P.toast("Ocorrência " + id + " registrada."); P.ir("#/ocorrencias/" + id);
+    V.ocSel = []; P.log("Registrou uma ocorrência" + (RESTRITO[tipo] ? " de acesso restrito" : "")); P.salvar(); V.ocNova = id; P.toast("Ocorrência " + id + " registrada."); P.ir("#/ocorrencias/" + id);
   };
   // guarda de celular
   function telaCelular() {
@@ -2055,6 +2226,7 @@ var P = (function () {
     var a = P.aluno(p.aluno), pode = P.total("pedidos"), aut = p.tipo == "Inclusão de autorizado";
     var fl = aut ? ["Aguardando aprovação", p.status == "Recusado" ? "Recusado" : "Aprovado"] : FLUXO_P, i = fl.indexOf(p.status);
     var h = '<a class="lk" href="#/pedidos">Voltar para os pedidos</a>' + ph("Protocolo " + p.id, esc(p.tipo), "Aberto em " + fdc(p.aberto) + " por " + esc(p.solicitante) + " · " + esc(p.canal));
+    if (V.chegou == p.id) h += '<div class="alerta ok"><h3>Chegou agora do Portal da Família</h3><p>' + esc(p.solicitante) + " fez este pedido pelo Portal do Aluno e da Família. Ele já tem protocolo, prazo e responsável aqui na secretaria.</p></div>";
     h += '<div class="fluxo">' + fl.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '">' + e + "</span>"; }).join("") + "</div>";
     if (notaP(p.tipo)) h += '<p class="nota">' + ic("info", "ii") + " " + notaP(p.tipo) + "</p>";
     h += '<div class="grade g2"><section class="cx"><h2>Pedido</h2><dl class="dl"><div><dt>Aluno</dt><dd>' + (p.alunos || [p.aluno]).map(function (id) { var x = P.aluno(id); return esc(x.nome) + " · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Prazo</dt><dd>" + prazoTxt(p) + "</dd></div><div><dt>Responsável</dt><dd>" + esc(p.resp) + "</dd></div><div><dt>Setor</dt><dd>" + (/Reunião|Recurso/.test(p.tipo) ? "Coordenação" : "Secretaria") + "</dd></div><div><dt>Dias para entrega</dt><dd>" + (p.tipo == "Recurso contra resultado" ? "10 dias" : P.plural((TIPOS_P.filter(function (x) { return x[0] == p.tipo; })[0] || [0, 1])[1], "dia útil", "dias úteis")) + "</dd></div><div><dt>Taxa</dt><dd>Sem taxa</dd></div>" + (p.obs ? "<div><dt>Observação</dt><dd>" + esc(p.obs) + "</dd></div>" : "") +
@@ -2093,6 +2265,26 @@ var P = (function () {
     var a = P.aluno(f.aluno.value), id = "P-" + (4300 + P.seq());
     S().pedidos.unshift({ id: id, tipo: tipo, aluno: a.id, solicitante: P.respPrincipal(a).nome, canal: radio(f, "canal"), aberto: HOJE, prazo: prazoDe(tipo, HOJE), resp: P.PERFIS.secretaria.pessoa, status: "Novo", obs: corta(f.obs.value, 200), hist: [{ st: "Novo", em: HOJE, por: P.nomePerfil() }] });
     P.log("Abriu o protocolo " + id); P.salvar(); P.toast("Protocolo " + id + " aberto."); P.ir("#/pedidos/" + id);
+  };
+  T.chegou = function (r) {
+    var s = S(), raw = r.q.d || ""; s.ponte = s.ponte || {};
+    if (s.ponte[raw] && ped(s.ponte[raw])) { V.chegou = s.ponte[raw]; return "#/pedidos/" + s.ponte[raw]; }
+    var d; try { d = U.b64urlLer(raw); } catch (e) { P.toast("Não deu para ler o que veio do Portal da Família."); return "#/pedidos"; }
+    var al = P.aluno(d.alunoId) || (Array.isArray(d.alunos) && P.aluno(d.alunos[0]));
+    if (!d || (d.tipo != "autorizado" && d.tipo != "pedido") || !al) { P.toast("O link do Portal da Família está incompleto."); return "#/pedidos"; }
+    var alunos = (Array.isArray(d.alunos) ? d.alunos : [al.id]).filter(function (id) { return P.aluno(id); });
+    var id = "P-" + (4300 + P.seq()), resp = P.respPrincipal(al).nome, x;
+    if (d.tipo == "autorizado") {
+      var doc = String(d.documento || d.doc || "").replace(/\D/g, "");
+      x = { id: id, tipo: "Inclusão de autorizado", aluno: al.id, alunos: alunos, solicitante: corta(d.quemPediu || resp, 60), canal: "Portal da Família", aberto: HOJE, prazo: DADOS.addUteis(HOJE, 1), resp: P.PERFIS.secretaria.pessoa, status: "Aguardando aprovação", obs: "", dados: { nome: corta(d.nome, 60) || "Nome não informado", par: corta(d.parentesco || d.par, 30) || "Outro", doc: doc.slice(-3) || "000", val: /^\d{4}-\d{2}-\d{2}$/.test(d.validade || "") ? d.validade : "2027-12-31", ret: corta(d.retirada || d.formaRetirada || d.ret, 20), veic: corta(d.veiculo || d.veic, 60), obs: corta(d.observacao || d.obs, 80) }, hist: [{ st: "Pedido pelo Portal da Família", em: HOJE, por: corta(d.quemPediu || resp, 60) }] };
+    } else {
+      var tp = corta(d.tipoPedido || d.pedido || d.assunto || d.categoria, 40) || "Declaração de matrícula";
+      x = { id: id, tipo: tp, aluno: al.id, solicitante: corta(d.quemPediu || resp, 60), canal: "Portal da Família", aberto: HOJE, prazo: prazoDe(tp, HOJE), resp: P.PERFIS.secretaria.pessoa, status: "Novo", obs: corta(d.observacao || d.obs, 200), hist: [{ st: "Pedido pelo Portal da Família", em: HOJE, por: corta(d.quemPediu || resp, 60) }] };
+    }
+    s.pedidos.unshift(x); s.ponte[raw] = id; V.chegou = id;
+    P.log("Recebeu um pedido pelo Portal da Família"); P.salvar();
+    setTimeout(function () { P.toast("Chegou agora do Portal da Família: " + x.tipo.toLowerCase() + "."); }, 400);
+    return "#/pedidos/" + id;
   };
   P.U.prazoDe = prazoDe; P.U.stP = stP; P.U.notaP = notaP; P.U.stOc = stOc;
 })();
@@ -2187,7 +2379,7 @@ var P = (function () {
         '<p class="muted" style="margin-bottom:10px">' + esc(a.disc) + " · " + esc(f.nome) + " (" + esc(S().ausencias.filter(function (z) { return z.func == f.id && z.data <= HOJE && z.ate >= HOJE; }).map(function (z) { return z.tipo.toLowerCase(); })[0] || "ausente") + ")</p>";
       if (c) x += '<p>' + st("Coberta", "ok") + " " + esc(c.nome) + " · " + esc(a.modo) + "</p>";
       else if (V.cobrir == a.id && pode) {
-        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:#12306B">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset><div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
+        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:var(--marinho)">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset><div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
       } else x += "<p>" + st("Sem professor", "pe") + "</p>" + (pode ? '<p style="margin-top:10px"><button class="bt lj" type="button" data-acao="cobrirAbrir" data-id="' + a.id + '">Cobrir esta aula</button></p>' : "");
       return x + "</section>";
     }).join("") + "</div>";
@@ -2233,14 +2425,17 @@ var P = (function () {
   function publicoTxt(p) { return p.tipo == "escola" ? "Toda a escola" : p.tipo == "segmento" ? B.SEG[p.valor] : "Turma " + nomeT(p.valor); }
   function lidos(c) { if (!c.ts) return c.lidos; return Math.min(Math.round(c.total * .46), c.lidos + Math.floor((Date.now() - c.ts) / 1000 * Math.max(1, c.total / 80))); }
   var timer = null;
+  function abasCom(at) { return abas([["comunicados", "Comunicados"], ["comunicados/agenda", "Agenda", S().eventos.filter(function (e) { return e.data >= HOJE; }).length]], at); }
   T.comunicados = function (r) {
     if (r.seg[0] == "novo" && P.total("comunicados")) return telaNovoC();
+    if (r.seg[0] == "agenda") return r.seg[1] == "novo" && P.total("comunicados") ? telaNovoEv() : telaAgenda();
     var s = S();
     clearInterval(timer); timer = setInterval(function () { if (P.rota().mod != "comunicados") { clearInterval(timer); return; } document.querySelectorAll("[data-lid]").forEach(function (el) { var c = s.comunicados.filter(function (x) { return x.id == el.dataset.lid; })[0]; if (!c) return; var n = lidos(c), p = Math.round(n / c.total * 100); el.querySelector(".bv").textContent = n + " de " + c.total + " (" + p + "%)"; el.querySelector(".tr i").style.transform = "scaleX(" + (p / 100) + ")"; }); }, 1000);
-    return ph("Comunicação", "Comunicados", "Avisos para uma turma, um segmento ou a escola toda, com a confirmação de leitura de cada família.", P.total("comunicados") ? '<a class="bt lj" href="#/comunicados/novo">' + ic("mais") + "Novo comunicado</a>" : "") +
+    return ph("Comunicação", "Comunicados e agenda", "Avisos para uma turma, um segmento ou a escola toda. A família recebe no Portal do Aluno e da Família e o portal mostra quem já leu.", P.total("comunicados") ? '<a class="bt lj" href="#/comunicados/novo">' + ic("mais") + "Novo comunicado</a>" : "") + abasCom("comunicados") +
+      (V.cNovo && s.comunicados[0].id == V.cNovo ? '<div class="alerta ok"><h3>Comunicado publicado</h3><p>As famílias recebem no Portal do Aluno e da Família e o portal conta quem já leu.</p>' + U.ponte({ tipo: "comunicado", id: s.comunicados[0].id, titulo: s.comunicados[0].titulo, texto: s.comunicados[0].texto, publico: s.comunicados[0].pub, pedeLeitura: true }) + "</div>" : "") +
       '<div class="grade g2">' + s.comunicados.map(function (c) {
         var n = lidos(c), p = Math.round(n / c.total * 100);
-        return '<section class="cx"><div class="cx-h"><h3>' + esc(c.titulo) + "</h3></div><p class=\"nota\" style=\"margin-bottom:8px\">" + esc(publicoTxt(c.pub)) + " · " + fdc(c.em) + " · " + esc(c.por) + '</p><p style="margin-bottom:14px">' + esc(c.texto) + '</p><div data-lid="' + c.id + '">' + U.bar("Lidos", n, c.total, n + " de " + c.total + " (" + p + "%)") + '</div><p style="margin-top:12px"><button class="bt dc" type="button" data-acao="cLembrar" data-id="' + c.id + '">Lembrar quem não leu</button></p></section>';
+        return '<section class="cx"><div class="cx-h"><h3>' + esc(c.titulo) + "</h3></div><p class=\"nota\" style=\"margin-bottom:8px\">" + esc(publicoTxt(c.pub)) + " · " + fdc(c.em) + " · " + esc(c.por) + '</p><p style="margin-bottom:14px">' + esc(c.texto) + '</p><div data-lid="' + c.id + '">' + U.bar("Lidos", n, c.total, n + " de " + c.total + " (" + p + "%)") + '</div>' + (P.total("comunicados") ? '<p style="margin-top:12px"><button class="bt dc" type="button" data-acao="cLembrar" data-id="' + c.id + '">Lembrar quem não leu</button></p>' : "") + "</section>";
       }).join("") + "</div>";
   };
   A.cLembrar = function (b) { var c = S().comunicados.filter(function (x) { return x.id == b.dataset.id; })[0]; P.log("Reenviou um comunicado para quem não leu"); P.salvar(); P.toast("Prévia: no sistema real, " + (c.total - lidos(c)) + " famílias recebem o lembrete no WhatsApp."); };
@@ -2256,12 +2451,40 @@ var P = (function () {
     var tp = radio(f, "pub"), pub = { tipo: tp, valor: tp == "segmento" ? f.seg.value : tp == "turma" ? f.tur.value : "" };
     var tot = B.A.filter(function (a) { var t = P.turmaDe(a); return tp == "escola" || (tp == "segmento" ? t.seg == pub.valor : t.id == pub.valor); }).length;
     S().comunicados.unshift({ id: "c" + P.seq(), titulo: corta(f.titulo.value, 80), texto: corta(f.texto.value, 600), pub: pub, em: HOJE, por: P.nomePerfil(), total: Math.max(1, tot), lidos: 0, ts: Date.now() });
-    P.log("Enviou um comunicado para " + publicoTxt(pub)); P.salvar();
-    P.toast("Comunicado enviado para " + tot + " famílias. " + (f.wa.checked ? "Prévia: no sistema real, o aviso também vai pelo WhatsApp." : "")); P.ir("#/comunicados");
+    V.cNovo = S().comunicados[0].id; P.log("Enviou um comunicado para " + publicoTxt(pub)); P.salvar();
+    P.toast("Publicado no Portal do Aluno e da Família de " + tot + " alunos." + (f.wa.checked ? " Prévia: no sistema real, o aviso também vai pelo WhatsApp." : "")); P.ir("#/comunicados");
+  };
+  // ----- agenda e eventos -----
+  function confirmados(e) { if (!e.confirma) return 0; if (!e.ts) return e.sim; return Math.min(Math.round(e.total * .35), e.sim + Math.floor((Date.now() - e.ts) / 1000 * Math.max(1, e.total / 90))); }
+  function telaAgenda() {
+    var s = S(), L = s.eventos.filter(function (e) { return e.data >= HOJE; }).sort(function (a, b) { return a.data < b.data ? -1 : 1; });
+    clearInterval(timer); timer = setInterval(function () { if (P.rota().mod != "comunicados") { clearInterval(timer); return; } document.querySelectorAll("[data-ev]").forEach(function (el) { var e = s.eventos.filter(function (x) { return x.id == el.dataset.ev; })[0]; if (!e || !e.ts) return; var n = confirmados(e); el.querySelector(".bv").textContent = n + " de " + e.total; el.querySelector(".tr i").style.transform = "scaleX(" + (n / e.total) + ")"; }); }, 1000);
+    return ph("Comunicação", "Comunicados e agenda", "Os próximos eventos da escola. Cada família vê a agenda dos filhos no Portal do Aluno e da Família e confirma presença por lá.", P.total("comunicados") ? '<a class="bt lj" href="#/comunicados/agenda/novo">' + ic("mais") + "Novo evento</a>" : "") + abasCom("comunicados/agenda") +
+      (function () { var e = s.eventos.filter(function (x) { return x.id == V.evNovo; })[0]; return e ? '<div class="alerta ok"><h3>Evento publicado</h3><p>' + esc(e.titulo) + " entrou na agenda do Portal do Aluno e da Família de " + e.total + " alunos" + (e.confirma ? ", com pedido de confirmação de presença" : "") + ".</p>" + U.ponte({ tipo: "evento", id: e.id, titulo: e.titulo, data: e.data, hora: e.hora, local: e.local, publico: e.pub, pedeConfirmacao: e.confirma }) + "</div>" : ""; })() +
+      '<div class="grade g2">' + L.map(function (e) {
+        var n = confirmados(e);
+        return '<section class="cx"><p class="eb" style="font:700 14px/1.3 var(--f-tx);letter-spacing:.1em;text-transform:uppercase;color:var(--laranjaD);margin-bottom:6px">' + P.fdl(e.data) + " · " + e.hora + '</p><h3 style="margin-bottom:8px">' + esc(e.titulo) + '</h3><p class="nota" style="margin-bottom:12px">' + esc(e.local) + " · " + esc(publicoTxt(e.pub)) + " · " + rel(e.data) + "</p>" +
+          (e.confirma ? '<div data-ev="' + e.id + '">' + U.bar("Confirmaram", n, e.total, n + " de " + e.total) + "</div>" + (e.nao ? '<p class="nota" style="margin-top:8px">' + e.nao + " avisaram que não vão.</p>" : "") : '<p class="nota">Aviso sem pedido de confirmação.</p>') + "</section>";
+      }).join("") + "</div>";
+  }
+  function telaNovoEv() {
+    return '<a class="lk" href="#/comunicados/agenda">Voltar para a agenda</a>' + ph("Comunicação", "Novo evento", "O evento aparece na agenda do Portal do Aluno e da Família de quem você escolher.") +
+      '<form class="cx form" data-form="evento" style="max-width:760px"><div class="campo"><label for="e-t">Nome do evento</label><input type="text" id="e-t" name="titulo" maxlength="80" placeholder="Ex.: Reunião de pais do 4º bimestre"></div>' +
+      '<div class="linha2"><div class="campo"><label for="e-d">Data</label><input type="date" id="e-d" name="data" value="' + DADOS.addUteis(HOJE, 3) + '" min="' + HOJE + '"></div><div class="campo"><label for="e-h">Hora</label><input type="time" id="e-h" name="hora" value="08:00"></div></div>' +
+      '<div class="campo"><label for="e-l">Local</label><input type="text" id="e-l" name="local" maxlength="60" placeholder="Ex.: Quadra coberta"></div>' +
+      '<fieldset><legend>Para quem</legend>' + opcs("pub", [["escola", "Toda a escola"], ["segmento", "Um segmento"], ["turma", "Uma turma"]], "escola", ' data-muda="cPub"') + '</fieldset><div id="c-alvo"></div>' +
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="confirma" checked style="width:24px;height:24px;flex:none">Pedir confirmação de presença</label><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Publicar evento</button></form>';
+  }
+  F.evento = function (f) {
+    var e = f.querySelector(".erro"); if (!f.titulo.value.trim()) { e.textContent = "Coloque o nome do evento."; f.titulo.focus(); return; } if (!f.data.value || f.data.value < HOJE) { e.textContent = "Escolha uma data de hoje em diante."; return; }
+    var tp = radio(f, "pub"), pub = { tipo: tp, valor: tp == "segmento" ? f.seg.value : tp == "turma" ? f.tur.value : "" };
+    var tot = B.A.filter(function (a) { var t = P.turmaDe(a); return tp == "escola" || (tp == "segmento" ? t.seg == pub.valor : t.id == pub.valor); }).length;
+    S().eventos.push({ id: "ev" + P.seq(), titulo: corta(f.titulo.value, 80), data: f.data.value, hora: f.hora.value || "08:00", local: corta(f.local.value, 60) || "Escola", pub: pub, confirma: f.confirma.checked, total: Math.max(1, tot), sim: 0, nao: 0, ts: Date.now() });
+    V.evNovo = S().eventos[S().eventos.length - 1].id; P.log("Publicou um evento na agenda"); P.salvar(); P.toast("Publicado no Portal do Aluno e da Família de " + tot + " alunos."); P.ir("#/comunicados/agenda");
   };
 
   // ================= PROFESSOR (acesso mínimo: suas turmas, chamada e as ocorrências que abriu) =================
-  function minhasTurmas() { return B.T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }); }
+  function minhasTurmas() { return U.turmasProf(); }
   var AULAS_P = ["07:00", "07:50", "08:40", "09:50"];
   T.professor = function (r) {
     var L = minhasTurmas(), s = S(); s.chamadas = s.chamadas || {};
@@ -2271,7 +2494,8 @@ var P = (function () {
       '<div class="grade g2">' + L.map(function (t, k) {
         var n = B.A.filter(function (a) { return a.turma == t.id; }).length, ch = s.chamadas[t.id + HOJE];
         return '<section class="cx"><div class="cx-h"><h2>' + esc(t.nome) + '</h2><span class="muted" style="font-weight:700">' + (k + 1) + "ª aula · " + AULAS_P[k] + '</span></div><p class="muted" style="margin-bottom:12px">' + n + " alunos · " + esc(t.sala) + " · Língua Portuguesa</p><p style=\"margin-bottom:12px\">" + (ch ? st("Chamada feita: " + ch.faltas.length + (ch.faltas.length == 1 ? " falta" : " faltas"), "ok") : st("Chamada de hoje pendente", "al")) + '</p><div class="acoes"><a class="bt" href="#/professor/chamada/' + t.id + '">' + (ch ? "Ver chamada" : "Fazer a chamada") + '</a><a class="bt dc" href="#/ocorrencias/nova">Registrar ocorrência</a></div></section>';
-      }).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<section class="cx"><h2>Horário de hoje</h2><ul class="lista">' + [["07:00", "1ª aula", L[0]], ["07:50", "2ª aula", L[1]], ["08:40", "3ª aula", L[2]], ["09:30", "Intervalo", null], ["09:50", "4ª aula", L[3]], ["10:40", "5ª aula", "Planejamento (hora-atividade)"], ["11:30", "6ª aula", L[0]]].map(function (x) { return '<li><span class="h">' + x[0] + '</span><div><div class="t">' + x[1] + '</div><div class="d">' + (x[2] && x[2].nome ? esc(x[2].nome) + " · Língua Portuguesa · " + esc(x[2].sala) : esc(x[2] || "Pátio")) + "</div></div></li>"; }).join("") + "</ul></section>";
   };
   function telaChamada(t) {
     var s = S(), ch = s.chamadas[t.id + HOJE], L = B.A.filter(function (a) { return a.turma == t.id; });
@@ -2280,7 +2504,7 @@ var P = (function () {
       filtros(minhasTurmas().map(function (x) { return [x.id, x.serie]; }), t.id, "chTurma", "Turma") +
       '<form class="cx form" data-form="chamada" data-id="' + t.id + '"><ul class="lista">' + L.map(function (a) {
         var f = falta.indexOf(a.id) > -1;
-        return '<li style="align-items:center">' + av(a.nome) + '<div><div class="t">' + esc(a.nome) + "</div>" + (a.saude.alergias.length ? '<div class="d">' + st("Alergia: " + a.saude.alergias.join(", "), "pe") + "</div>" : "") + '</div><div class="opcs fim" role="radiogroup" aria-label="Presença de ' + esc(a.nome) + '"><label><input type="radio" name="p-' + a.id + '" value="p"' + (f ? "" : " checked") + '><span>Presente</span></label><label><input type="radio" name="p-' + a.id + '" value="f"' + (f ? " checked" : "") + "><span>Faltou</span></label></div></li>";
+        return '<li style="align-items:center">' + av(a.nome) + '<div><div class="t">' + esc(a.nome) + "</div>" + (a.saude.alergias.length ? '<div class="d">' + st("Alergia: " + a.saude.alergias.join(", "), "pe") + "</div>" : "") + '<div class="d">Emergência: ' + esc(a.saude.emerg) + '</div></div><div class="opcs fim" role="radiogroup" aria-label="Presença de ' + esc(a.nome) + '"><label><input type="radio" name="p-' + a.id + '" value="p"' + (f ? "" : " checked") + '><span>Presente</span></label><label><input type="radio" name="p-' + a.id + '" value="f"' + (f ? " checked" : "") + "><span>Faltou</span></label></div></li>";
       }).join("") + '</ul><button class="bt lj gr" type="submit">' + ic("check") + (ch ? "Salvar de novo" : "Salvar a chamada") + "</button>" + (ch ? '<p class="nota">Salva às ' + ch.em + ".</p>" : "") + "</form>";
   }
   A.chTurma = function (b) { P.ir("#/professor/chamada/" + b.dataset.v); };

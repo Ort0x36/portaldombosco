@@ -88,7 +88,7 @@
         '<p class="muted" style="margin-bottom:10px">' + esc(a.disc) + " · " + esc(f.nome) + " (" + esc(S().ausencias.filter(function (z) { return z.func == f.id && z.data <= HOJE && z.ate >= HOJE; }).map(function (z) { return z.tipo.toLowerCase(); })[0] || "ausente") + ")</p>";
       if (c) x += '<p>' + st("Coberta", "ok") + " " + esc(c.nome) + " · " + esc(a.modo) + "</p>";
       else if (V.cobrir == a.id && pode) {
-        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:#12306B">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset><div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
+        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:var(--marinho)">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset><div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
       } else x += "<p>" + st("Sem professor", "pe") + "</p>" + (pode ? '<p style="margin-top:10px"><button class="bt lj" type="button" data-acao="cobrirAbrir" data-id="' + a.id + '">Cobrir esta aula</button></p>' : "");
       return x + "</section>";
     }).join("") + "</div>";
@@ -134,14 +134,17 @@
   function publicoTxt(p) { return p.tipo == "escola" ? "Toda a escola" : p.tipo == "segmento" ? B.SEG[p.valor] : "Turma " + nomeT(p.valor); }
   function lidos(c) { if (!c.ts) return c.lidos; return Math.min(Math.round(c.total * .46), c.lidos + Math.floor((Date.now() - c.ts) / 1000 * Math.max(1, c.total / 80))); }
   var timer = null;
+  function abasCom(at) { return abas([["comunicados", "Comunicados"], ["comunicados/agenda", "Agenda", S().eventos.filter(function (e) { return e.data >= HOJE; }).length]], at); }
   T.comunicados = function (r) {
     if (r.seg[0] == "novo" && P.total("comunicados")) return telaNovoC();
+    if (r.seg[0] == "agenda") return r.seg[1] == "novo" && P.total("comunicados") ? telaNovoEv() : telaAgenda();
     var s = S();
     clearInterval(timer); timer = setInterval(function () { if (P.rota().mod != "comunicados") { clearInterval(timer); return; } document.querySelectorAll("[data-lid]").forEach(function (el) { var c = s.comunicados.filter(function (x) { return x.id == el.dataset.lid; })[0]; if (!c) return; var n = lidos(c), p = Math.round(n / c.total * 100); el.querySelector(".bv").textContent = n + " de " + c.total + " (" + p + "%)"; el.querySelector(".tr i").style.transform = "scaleX(" + (p / 100) + ")"; }); }, 1000);
-    return ph("Comunicação", "Comunicados", "Avisos para uma turma, um segmento ou a escola toda, com a confirmação de leitura de cada família.", P.total("comunicados") ? '<a class="bt lj" href="#/comunicados/novo">' + ic("mais") + "Novo comunicado</a>" : "") +
+    return ph("Comunicação", "Comunicados e agenda", "Avisos para uma turma, um segmento ou a escola toda. A família recebe no Portal do Aluno e da Família e o portal mostra quem já leu.", P.total("comunicados") ? '<a class="bt lj" href="#/comunicados/novo">' + ic("mais") + "Novo comunicado</a>" : "") + abasCom("comunicados") +
+      (V.cNovo && s.comunicados[0].id == V.cNovo ? '<div class="alerta ok"><h3>Comunicado publicado</h3><p>As famílias recebem no Portal do Aluno e da Família e o portal conta quem já leu.</p>' + U.ponte({ tipo: "comunicado", id: s.comunicados[0].id, titulo: s.comunicados[0].titulo, texto: s.comunicados[0].texto, publico: s.comunicados[0].pub, pedeLeitura: true }) + "</div>" : "") +
       '<div class="grade g2">' + s.comunicados.map(function (c) {
         var n = lidos(c), p = Math.round(n / c.total * 100);
-        return '<section class="cx"><div class="cx-h"><h3>' + esc(c.titulo) + "</h3></div><p class=\"nota\" style=\"margin-bottom:8px\">" + esc(publicoTxt(c.pub)) + " · " + fdc(c.em) + " · " + esc(c.por) + '</p><p style="margin-bottom:14px">' + esc(c.texto) + '</p><div data-lid="' + c.id + '">' + U.bar("Lidos", n, c.total, n + " de " + c.total + " (" + p + "%)") + '</div><p style="margin-top:12px"><button class="bt dc" type="button" data-acao="cLembrar" data-id="' + c.id + '">Lembrar quem não leu</button></p></section>';
+        return '<section class="cx"><div class="cx-h"><h3>' + esc(c.titulo) + "</h3></div><p class=\"nota\" style=\"margin-bottom:8px\">" + esc(publicoTxt(c.pub)) + " · " + fdc(c.em) + " · " + esc(c.por) + '</p><p style="margin-bottom:14px">' + esc(c.texto) + '</p><div data-lid="' + c.id + '">' + U.bar("Lidos", n, c.total, n + " de " + c.total + " (" + p + "%)") + '</div>' + (P.total("comunicados") ? '<p style="margin-top:12px"><button class="bt dc" type="button" data-acao="cLembrar" data-id="' + c.id + '">Lembrar quem não leu</button></p>' : "") + "</section>";
       }).join("") + "</div>";
   };
   A.cLembrar = function (b) { var c = S().comunicados.filter(function (x) { return x.id == b.dataset.id; })[0]; P.log("Reenviou um comunicado para quem não leu"); P.salvar(); P.toast("Prévia: no sistema real, " + (c.total - lidos(c)) + " famílias recebem o lembrete no WhatsApp."); };
@@ -157,12 +160,40 @@
     var tp = radio(f, "pub"), pub = { tipo: tp, valor: tp == "segmento" ? f.seg.value : tp == "turma" ? f.tur.value : "" };
     var tot = B.A.filter(function (a) { var t = P.turmaDe(a); return tp == "escola" || (tp == "segmento" ? t.seg == pub.valor : t.id == pub.valor); }).length;
     S().comunicados.unshift({ id: "c" + P.seq(), titulo: corta(f.titulo.value, 80), texto: corta(f.texto.value, 600), pub: pub, em: HOJE, por: P.nomePerfil(), total: Math.max(1, tot), lidos: 0, ts: Date.now() });
-    P.log("Enviou um comunicado para " + publicoTxt(pub)); P.salvar();
-    P.toast("Comunicado enviado para " + tot + " famílias. " + (f.wa.checked ? "Prévia: no sistema real, o aviso também vai pelo WhatsApp." : "")); P.ir("#/comunicados");
+    V.cNovo = S().comunicados[0].id; P.log("Enviou um comunicado para " + publicoTxt(pub)); P.salvar();
+    P.toast("Publicado no Portal do Aluno e da Família de " + tot + " alunos." + (f.wa.checked ? " Prévia: no sistema real, o aviso também vai pelo WhatsApp." : "")); P.ir("#/comunicados");
+  };
+  // ----- agenda e eventos -----
+  function confirmados(e) { if (!e.confirma) return 0; if (!e.ts) return e.sim; return Math.min(Math.round(e.total * .35), e.sim + Math.floor((Date.now() - e.ts) / 1000 * Math.max(1, e.total / 90))); }
+  function telaAgenda() {
+    var s = S(), L = s.eventos.filter(function (e) { return e.data >= HOJE; }).sort(function (a, b) { return a.data < b.data ? -1 : 1; });
+    clearInterval(timer); timer = setInterval(function () { if (P.rota().mod != "comunicados") { clearInterval(timer); return; } document.querySelectorAll("[data-ev]").forEach(function (el) { var e = s.eventos.filter(function (x) { return x.id == el.dataset.ev; })[0]; if (!e || !e.ts) return; var n = confirmados(e); el.querySelector(".bv").textContent = n + " de " + e.total; el.querySelector(".tr i").style.transform = "scaleX(" + (n / e.total) + ")"; }); }, 1000);
+    return ph("Comunicação", "Comunicados e agenda", "Os próximos eventos da escola. Cada família vê a agenda dos filhos no Portal do Aluno e da Família e confirma presença por lá.", P.total("comunicados") ? '<a class="bt lj" href="#/comunicados/agenda/novo">' + ic("mais") + "Novo evento</a>" : "") + abasCom("comunicados/agenda") +
+      (function () { var e = s.eventos.filter(function (x) { return x.id == V.evNovo; })[0]; return e ? '<div class="alerta ok"><h3>Evento publicado</h3><p>' + esc(e.titulo) + " entrou na agenda do Portal do Aluno e da Família de " + e.total + " alunos" + (e.confirma ? ", com pedido de confirmação de presença" : "") + ".</p>" + U.ponte({ tipo: "evento", id: e.id, titulo: e.titulo, data: e.data, hora: e.hora, local: e.local, publico: e.pub, pedeConfirmacao: e.confirma }) + "</div>" : ""; })() +
+      '<div class="grade g2">' + L.map(function (e) {
+        var n = confirmados(e);
+        return '<section class="cx"><p class="eb" style="font:700 14px/1.3 var(--f-tx);letter-spacing:.1em;text-transform:uppercase;color:var(--laranjaD);margin-bottom:6px">' + P.fdl(e.data) + " · " + e.hora + '</p><h3 style="margin-bottom:8px">' + esc(e.titulo) + '</h3><p class="nota" style="margin-bottom:12px">' + esc(e.local) + " · " + esc(publicoTxt(e.pub)) + " · " + rel(e.data) + "</p>" +
+          (e.confirma ? '<div data-ev="' + e.id + '">' + U.bar("Confirmaram", n, e.total, n + " de " + e.total) + "</div>" + (e.nao ? '<p class="nota" style="margin-top:8px">' + e.nao + " avisaram que não vão.</p>" : "") : '<p class="nota">Aviso sem pedido de confirmação.</p>') + "</section>";
+      }).join("") + "</div>";
+  }
+  function telaNovoEv() {
+    return '<a class="lk" href="#/comunicados/agenda">Voltar para a agenda</a>' + ph("Comunicação", "Novo evento", "O evento aparece na agenda do Portal do Aluno e da Família de quem você escolher.") +
+      '<form class="cx form" data-form="evento" style="max-width:760px"><div class="campo"><label for="e-t">Nome do evento</label><input type="text" id="e-t" name="titulo" maxlength="80" placeholder="Ex.: Reunião de pais do 4º bimestre"></div>' +
+      '<div class="linha2"><div class="campo"><label for="e-d">Data</label><input type="date" id="e-d" name="data" value="' + DADOS.addUteis(HOJE, 3) + '" min="' + HOJE + '"></div><div class="campo"><label for="e-h">Hora</label><input type="time" id="e-h" name="hora" value="08:00"></div></div>' +
+      '<div class="campo"><label for="e-l">Local</label><input type="text" id="e-l" name="local" maxlength="60" placeholder="Ex.: Quadra coberta"></div>' +
+      '<fieldset><legend>Para quem</legend>' + opcs("pub", [["escola", "Toda a escola"], ["segmento", "Um segmento"], ["turma", "Uma turma"]], "escola", ' data-muda="cPub"') + '</fieldset><div id="c-alvo"></div>' +
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="confirma" checked style="width:24px;height:24px;flex:none">Pedir confirmação de presença</label><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Publicar evento</button></form>';
+  }
+  F.evento = function (f) {
+    var e = f.querySelector(".erro"); if (!f.titulo.value.trim()) { e.textContent = "Coloque o nome do evento."; f.titulo.focus(); return; } if (!f.data.value || f.data.value < HOJE) { e.textContent = "Escolha uma data de hoje em diante."; return; }
+    var tp = radio(f, "pub"), pub = { tipo: tp, valor: tp == "segmento" ? f.seg.value : tp == "turma" ? f.tur.value : "" };
+    var tot = B.A.filter(function (a) { var t = P.turmaDe(a); return tp == "escola" || (tp == "segmento" ? t.seg == pub.valor : t.id == pub.valor); }).length;
+    S().eventos.push({ id: "ev" + P.seq(), titulo: corta(f.titulo.value, 80), data: f.data.value, hora: f.hora.value || "08:00", local: corta(f.local.value, 60) || "Escola", pub: pub, confirma: f.confirma.checked, total: Math.max(1, tot), sim: 0, nao: 0, ts: Date.now() });
+    V.evNovo = S().eventos[S().eventos.length - 1].id; P.log("Publicou um evento na agenda"); P.salvar(); P.toast("Publicado no Portal do Aluno e da Família de " + tot + " alunos."); P.ir("#/comunicados/agenda");
   };
 
   // ================= PROFESSOR (acesso mínimo: suas turmas, chamada e as ocorrências que abriu) =================
-  function minhasTurmas() { return B.T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }); }
+  function minhasTurmas() { return U.turmasProf(); }
   var AULAS_P = ["07:00", "07:50", "08:40", "09:50"];
   T.professor = function (r) {
     var L = minhasTurmas(), s = S(); s.chamadas = s.chamadas || {};
@@ -172,7 +203,8 @@
       '<div class="grade g2">' + L.map(function (t, k) {
         var n = B.A.filter(function (a) { return a.turma == t.id; }).length, ch = s.chamadas[t.id + HOJE];
         return '<section class="cx"><div class="cx-h"><h2>' + esc(t.nome) + '</h2><span class="muted" style="font-weight:700">' + (k + 1) + "ª aula · " + AULAS_P[k] + '</span></div><p class="muted" style="margin-bottom:12px">' + n + " alunos · " + esc(t.sala) + " · Língua Portuguesa</p><p style=\"margin-bottom:12px\">" + (ch ? st("Chamada feita: " + ch.faltas.length + (ch.faltas.length == 1 ? " falta" : " faltas"), "ok") : st("Chamada de hoje pendente", "al")) + '</p><div class="acoes"><a class="bt" href="#/professor/chamada/' + t.id + '">' + (ch ? "Ver chamada" : "Fazer a chamada") + '</a><a class="bt dc" href="#/ocorrencias/nova">Registrar ocorrência</a></div></section>';
-      }).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<section class="cx"><h2>Horário de hoje</h2><ul class="lista">' + [["07:00", "1ª aula", L[0]], ["07:50", "2ª aula", L[1]], ["08:40", "3ª aula", L[2]], ["09:30", "Intervalo", null], ["09:50", "4ª aula", L[3]], ["10:40", "5ª aula", "Planejamento (hora-atividade)"], ["11:30", "6ª aula", L[0]]].map(function (x) { return '<li><span class="h">' + x[0] + '</span><div><div class="t">' + x[1] + '</div><div class="d">' + (x[2] && x[2].nome ? esc(x[2].nome) + " · Língua Portuguesa · " + esc(x[2].sala) : esc(x[2] || "Pátio")) + "</div></div></li>"; }).join("") + "</ul></section>";
   };
   function telaChamada(t) {
     var s = S(), ch = s.chamadas[t.id + HOJE], L = B.A.filter(function (a) { return a.turma == t.id; });
@@ -181,7 +213,7 @@
       filtros(minhasTurmas().map(function (x) { return [x.id, x.serie]; }), t.id, "chTurma", "Turma") +
       '<form class="cx form" data-form="chamada" data-id="' + t.id + '"><ul class="lista">' + L.map(function (a) {
         var f = falta.indexOf(a.id) > -1;
-        return '<li style="align-items:center">' + av(a.nome) + '<div><div class="t">' + esc(a.nome) + "</div>" + (a.saude.alergias.length ? '<div class="d">' + st("Alergia: " + a.saude.alergias.join(", "), "pe") + "</div>" : "") + '</div><div class="opcs fim" role="radiogroup" aria-label="Presença de ' + esc(a.nome) + '"><label><input type="radio" name="p-' + a.id + '" value="p"' + (f ? "" : " checked") + '><span>Presente</span></label><label><input type="radio" name="p-' + a.id + '" value="f"' + (f ? " checked" : "") + "><span>Faltou</span></label></div></li>";
+        return '<li style="align-items:center">' + av(a.nome) + '<div><div class="t">' + esc(a.nome) + "</div>" + (a.saude.alergias.length ? '<div class="d">' + st("Alergia: " + a.saude.alergias.join(", "), "pe") + "</div>" : "") + '<div class="d">Emergência: ' + esc(a.saude.emerg) + '</div></div><div class="opcs fim" role="radiogroup" aria-label="Presença de ' + esc(a.nome) + '"><label><input type="radio" name="p-' + a.id + '" value="p"' + (f ? "" : " checked") + '><span>Presente</span></label><label><input type="radio" name="p-' + a.id + '" value="f"' + (f ? " checked" : "") + "><span>Faltou</span></label></div></li>";
       }).join("") + '</ul><button class="bt lj gr" type="submit">' + ic("check") + (ch ? "Salvar de novo" : "Salvar a chamada") + "</button>" + (ch ? '<p class="nota">Salva às ' + ch.em + ".</p>" : "") + "</form>";
   }
   A.chTurma = function (b) { P.ir("#/professor/chamada/" + b.dataset.v); };

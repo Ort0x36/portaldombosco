@@ -14,7 +14,7 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 3 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 4 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
@@ -37,7 +37,7 @@ var P = (function () {
     { id: "ocorrencias", nome: "Ocorrências", perm: { direcao: "Total", coordenacao: "Total", professor: "Só as que abriu" } },
     { id: "pedidos", nome: "Pedidos das famílias", perm: { direcao: "Consulta", secretaria: "Total", coordenacao: "Consulta" } },
     { id: "funcionarios", nome: "Funcionários", perm: { direcao: "Total", coordenacao: "Substituições" } },
-    { id: "comunicados", nome: "Comunicados", perm: { direcao: "Total", secretaria: "Total", coordenacao: "Total" } },
+    { id: "comunicados", nome: "Comunicados e agenda", perm: { direcao: "Total", secretaria: "Total", coordenacao: "Total", professor: "Consulta" } },
     { id: "professor", nome: "Minhas turmas e chamada", perm: { professor: "Total" } },
     { id: "config", nome: "Configurações e LGPD", perm: { direcao: "Total" } }
   ];
@@ -129,6 +129,7 @@ var P = (function () {
   var TELAS = {}, depois = [];
   function render() {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
+    document.documentElement.classList.remove("gaveta-on");
     fecharMenu();
     if (!r.mod) {
       app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil");
@@ -136,15 +137,23 @@ var P = (function () {
       document.querySelectorAll(".perfil").forEach(function (a) { a.classList.toggle("atual", a.dataset.perfil == perfil); });
       montarMenu(); scrollTo({ top: 0, behavior: "instant" }); return;
     }
+    if (r.mod == "chegou" && TELAS.chegou) {  // ponte: pedido que chegou do Portal do Aluno e da Família
+      var dest = TELAS.chegou(r);
+      if (pode("pedidos") != "Total") setPerfil("secretaria");
+      history.replaceState(null, "", dest); r = rota();
+    }
     var mod = r.mod == "turmas" ? "alunos" : r.mod;
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
+    if (r.q.lead && mod == "matriculas" && !pode("matriculas")) setPerfil("secretaria"); // pedido vindo do site abre sempre na secretaria
     ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil");
     montarMenu();
     var html;
     if (!MOD[mod] || !TELAS[r.mod]) html = TELAS.naoachei(r);
     else if (!pode(mod)) html = TELAS.semacesso(mod);
     else { try { html = TELAS[r.mod](r); } catch (e) { console.error(e); html = TELAS.naoachei(r); } }
-    var nova = location.hash.split("?")[0] != ultimaRota; ultimaRota = location.hash.split("?")[0];
+    var chave = location.hash.split("?")[0].replace(/\/lead\/.*$/, ""), nova = chave != ultimaRota; ultimaRota = chave;
+    if (!nova && location.hash != ultimoHash) manterRolagem = true;  // abrir ou fechar a gaveta do funil não volta a página para o topo
+    ultimoHash = location.hash;
     app.innerHTML = '<div class="vista' + (reduz || !nova ? "" : " entra") + '">' + html + "</div>";
     var h1 = app.querySelector("h1"); document.title = (h1 ? h1.textContent + " | " : "") + "Portal Dom Bosco";
     if (!manterRolagem) scrollTo({ top: 0, behavior: "instant" });
@@ -154,7 +163,7 @@ var P = (function () {
     var d = depois; depois = []; d.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
     animar(app);
   }
-  var manterRolagem = false, focarTitulo = true, ultimaRota = "";
+  var manterRolagem = false, focarTitulo = true, ultimaRota = "", ultimoHash = "";
   function rerender(manter) { manterRolagem = manter !== false; focarTitulo = false; render(); }
 
   // números que contam e barras que crescem
@@ -170,11 +179,11 @@ var P = (function () {
 
   // ---------- menu (modelo menu-celular.html) ----------
   var MENUS = {
-    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados", "comunicados"], ["config", "Configurações e LGPD", "config"]],
-    secretaria: [["matriculas", "Matrículas 2027", "matriculas"], ["pedidos", "Pedidos das famílias", "pedidos"], ["alunos", "Alunos e turmas", "alunos"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados", "comunicados"]],
-    coordenacao: [["ocorrencias", "Ocorrências", "ocorrencias"], ["alunos", "Alunos e turmas", "alunos"], ["alunos/busca-ativa", "Busca ativa", "busca"], ["funcionarios/substituicoes", "Substituições", "funcionarios"], ["matriculas", "Matrículas 2027 (consulta)", "matriculas"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados", "comunicados"]],
+    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados e agenda", "comunicados"], ["config", "Configurações e LGPD", "config"]],
+    secretaria: [["matriculas", "Matrículas 2027", "matriculas"], ["pedidos", "Pedidos das famílias", "pedidos"], ["alunos", "Alunos e turmas", "alunos"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
+    coordenacao: [["ocorrencias", "Ocorrências", "ocorrencias"], ["alunos", "Alunos e turmas", "alunos"], ["alunos/busca-ativa", "Busca ativa", "busca"], ["funcionarios/substituicoes", "Substituições", "funcionarios"], ["matriculas", "Matrículas 2027 (consulta)", "matriculas"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
     portaria: [["portaria", "Buscar aluno", "busca"], ["portaria/atraso", "Registrar atraso", "relogio"], ["portaria/saida", "Saída antecipada", "saida"], ["portaria/visitantes", "Visitantes", "visitante"], ["portaria/hoje", "Registros de hoje", "lista"]],
-    professor: [["professor", "Minhas turmas", "alunos"], ["professor/chamada", "Chamada", "lista"], ["ocorrencias", "Minhas ocorrências", "ocorrencias"], ["ocorrencias/nova", "Nova ocorrência", "mais"]]
+    professor: [["professor", "Minhas turmas", "alunos"], ["professor/chamada", "Chamada", "lista"], ["ocorrencias", "Minhas ocorrências", "ocorrencias"], ["ocorrencias/nova", "Nova ocorrência", "mais"], ["comunicados/agenda", "Agenda da escola", "comunicados"]]
   };
   function contagem(alvo) {
     if (alvo == "pedidos") return S.pedidos.filter(function (p) { return (p.status == "Novo" || p.status == "Em andamento" || p.status == "Aguardando aprovação") && p.prazo <= DADOS.addUteis(HOJE, 1); }).length;
@@ -235,6 +244,19 @@ var P = (function () {
     setTimeout(sai, 2800);
   }
 
+  // ---------- aparência: claro, escuro ou sistema (a escolha vale para o aparelho) ----------
+  var KT = "pdb-tema", mqEscuro = matchMedia("(prefers-color-scheme: dark)");
+  function temaAtual() { var t = lerLS(KT); return t == "claro" || t == "escuro" ? t : "sistema"; }
+  function escuro() { var t = document.documentElement.getAttribute("data-tema"); return t ? t == "escuro" : mqEscuro.matches; }
+  function corBarra() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", escuro() ? "#0C1526" : "#0B1F49"); }
+  function marcarTema() { var t = temaAtual(); document.querySelectorAll("[data-tema-bt]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.temaBt == t)); }); }
+  function aplicarTema(t) {
+    var h = document.documentElement;
+    if (t == "claro" || t == "escuro") h.setAttribute("data-tema", t); else h.removeAttribute("data-tema");
+    gravarLS(KT, t == "claro" || t == "escuro" ? t : null); marcarTema(); corBarra();
+  }
+  if (mqEscuro.addEventListener) mqEscuro.addEventListener("change", corBarra); else if (mqEscuro.addListener) mqEscuro.addListener(corBarra);
+
   // ---------- ações (cliques com data-acao, formulários com data-form) ----------
   var ACOES = {}, FORMS = {};
   function iniciar() {
@@ -261,6 +283,8 @@ var P = (function () {
       if (FORMS[f.dataset.form]) FORMS[f.dataset.form](f, e);
     });
     window.addEventListener("hashchange", render);
+    ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
+    marcarTema(); corBarra();
     ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: os dados fictícios voltaram ao começo."); if (rota().mod) rerender(false); else montarMenu(); };
     ACOES.wa = function () { toast(PREVIA_WA); log("Preparou uma mensagem para a família no WhatsApp"); salvar(); };
     ACOES.copiar = function (b) {

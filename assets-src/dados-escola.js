@@ -2,7 +2,7 @@
 // Semente fixa: qualquer aparelho e qualquer portal geram exatamente os mesmos alunos, turmas, responsáveis, autorizados,
 // funcionários e avisos. Nomes brasileiros comuns combinados ao acaso; telefones no formato (11) 9XXXX-0000. Nenhum dado real.
 // Uso: DADOS.gerarBase() -> { T: turmas, A: alunos, F: funcionários, SEG, SERIES, PROX, familia: [ids da família da demonstração] }
-//      DADOS.avisos(base) -> comunicados da escola; DADOS.HOJE e as funções de data no fuso de São Paulo.
+//      DADOS.avisos(base) -> comunicados da escola; DADOS.eventos(base) -> agenda; DADOS.HOJE e as funções de data no fuso de São Paulo.
 // Não mude a ordem dos sorteios: mudar a ordem muda todos os nomes nos dois portais.
 var DADOS = (function () {
   "use strict";
@@ -171,9 +171,24 @@ var DADOS = (function () {
     return L;
   }
 
+  // ---------- agenda da escola (eventos): a mesma nos dois portais ----------
+  function eventos(B) {
+    var A = B.A, T = B.T, w = diaSemana(HOJE);
+    function nT(f) { return A.filter(function (a) { return f(T.filter(function (t) { return t.id == a.turma; })[0]); }).length; }
+    var sab = addDias(HOJE, ((6 - w + 7) % 7) || 7), sex = addDias(HOJE, ((5 - w + 7) % 7) || 7);
+    var t3 = T.filter(function (t) { return t.serie == "3ª série"; })[0];
+    return [
+      { id: "ev1", titulo: "Reunião de pais do 4º bimestre", data: sab, hora: "08:00", local: "Salas de aula, por turma", pub: { tipo: "escola" }, confirma: true, total: A.length, f: .58 },
+      { id: "ev2", titulo: "Feira de Ciências do 6º ao 9º ano", data: sex, hora: "14:00", local: "Pátio coberto", pub: { tipo: "segmento", valor: "fund2" }, confirma: true, total: nT(function (t) { return t.seg == "fund2"; }), f: .41 },
+      { id: "ev3", titulo: "Conselho de classe: sem aula à tarde", data: addUteis(HOJE, 6), hora: "13:00", local: "Escola", pub: { tipo: "escola" }, confirma: false, total: A.length, f: 0 },
+      { id: "ev4", titulo: "Festa de encerramento da Educação Infantil", data: addDias(sab, 7), hora: "09:00", local: "Quadra coberta", pub: { tipo: "segmento", valor: "infantil" }, confirma: true, total: nT(function (t) { return t.seg == "infantil"; }), f: .33 },
+      { id: "ev5", titulo: "Formatura do 3º ano do médio", data: addDias(sab, 13), hora: "19:30", local: "Quadra coberta", pub: { tipo: "turma", valor: t3.id }, confirma: true, total: nT(function (t) { return t.id == t3.id; }), f: .27 }
+    ].map(function (e) { e.sim = Math.round(e.total * e.f); e.nao = e.confirma ? Math.round(e.total * e.f * .08) : 0; delete e.f; return e; });
+  }
+
   // gerador de sorteio para quem usa esta base (o Portal da Equipe cria o estado da demonstração com outra semente)
   function sorteio(s) { R = rng(s); return { R: function () { return R(); }, ri: ri, pick: pick, chance: chance, tel: tel, docRG: docRG, placa: placa, veiculo: veiculo }; }
 
-  return { SEMENTE: SEMENTE, gerarBase: gerarBase, avisos: avisos, sorteio: sorteio, rng: rng, NOMES: { MENINAS: MENINAS, MENINOS: MENINOS, SOBRE: SOBRE, MULHERES: MULHERES, HOMENS: HOMENS, AVOS_F: AVOS_F, AVOS_M: AVOS_M }, HOJE: HOJE, addDias: addDias, addUteis: addUteis, subUteis: subUteis, diaSemana: diaSemana, agoraHM: agoraHM, pad: pad, ETAPAS: ["Interessado", "Visita agendada", "Visitou", "Pré-matrícula", "Documentos", "Contrato assinado", "Matriculado"] };
+  return { SEMENTE: SEMENTE, gerarBase: gerarBase, avisos: avisos, eventos: eventos, sorteio: sorteio, rng: rng, NOMES: { MENINAS: MENINAS, MENINOS: MENINOS, SOBRE: SOBRE, MULHERES: MULHERES, HOMENS: HOMENS, AVOS_F: AVOS_F, AVOS_M: AVOS_M }, HOJE: HOJE, addDias: addDias, addUteis: addUteis, subUteis: subUteis, diaSemana: diaSemana, agoraHM: agoraHM, pad: pad, ETAPAS: ["Interessado", "Visita agendada", "Visitou", "Pré-matrícula", "Documentos", "Contrato assinado", "Matriculado"] };
 })();
 if (typeof module !== "undefined") module.exports = DADOS;
