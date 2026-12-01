@@ -167,7 +167,7 @@ var P = (function () {
       history.replaceState(null, "", "#/"); r = rota();
     }
     if (!r.mod) {
-      app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil");
+      app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil"); body.classList.add("tela-login");
       document.title = "Entrar | Portal Dom Bosco | Equipe";
       if (TELAS.loginBox) document.getElementById("login-box").innerHTML = TELAS.loginBox();
       montarMenu(); atualizarAcoes(); scrollTo({ top: 0, behavior: "instant" });
@@ -182,7 +182,7 @@ var P = (function () {
     var mod = r.mod == "turmas" ? "alunos" : r.mod;
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
     if (r.q.lead && mod == "matriculas" && !pode("matriculas")) setPerfil("secretaria"); // pedido vindo do site abre sempre na secretaria
-    ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil");
+    ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil"); body.classList.remove("tela-login");
     montarMenu(); atualizarAcoes();
     var html;
     if (!MOD[mod] || !TELAS[r.mod]) html = TELAS.naoachei(r);

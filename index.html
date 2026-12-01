@@ -589,6 +589,94 @@ body.menu-on .fab,html.gaveta-on .fab,html.camada-on .fab{display:none}
 .fv::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--teal);opacity:.22;z-index:-1}
 .fv span{font-weight:600}.fv b{font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--marinho)}
 
+/* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
+.tela-login main,.com-login main{padding:0}
+.tela-login .entrada,.com-login .vista{max-width:none;display:block}
+.lg-fm{display:grid;gap:18px;width:100%;max-width:400px}
+.lg-form{display:grid;gap:18px}
+.lg-ola{display:grid;gap:6px}
+.lg-ola h2{font-size:clamp(32px,4vw,40px);color:var(--marinho)}
+.lg-ola p{color:var(--suave);font-size:16px}
+.lg-fm .campo>label{font-size:15px}
+.lg-fm input[type=text],.lg-fm input[type=password]{min-height:52px;font-size:17px}
+.lg-fm .bt.gr{width:100%}
+.lg-rt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lg-rt a{font-size:15px;font-weight:700;color:var(--tealD);text-decoration:none;padding:10px 0;margin:-10px 0}
+.lg-rt a:hover{text-decoration:underline}
+.lg-in{position:relative}
+.lg-in input{padding-right:52px}
+.lg-olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--suave);display:grid;place-items:center;cursor:pointer}
+.lg-olho svg{width:22px;height:22px}
+.lg-olho:hover{color:var(--tinta)}
+.lg-sec{text-align:center;color:var(--suave);font-size:16px}
+.lg-sec a,.lg-sec button{color:var(--marinho);font-weight:700;text-decoration:none;background:none;border:0;padding:10px 4px;cursor:pointer;font-size:16px;display:inline-block}
+.lg-sec a:hover,.lg-sec button:hover{text-decoration:underline}
+.lg-termos{text-align:center;font-size:14px;color:var(--suave);line-height:1.5}
+.lg-termos a{color:var(--suave);text-decoration:underline;text-underline-offset:2px}
+.lg-nota{font-size:15px;color:var(--suave)}
+.lg-falta{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--in-f);color:var(--tinta);font-size:15px;line-height:1.45}
+.lg-falta svg{width:22px;height:22px;flex:none;color:var(--in-t)}
+.lg-falta b{color:var(--in-t)}
+.lg-quem{display:flex;gap:14px;align-items:center}
+.lg-quem h2{font-size:clamp(32px,4vw,40px)}
+.lg-fm .lg-volta{justify-self:start;margin:-10px 0 -6px}
+.lg-tema{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding-top:4px}
+.lg-tema>span{font-size:14px;font-weight:700;color:var(--suave)}
+@media (max-width:420px){.lg-tema .tema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.lg-tema .tema button{justify-content:center;padding:6px 4px}}
+input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
+.aviso-sim{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--al-f);color:var(--tinta);font-size:15px}
+.aviso-sim svg{width:22px;height:22px;flex:none;color:var(--al-t)}
+.passo-pa{display:flex;gap:12px;align-items:flex-start}
+.passo-pa b{display:block;font-size:17px}
+.passo-pa p{font-size:15px;color:var(--suave)}
+.lg-fm .lk{justify-self:center}
+/* Equipe: o "Esqueceu a senha?" e o "Fale com a direção" são botões (ações do portal), com o mesmo visual dos links */
+.lg-box{display:grid;gap:18px}
+.lg-rt button{font-size:15px;font-weight:700;color:var(--tealD);background:none;border:0;cursor:pointer;padding:10px 0;margin:-10px 0}
+.lg-rt button:hover{text-decoration:underline}
+.lg-box .alerta{margin:0}
+.lg-fm .lg-nota{text-align:center}
+.lg-rt label{font-weight:700;font-size:15px;color:var(--tinta)}
+
+/* LOGIN, estilo 1 "Dividida com a marca": painel marinho com a marca à esquerda, formulário limpo à direita. */
+.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 48px)}
+.lg-pn{position:relative;overflow:hidden;background:var(--marinhoD);color:#FFFFFF;padding:44px 56px;display:flex;flex-direction:column;gap:28px;min-width:0}
+[data-tema="escuro"] .lg-pn{background:#08122A}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .lg-pn{background:#08122A}}
+.lg-marca{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;align-self:flex-start}
+.lg-marca svg{width:46px;height:32px;flex:none}
+.lg-marca span{display:grid;line-height:1}
+.lg-marca b{font:700 22px/1 var(--f-tt);color:#fff;letter-spacing:.3px;white-space:nowrap}
+.lg-marca small{font-size:14px;font-weight:700;color:#9FD9D7;letter-spacing:.04em;margin-top:3px;white-space:nowrap}
+.lg-agua{position:absolute;right:-90px;bottom:-60px;width:520px;height:auto;opacity:.09;pointer-events:none}
+.lg-visto{position:absolute;left:-40px;top:16%;width:min(560px,82%);height:auto;z-index:1;pointer-events:none}
+.lg-visto .tr{fill:none;stroke:#1C3A78;stroke-width:46;stroke-linecap:round;stroke-linejoin:round}
+.lg-visto .tr2{fill:none;stroke:#FF891C;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;stroke-dashoffset:0}
+.js .lg-visto .tr2{animation:lgDesenha 1.6s .3s cubic-bezier(.4,0,.2,1) both}
+.js .lg-visto .brilho{animation:lgBrilho 1.6s .3s both}
+@keyframes lgDesenha{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+@keyframes lgBrilho{0%,70%{opacity:0}100%{opacity:1}}
+.lg-esp{flex:1;min-height:140px}
+.lg-tt{position:relative;z-index:2;display:grid;gap:14px;max-width:600px}
+.lg-tt .eb{color:#FFC48A}
+.lg-tt h1{color:#fff;font-size:clamp(44px,4.6vw,64px);line-height:.98}
+.lg-tt h1 em{font-style:normal;color:#FF9B3D}
+.lg-tt .lead{color:#C9D6EA;font-size:18px;line-height:1.55;max-width:44ch}
+.lg-cr{position:relative;z-index:2;font-size:14px;color:#AFC0DA}
+.lg-dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
+@media (min-width:900px){.tela-login header{display:none}}
+@media (max-width:899px){
+ .lg-1{grid-template-columns:minmax(0,1fr);min-height:0}
+ .lg-pn{padding:22px 20px 26px;gap:12px}
+ .lg-pn .lg-marca,.lg-cr{display:none}
+ .lg-esp{display:none}
+ .lg-tt h1{font-size:clamp(34px,9vw,44px)}
+ .lg-tt .lead{font-size:16px}
+ .lg-visto{position:static;align-self:flex-start;width:132px;height:auto;margin:-4px 0 -6px -14px;opacity:1}
+ .lg-agua{width:240px;right:-60px;bottom:-40px}
+ .lg-dir{padding:28px 20px 36px;place-items:start center}
+}
+
 /* abertura com a marca (modelo abertura-marca.html): crachá com o visto do monograma */
 :root{--in-fundo:#0B1F49;--in-cor:#fff;--in-destaque:#FF891C}
 #intro{display:none}
@@ -651,22 +739,23 @@ body.menu-on .fab,html.gaveta-on .fab,html.camada-on .fab{display:none}
  </nav>
  <main id="conteudo" tabindex="-1">
   <noscript><p class="sem-js">O portal precisa do JavaScript ligado para funcionar.</p></noscript>
-  <div class="entrada" id="entrada">
-   <section class="hero" aria-labelledby="t-entrada">
-    <div class="tx">
-     <span class="eb" id="saud">Colégio Dom Bosco Vila Matilde</span>
-     <h1 id="t-entrada"><span class="w">Portal</span> <span class="w">da</span> <span class="w"><em>Equipe</em></span></h1>
-     <p class="lead">Portaria, matrículas, ocorrências, pedidos das famílias e equipe num lugar só. Acesso só para quem trabalha no colégio, cada pessoa com a sua conta.</p>
-     <div class="cena so-desk" aria-hidden="true"><svg class="esc" viewBox="0 0 360 300" aria-hidden="true"><g stroke="#0B1F49" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="300" cy="62" r="26" fill="#FFB21C"/><path d="M8 268c-4-26 4-46 18-54 12 12 14 34 6 54z" fill="#2FA86B"/><rect x="56" y="70" width="248" height="200" rx="6" fill="#2F6BD0"/><path d="M48 70h264l-14-26H62z" fill="#12306B"/><rect x="98" y="38" width="164" height="22" rx="4" fill="#fff" stroke-width="2.2"/><text x="180" y="54.5" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" letter-spacing="1.5" fill="#12306B" stroke="none">COLÉGIO DOM BOSCO</text><rect x="76" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M93 88v30M76 103h34" fill="none" stroke-width="2"/><rect x="124" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M141 88v30M124 103h34" fill="none" stroke-width="2"/><rect x="202" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 88v30M202 103h34" fill="none" stroke-width="2"/><rect x="250" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M267 88v30M250 103h34" fill="none" stroke-width="2"/><rect x="76" y="142" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M93 142v30M76 157h34" fill="none" stroke-width="2"/><rect x="124" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M141 142v30M124 157h34" fill="none" stroke-width="2"/><rect x="202" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 142v30M202 157h34" fill="none" stroke-width="2"/><rect x="250" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M267 142v30M250 157h34" fill="none" stroke-width="2"/><rect x="164" y="96" width="32" height="70" rx="3" fill="#12306B"/><svg x="166" y="112" width="28" height="20" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbe3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CC9C6"/><stop offset="1" stop-color="#9BE6E3"/></linearGradient><linearGradient id="dbe3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbe3b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbe3d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><path d="M172 146h16M174 154h12" fill="none" stroke="#FFB21C" stroke-width="2.4"/><rect x="66" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="95" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="124" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><rect x="153" y="214" width="25" height="18" rx="2" fill="#E2483A" stroke-width="2"/><rect x="182" y="214" width="25" height="18" rx="2" fill="#2F6BD0" stroke-width="2"/><rect x="211" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="240" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="269" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><path d="M148 270v-28a32 20 0 0 1 64 0v28z" fill="#FF891C"/><path d="M180 222v48" fill="none"/><path d="M10 270h340" fill="none" stroke-width="3"/><path d="M318 268c-6-24 2-44 14-50 10 10 12 30 4 50z" fill="#2FA86B"/></g></svg>
-     <div class="bolha b1"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="34" r="22" fill="#fff"/><path d="M32 20v14l10 6" fill="none"/><path d="M14 12l-6 6M50 12l6 6" fill="none"/><path d="M32 12v-4" fill="none"/><circle cx="32" cy="34" r="3" fill="#FF891C"/></g></svg><span><b>07:42 Atraso registrado</b>Mensagem pronta para a mãe</span></div>
-     <div class="bolha b2"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="12" width="48" height="44" rx="4" fill="#fff"/><path d="M8 16a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v8H8z" fill="#FF891C"/><path d="M20 6v10M44 6v10" fill="none"/><rect x="16" y="32" width="8" height="7" rx="1.5" fill="#239394" stroke-width="2"/><rect x="28" y="32" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="40" y="32" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="16" y="43" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="28" y="43" width="8" height="7" rx="1.5" fill="#FFB21C" stroke-width="2"/></g></svg><span><b>Visita pedida pelo site</b>Já está no funil da secretaria</span></div>
-    </div>
-    </div>
-    <div class="cx login-box" id="login-box"><h2>Entrar</h2><p class="muted">Carregando o formulário de acesso.</p></div>
-   </section>
-<div class="aparencia"><p>Aparência</p><div class="temas " role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div></div>
-   <p class="nota login-rod">Famílias e alunos entram pelo Portal do Aluno e da Família, no site da escola.</p>
-  </div>
+  <div class="entrada" id="entrada"><div class="lg lg-1">
+ <aside class="lg-pn hero">
+  <a class="lg-marca" href="#/" aria-label="Portal Dom Bosco, Equipe: entrada"><svg  viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="lps4d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CC9C6"/><stop offset="1" stop-color="#9BE6E3"/></linearGradient><linearGradient id="lps4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#lps4b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#lps4d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><span><b>Portal Dom Bosco</b><small>Equipe</small></span></a>
+  <svg class="lg-agua" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="las5d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="las5b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path fill="url(#las5b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#las5d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg>
+  <svg class="lg-visto" viewBox="0 0 560 360" aria-hidden="true"><defs><radialGradient id="lg-gl-s"><stop offset="0" stop-color="#FFB21C"/><stop offset=".35" stop-color="#FF891C" stop-opacity=".9"/><stop offset="1" stop-color="#FF891C" stop-opacity="0"/></radialGradient></defs><path class="tr" d="M40 200l110 112L516 44"/><path class="tr2" d="M40 200l110 112L516 44"/><circle class="brilho" cx="516" cy="44" r="40" fill="url(#lg-gl-s)"/><circle class="brilho" cx="516" cy="44" r="9" fill="#FFF3D1"/></svg>
+  <div class="lg-esp"></div>
+  <div class="lg-tt"><span class="eb" id="saud">Colégio Dom Bosco Vila Matilde</span>
+   <h1 id="t-entrada"><span class="w">A</span> <span class="w">rotina</span> <span class="w">da</span> <span class="w">escola</span><br><span class="w">num</span> <span class="w">lugar</span> <span class="w"><em>só</em>.</span></h1>
+   <p class="lead">Portaria, matrículas, ocorrências e pedidos das famílias, cada pessoa da equipe com o seu acesso.</p></div>
+  <p class="lg-cr">&copy; 2026 Colégio Dom Bosco Vila Matilde</p>
+ </aside>
+ <div class="lg-dir"><div class="lg-fm"><div id="login-box" class="lg-box"></div>
+<div class="lg-tema"><span id="rot-tema-e">Aparência</span><div class="temas " role="group" aria-labelledby="rot-tema-e"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div></div>
+<p class="lg-nota">Famílias e alunos entram pelo Portal do Aluno e da Família, no site da escola.</p>
+</div></div>
+</div>
+</div>
   <div id="app" hidden></div>
  </main>
 </div>
@@ -1403,7 +1492,7 @@ var P = (function () {
       history.replaceState(null, "", "#/"); r = rota();
     }
     if (!r.mod) {
-      app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil");
+      app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil"); body.classList.add("tela-login");
       document.title = "Entrar | Portal Dom Bosco | Equipe";
       if (TELAS.loginBox) document.getElementById("login-box").innerHTML = TELAS.loginBox();
       montarMenu(); atualizarAcoes(); scrollTo({ top: 0, behavior: "instant" });
@@ -1418,7 +1507,7 @@ var P = (function () {
     var mod = r.mod == "turmas" ? "alunos" : r.mod;
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
     if (r.q.lead && mod == "matriculas" && !pode("matriculas")) setPerfil("secretaria"); // pedido vindo do site abre sempre na secretaria
-    ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil");
+    ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil"); body.classList.remove("tela-login");
     montarMenu(); atualizarAcoes();
     var html;
     if (!MOD[mod] || !TELAS[r.mod]) html = TELAS.naoachei(r);
@@ -2861,18 +2950,28 @@ var P = (function () {
   function contaPorLogin(u) { u = String(u || "").trim().toLowerCase(); return P.contas().filter(function (c) { return c.login == u; })[0] || null; }
   T.pedirLogin = function (h) { V.voltar = h; V.lg = { passo: 1 }; };
   T.demoPreencher = function (id) { var c = P.contaPor(id); if (c) { V.lg = { passo: 1, u: c.login, s: "previa-dombosco" }; } };
+  // Tela de login, opção 1 "Dividida com a marca" (molde em assets-src/login/, LOGIN_ESTILO no build.py). Aqui só o conteúdo do formulário.
+  var OLHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+  function ola(t, s) { return '<div class="lg-ola"><h2>' + t + "</h2><p>" + s + "</p></div>"; }
+  function nomePagina(h) { var m = String(h || "").replace(/^#\/?/, "").split(/[/?]/)[0]; m = m == "turmas" ? "alunos" : m; var x = P.MODS.filter(function (k) { return k.id == m; })[0]; return x ? x.nome : "a página que você pediu"; }
+  var TERMOS = '<p class="lg-termos">Acesso só para a equipe do colégio. A conta é pessoal e cada entrada fica registrada.</p>';
   T.loginBox = function () {
     var g = V.lg, c = g.conta ? P.contaPor(g.conta) : null;
-    if (g.passo == 2 && c) return '<h2>Código de verificação</h2><p class="muted" style="margin:6px 0 14px">Olá, ' + esc(primeiro(c.nome)) + ". Enviamos um código de 6 números para o seu celular terminado em 0000.</p>" +
-      '<form class="form" data-form="lgCodigo" novalidate><div class="campo"><label for="lg-c">Código</label><input type="text" id="lg-c" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="' + esc(g.cod || "") + '" style="font-size:24px;letter-spacing:.2em;max-width:240px"></div><p class="erro" role="alert"></p><button class="bt gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="lgVolta">Usar outra conta</button></form>';
-    if (g.passo == "bloq" && c) return '<h2>Entrar</h2><div class="alerta pe" role="alert" style="margin-top:12px"><h3>Este acesso foi encerrado pela direção em ' + fdc(c.desligada ? c.desligada.em : DADOS.addDias(c.ate, 1)) + '.</h3><p>A conta ' + esc(c.login) + ' não entra mais, de nenhum aparelho. Se for um engano, fale com a direção da escola.</p></div><p style="margin-top:14px"><button class="bt ln" type="button" data-acao="lgVolta">Voltar</button></p>';
-    if (g.passo == "esqueci") return '<h2>Esqueci a senha</h2>' + (g.enviado ? '<div class="alerta ok" role="status" style="margin-top:12px"><h3>Confira o seu e-mail</h3><p>Se o endereço estiver cadastrado, o link para criar uma senha nova já foi enviado. Ele vale por 30 minutos. Olhe também a caixa de spam.</p></div><p style="margin-top:14px"><button class="bt ln" type="button" data-acao="lgVolta">Voltar para o login</button></p>' :
-      '<p class="muted" style="margin:6px 0 14px">Digite o seu e-mail institucional. Você recebe um link para criar uma senha nova.</p><form class="form" data-form="lgEsqueci" novalidate><div class="campo"><label for="lg-e">E-mail institucional</label><input type="text" id="lg-e" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><p class="erro" role="alert"></p><button class="bt gr" type="submit">Enviar o link</button><button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>');
-    return '<h2>Entrar</h2><p class="muted" style="margin:6px 0 14px">Use o seu e-mail institucional (ou CPF) e a sua senha.</p>' +
-      (V.voltar ? U.aoSalvar(["entre para abrir a página que você pediu"]).replace("<b>Ao salvar:</b>", "<b>Falta entrar:</b>") : "") +
-      '<form class="form" data-form="lgEntrar" novalidate><div class="campo"><label for="lg-u">E-mail institucional ou CPF</label><input type="text" id="lg-u" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><div class="campo"><label for="lg-s">Senha</label><input type="password" id="lg-s" name="s" autocomplete="current-password" value="' + esc(g.s || "") + '"></div><p class="erro" role="alert">' + esc(g.erro || "") + '</p><button class="bt gr" type="submit">Continuar</button><button class="lk" type="button" data-acao="lgEsqueci">Esqueci a senha</button></form>' +
-      '<p class="nota" style="margin-top:12px">Por segurança, depois da senha o portal pode pedir um código enviado para o seu celular.</p>';
+    if (g.passo == 2 && c) return '<form class="lg-form" data-form="lgCodigo" novalidate>' + ola("Código de verificação", "Olá, " + esc(primeiro(c.nome)) + ". Digite o código de 6 números do aplicativo autenticador ou do WhatsApp do celular terminado em 0000.") +
+      '<div class="campo"><label for="lg-c">Código</label><input type="text" class="cod" id="lg-c" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="' + esc(g.cod || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="lgVolta">Usar outra conta</button></form>' + TERMOS;
+    if (g.passo == "bloq" && c) return ola("Entrar", "Este e-mail não tem mais acesso.") + '<div class="alerta pe" role="alert"><h3>Este acesso foi encerrado pela direção em ' + fdc(c.desligada ? c.desligada.em : DADOS.addDias(c.ate, 1)) + '.</h3><p>A conta ' + esc(c.login) + ' não entra mais, de nenhum aparelho. Se for um engano, fale com a direção da escola.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar</button>';
+    if (g.passo == "esqueci") return g.enviado ? ola("Confira o seu e-mail", "O link chega em instantes.") + '<div class="alerta ok" role="status"><h3>Link enviado</h3><p>Se o endereço estiver cadastrado, o link para criar uma senha nova já foi enviado. Ele vale por 30 minutos. Olhe também a caixa de spam.</p></div><button class="bt ln gr" type="button" data-acao="lgVolta">Voltar para o login</button>' :
+      '<form class="lg-form" data-form="lgEsqueci" novalidate>' + ola("Esqueceu a senha?", "Digite o seu e-mail da escola. Você recebe um link para criar uma senha nova.") + '<div class="campo"><label for="lg-e">E-mail</label><input type="text" id="lg-e" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar o link</button><button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>';
+    return (V.voltar ? '<p class="lg-falta" role="status">' + INFO + "<span><b>Falta entrar.</b> Depois do login, você volta direto para " + esc(nomePagina(V.voltar)) + ".</span></p>" : "") +
+      '<form class="lg-form" data-form="lgEntrar" novalidate>' + ola("Que bom ver você de novo", "Entre com o seu e-mail da escola.") +
+      '<div class="campo"><label for="lg-u">E-mail ou CPF</label><input type="text" id="lg-u" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div>' +
+      '<div class="campo"><div class="lg-rt"><label for="lg-s">Senha</label><button type="button" data-acao="lgEsqueci">Esqueceu a senha?</button></div><div class="lg-in"><input type="password" id="lg-s" name="s" autocomplete="current-password" value="' + esc(g.s || "") + '"><button class="lg-olho" type="button" data-acao="lgOlho" aria-label="Mostrar a senha" aria-pressed="false">' + OLHO + "</button></div></div>" +
+      '<p class="erro" role="alert">' + esc(g.erro || "") + '</p><button class="bt lj gr" type="submit">Entrar</button>' +
+      '<p class="lg-sec">Ainda não tem acesso? <button type="button" data-acao="lgAjuda">Fale com a direção</button></p>' + TERMOS + "</form>";
   };
+  A.lgOlho = function (b) { var i = document.getElementById("lg-s"), ver = i.type == "password"; i.type = ver ? "text" : "password"; b.setAttribute("aria-pressed", ver); b.setAttribute("aria-label", ver ? "Esconder a senha" : "Mostrar a senha"); };
+  A.lgAjuda = function () { P.toast("A conta é criada pela direção. Peça o convite: ele chega no seu WhatsApp com o link para criar a senha."); };
   function caixa() { var b = document.getElementById("login-box"); if (b) b.innerHTML = T.loginBox(); }
   function entrar(c) {
     if (!P.setConta(c.id)) { V.lg = { passo: "bloq", conta: c.id }; caixa(); return; }

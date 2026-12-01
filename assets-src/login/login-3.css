@@ -1,0 +1,18 @@
+/* LOGIN, estilo 3 "Cartão central com o monograma": fundo gelo, monograma que desenha o visto, formulário num cartão. */
+.lg-3{min-height:calc(100vh - 48px);display:grid;place-items:center;padding:40px 20px;background:var(--gelo);position:relative;overflow:hidden}
+.lg-3:before{content:"";position:absolute;left:50%;top:-38vh;width:120vh;height:60vh;transform:translateX(-50%);border-radius:50%;background:var(--nuvem);z-index:0}
+.lg-col{position:relative;z-index:1;width:min(460px,100%);display:grid;gap:20px;justify-items:center}
+.lg-mono{width:132px;height:92px}
+.lg-mono svg{width:100%;height:100%;overflow:visible}
+.js .lg-mono svg>path:nth-of-type(1),.js .lg-mono svg>path:nth-of-type(2){animation:lgSobe .7s cubic-bezier(.2,.9,.3,1.2) both}
+.js .lg-mono svg>path:nth-of-type(2){animation-delay:.12s}
+.lg-mono svg>path:nth-of-type(3){stroke-dasharray:62;stroke-dashoffset:0}
+.js .lg-mono svg>path:nth-of-type(3){animation:lgVisto .8s .45s cubic-bezier(.4,0,.2,1) both}
+@keyframes lgSobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes lgVisto{from{stroke-dashoffset:62}to{stroke-dashoffset:0}}
+.lg-nome{text-align:center;display:grid;gap:4px}
+.lg-nome h1{font-size:34px}
+.lg-nome small{font-size:15px;font-weight:700;color:var(--tealD);letter-spacing:.06em;text-transform:uppercase}
+.lg-cartao{width:100%;max-width:none;background:var(--surface);border:1px solid var(--linha);border-radius:24px;padding:30px 28px;box-shadow:var(--sh)}
+.lg-cr{font-size:14px;color:var(--suave);text-align:center}
+@media (max-width:480px){.lg-3{padding:24px 16px;place-items:start center}.lg-cartao{padding:24px 18px}.lg-mono{width:96px;height:67px}}

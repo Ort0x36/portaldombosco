@@ -8,9 +8,10 @@ HERE = pathlib.Path(__file__).resolve().parent; SITE_DIR = HERE.parent
 SITE = "https://portaldombosco.vercel.app/"
 OG_VER = 1
 PREVIEW = True   # noindex enquanto for prévia
+LOGIN_ESTILO = 1  # tela de login: 1 = "Dividida com a marca" (escolhida pelo Wendel); 3 = "Cartão central com o monograma". Molde e CSS em assets-src/login/
 
 # desenhos da marca, gerados pelo marca.js (mesmo arquivo da landing, sem rebrand)
-js = """const DB=require(%s);const o={mono:DB.mono('class="mono"'),intro:DB.mono(''),escola:DB.escola('class="esc"'),ico:{}};
+js = """const DB=require(%s);const C=DB.C;const o={mono:DB.mono('class="mono"'),intro:DB.mono(''),escola:DB.escola('class="esc"'),pn:DB.mono('',{dA:C.tealL,dB:'#9BE6E3'}),agua:DB.mono('class="lg-agua"',{dA:'#fff',dB:'#fff',bA:'#fff',bB:'#fff',check:'#fff'}),m3:DB.mono(''),ico:{}};
 for(const k of Object.keys(DB.ICO))o.ico[k]=DB.ico(k,'');process.stdout.write(JSON.stringify(o));""" % json.dumps(str(HERE / "marca.js"))
 M = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
 def pref(s, p):  # ids únicos: os gradientes gerados aqui não podem colidir com os que o portal gera no navegador
@@ -41,12 +42,22 @@ TEMA = (":root{" + bloco(FIXOS) + ";" + bloco(CLARO) + ";color-scheme:light}\n"
         '@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){' + bloco(ESCURO) + ";color-scheme:dark}}\n"
         ':root[data-tema="escuro"]{' + bloco(ESCURO) + ";color-scheme:dark}\n")
 
+# ---------- login (mesmo molde do Portal do Aluno e da Família; sistema/login-opcoes/LOGIN-OPCAO-1.md) ----------
+LG = HERE / "login"
+def molde():
+    m = (LG / f"login-{LOGIN_ESTILO}.html").read_text(encoding="utf-8")
+    m = m.replace("{{MONO_PN}}", pref(M["pn"], "lps")).replace("{{MONO_AGUA}}", pref(M["agua"], "las")).replace("{{MONO_3}}", pref(M["m3"], "l3s")).replace("{{GL}}", "lg-gl-s")
+    m = m.replace("{{H1_ID}}", ' id="t-entrada"').replace("{{SAUD_ID}}", ' id="saud"')
+    return m.replace("<!--CONTEUDO-->", (LG / "conteudo-equipe.html").read_text(encoding="utf-8"))
+LOGIN_CSS = (LG / "login-base.css").read_text(encoding="utf-8") + "\n" + (LG / f"login-{LOGIN_ESTILO}.css").read_text(encoding="utf-8")
+
 I = {
+ "LOGIN": molde(),
  "MONO": pref(M["mono"], "dbh"),
  "MONO_INTRO": pref(M["intro"], "dbi"),
  "ESCOLA": pref(M["escola"], "dbe"),
  "ESCOLA2": pref(M["escola"], "dbf"),
- "CSS": TEMA + (HERE / "app.css").read_text(encoding="utf-8"),
+ "CSS": TEMA + (HERE / "app.css").read_text(encoding="utf-8") + "\n" + LOGIN_CSS,
  # modelos de planilha da implantação (site/modelos/*.csv) entram no JS para a conferência funcionar sem rede
  "JS": "var MODELOS_CSV = " + json.dumps({f.name: f.read_text(encoding="utf-8").lstrip("\ufeff") for f in sorted((SITE_DIR / "modelos").glob("*.csv"))}, ensure_ascii=False) + ";\n" +
        "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js", "app5.js", "app6.js", "app7.js"]),
@@ -54,7 +65,7 @@ I = {
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")
 t = re.sub(r"\{\{ico:(\w+)\}\}", lambda m: M["ico"][m.group(1)], t)
-for k in ["MONO", "MONO_INTRO", "ESCOLA2", "ESCOLA", "CSS"]:
+for k in ["LOGIN", "MONO", "MONO_INTRO", "ESCOLA2", "ESCOLA", "CSS"]:
     t = t.replace("{{%s}}" % k, I[k])
 assert "{{" not in t.replace("{{JS}}", ""), "marcador sem valor: " + t[t.index("{{"):t.index("{{") + 30]
 t = t.replace("{{JS}}", I["JS"])  # por último: o JS pode ter chaves duplas no meio do código

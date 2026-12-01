@@ -1,0 +1,48 @@
+/* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
+.tela-login main,.com-login main{padding:0}
+.tela-login .entrada,.com-login .vista{max-width:none;display:block}
+.lg-fm{display:grid;gap:18px;width:100%;max-width:400px}
+.lg-form{display:grid;gap:18px}
+.lg-ola{display:grid;gap:6px}
+.lg-ola h2{font-size:clamp(32px,4vw,40px);color:var(--marinho)}
+.lg-ola p{color:var(--suave);font-size:16px}
+.lg-fm .campo>label{font-size:15px}
+.lg-fm input[type=text],.lg-fm input[type=password]{min-height:52px;font-size:17px}
+.lg-fm .bt.gr{width:100%}
+.lg-rt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lg-rt a{font-size:15px;font-weight:700;color:var(--tealD);text-decoration:none;padding:10px 0;margin:-10px 0}
+.lg-rt a:hover{text-decoration:underline}
+.lg-in{position:relative}
+.lg-in input{padding-right:52px}
+.lg-olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--suave);display:grid;place-items:center;cursor:pointer}
+.lg-olho svg{width:22px;height:22px}
+.lg-olho:hover{color:var(--tinta)}
+.lg-sec{text-align:center;color:var(--suave);font-size:16px}
+.lg-sec a,.lg-sec button{color:var(--marinho);font-weight:700;text-decoration:none;background:none;border:0;padding:10px 4px;cursor:pointer;font-size:16px;display:inline-block}
+.lg-sec a:hover,.lg-sec button:hover{text-decoration:underline}
+.lg-termos{text-align:center;font-size:14px;color:var(--suave);line-height:1.5}
+.lg-termos a{color:var(--suave);text-decoration:underline;text-underline-offset:2px}
+.lg-nota{font-size:15px;color:var(--suave)}
+.lg-falta{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--in-f);color:var(--tinta);font-size:15px;line-height:1.45}
+.lg-falta svg{width:22px;height:22px;flex:none;color:var(--in-t)}
+.lg-falta b{color:var(--in-t)}
+.lg-quem{display:flex;gap:14px;align-items:center}
+.lg-quem h2{font-size:clamp(32px,4vw,40px)}
+.lg-fm .lg-volta{justify-self:start;margin:-10px 0 -6px}
+.lg-tema{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding-top:4px}
+.lg-tema>span{font-size:14px;font-weight:700;color:var(--suave)}
+@media (max-width:420px){.lg-tema .tema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.lg-tema .tema button{justify-content:center;padding:6px 4px}}
+input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
+.aviso-sim{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--al-f);color:var(--tinta);font-size:15px}
+.aviso-sim svg{width:22px;height:22px;flex:none;color:var(--al-t)}
+.passo-pa{display:flex;gap:12px;align-items:flex-start}
+.passo-pa b{display:block;font-size:17px}
+.passo-pa p{font-size:15px;color:var(--suave)}
+.lg-fm .lk{justify-self:center}
+/* Equipe: o "Esqueceu a senha?" e o "Fale com a direção" são botões (ações do portal), com o mesmo visual dos links */
+.lg-box{display:grid;gap:18px}
+.lg-rt button{font-size:15px;font-weight:700;color:var(--tealD);background:none;border:0;cursor:pointer;padding:10px 0;margin:-10px 0}
+.lg-rt button:hover{text-decoration:underline}
+.lg-box .alerta{margin:0}
+.lg-fm .lg-nota{text-align:center}
+.lg-rt label{font-weight:700;font-size:15px;color:var(--tinta)}

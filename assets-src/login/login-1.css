@@ -1,0 +1,38 @@
+/* LOGIN, estilo 1 "Dividida com a marca": painel marinho com a marca à esquerda, formulário limpo à direita. */
+.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 48px)}
+.lg-pn{position:relative;overflow:hidden;background:var(--marinhoD);color:#FFFFFF;padding:44px 56px;display:flex;flex-direction:column;gap:28px;min-width:0}
+[data-tema="escuro"] .lg-pn{background:#08122A}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .lg-pn{background:#08122A}}
+.lg-marca{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;align-self:flex-start}
+.lg-marca svg{width:46px;height:32px;flex:none}
+.lg-marca span{display:grid;line-height:1}
+.lg-marca b{font:700 22px/1 var(--f-tt);color:#fff;letter-spacing:.3px;white-space:nowrap}
+.lg-marca small{font-size:14px;font-weight:700;color:#9FD9D7;letter-spacing:.04em;margin-top:3px;white-space:nowrap}
+.lg-agua{position:absolute;right:-90px;bottom:-60px;width:520px;height:auto;opacity:.09;pointer-events:none}
+.lg-visto{position:absolute;left:-40px;top:16%;width:min(560px,82%);height:auto;z-index:1;pointer-events:none}
+.lg-visto .tr{fill:none;stroke:#1C3A78;stroke-width:46;stroke-linecap:round;stroke-linejoin:round}
+.lg-visto .tr2{fill:none;stroke:#FF891C;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;stroke-dashoffset:0}
+.js .lg-visto .tr2{animation:lgDesenha 1.6s .3s cubic-bezier(.4,0,.2,1) both}
+.js .lg-visto .brilho{animation:lgBrilho 1.6s .3s both}
+@keyframes lgDesenha{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+@keyframes lgBrilho{0%,70%{opacity:0}100%{opacity:1}}
+.lg-esp{flex:1;min-height:140px}
+.lg-tt{position:relative;z-index:2;display:grid;gap:14px;max-width:600px}
+.lg-tt .eb{color:#FFC48A}
+.lg-tt h1{color:#fff;font-size:clamp(44px,4.6vw,64px);line-height:.98}
+.lg-tt h1 em{font-style:normal;color:#FF9B3D}
+.lg-tt .lead{color:#C9D6EA;font-size:18px;line-height:1.55;max-width:44ch}
+.lg-cr{position:relative;z-index:2;font-size:14px;color:#AFC0DA}
+.lg-dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
+@media (min-width:900px){.tela-login header{display:none}}
+@media (max-width:899px){
+ .lg-1{grid-template-columns:minmax(0,1fr);min-height:0}
+ .lg-pn{padding:22px 20px 26px;gap:12px}
+ .lg-pn .lg-marca,.lg-cr{display:none}
+ .lg-esp{display:none}
+ .lg-tt h1{font-size:clamp(34px,9vw,44px)}
+ .lg-tt .lead{font-size:16px}
+ .lg-visto{position:static;align-self:flex-start;width:132px;height:auto;margin:-4px 0 -6px -14px;opacity:1}
+ .lg-agua{width:240px;right:-60px;bottom:-40px}
+ .lg-dir{padding:28px 20px 36px;place-items:start center}
+}
