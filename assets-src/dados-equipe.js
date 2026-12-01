@@ -7,7 +7,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 5, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 7, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -183,9 +183,28 @@ var DADOS_EQUIPE = (function () {
     var tmp = S.contas[7]; tmp.status = "Temporária"; tmp.ate = addDias(HOJE, 9); tmp.cargo = HOMENS.indexOf(tmp.nome.split(" ")[0]) > -1 ? "Professor substituto" : "Professora substituta"; tmp.motivo = "Cobre a turma " + tInf.serie + " da tarde enquanto a professora está afastada"; tmp.turmas = [tInf.id];
     S.contas[6].turmas = T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }).map(function (t) { return t.id; });
 
+    // implantação: o que acontece depois do contrato assinado (exemplo fictício, a escola começa a usar)
+    S.implantacao = [
+      { id: "contrato", nome: "Contrato assinado", resp: "Direção", st: "Feito", em: subUteis(HOJE, 6) },
+      { id: "funcionarios", nome: "Importar funcionários", resp: "Secretaria", st: "Feito", em: subUteis(HOJE, 4), imp: "funcionarios.csv" },
+      { id: "acessos", nome: "Criar os acessos e enviar os convites", resp: "Direção", st: "Em andamento" },
+      { id: "turmas", nome: "Importar turmas", resp: "Secretaria", st: "Feito", em: subUteis(HOJE, 3), imp: "turmas.csv" },
+      { id: "alunos", nome: "Importar alunos e responsáveis", resp: "Secretaria", st: "Em andamento", imp: "alunos-responsaveis.csv" },
+      { id: "autorizados", nome: "Importar autorizados de busca", resp: "Secretaria", st: "A fazer", imp: "autorizados.csv" },
+      { id: "regimento", nome: "Configurar as regras do regimento", resp: "Coordenação", st: "A fazer", link: "#/config/regras" },
+      { id: "aparelhos", nome: "Cadastrar os aparelhos da portaria", resp: "Direção", st: "Feito", em: subUteis(HOJE, 2), link: "#/config/regras-acesso" },
+      { id: "familias", nome: "Convidar as famílias", resp: "Secretaria", st: "A fazer" },
+      { id: "treino", nome: "Treinamento por área (portaria, secretaria, coordenação, professores)", resp: "Implantação", st: "A fazer", data: addUteis(HOJE, 4) },
+      { id: "inicio", nome: "Data de início", resp: "Direção", st: "A fazer", data: addUteis(HOJE, 8) }
+    ];
+    S.importacoes = [];
+
     // vínculos encerrados e ex-alunos (os mesmos do Portal do Aluno e da Família, dados-familia.js)
     S.vinculosEnc = { a361: [{ resp: "Renata Batista Campos", em: "2026-11-18", motivo: "decisão judicial anexada ao cadastro pela secretaria" }] };
     S.exAlunos = [{ nome: "Rafael Moreira Lopes", mat: "230412", saida: "Concluiu a 3ª série do Ensino Médio em 2025", ate: "2027-01-31" }];
+
+    // poderes da direção: arquivados e lixeira (30 dias)
+    S.inativos = {}; S.funcInativos = {}; S.lixeira = [];
 
     // regras de acesso por perfil, aparelhos cadastrados e avisos de segurança (simulados)
     S.regrasAcesso = { direcao: "qualquer2", secretaria: "qualquer2", coordenacao: "qualquer2", portaria: "aparelho", professor: "qualquer" };
@@ -195,6 +214,12 @@ var DADOS_EQUIPE = (function () {
       { em: subUteis(HOJE, 1) + " 22:10", tipo: "pe", txt: "3 tentativas de senha erradas na conta de " + S.contas[5].nome + ", fora do horário. A conta foi protegida e ninguém entrou." },
       { em: subUteis(HOJE, 2) + " 18:30", tipo: "in", txt: "Acesso temporário criado para " + tmp.nome + " (" + tmp.cargo.toLowerCase() + ", até " + tmp.ate.slice(8) + "/" + tmp.ate.slice(5, 7) + ")." }
     ];
+    // resultados e metas (fictícios; na versão real vêm do site e da educbank). Sorteados depois de tudo: não mudam o resto.
+    var dias = [];
+    for (var d = 59; d >= 0; d--) { var dd = addDias(HOJE, -d), w = new Date(dd + "T12:00:00Z").getUTCDay(), base = w == 0 ? 22 : w == 6 ? 31 : 52; dias.push({ d: dd, v: Math.round(base * (1 + (59 - d) / 160) + ri(-8, 9)) }); }
+    S.site = { dias: dias, origens: [["Google (busca)", 41], ["Instagram", 27], ["Direto e WhatsApp", 18], ["Google Maps", 9], ["Indicação e outros", 5]], anuncio: { gasto: 1800, canal: "Google e Instagram" } };
+    S.valores = { infantil: 1290, fund1: 1390, fund2: 1490, medio: 1590, prevest: 690 };
+    S.metas = { visitasDia: 1, matriculasMes: 10, matriculas2027: 30, rematPct: 90, rematAte: addDias(HOJE, 14) };
     return S;
   }
 

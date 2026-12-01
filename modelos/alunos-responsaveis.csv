@@ -1,0 +1,3 @@
+﻿aluno_nome;aluno_nascimento;aluno_cpf;matricula;turma_codigo;resp1_nome;resp1_parentesco;resp1_cpf;resp1_celular;resp1_email;resp1_financeiro;resp2_nome;resp2_parentesco;resp2_cpf;resp2_celular;resp2_email;resp2_financeiro;alergias;pode_sair_sozinho;autoriza_imagem
+Ana Clara Souza;2017-05-10;;250101;3º ano Manhã;Patrícia Souza;Mãe;905.182.736-95;(11) 98765-0000;patricia.souza@exemplo.com;sim;Roberto Souza;Pai;617.430.928-22;(11) 97654-0000;;nao;Amendoim;nao;sim
+Gabriel Nunes Costa;2013-09-22;482.019.375-97;250102;7º ano Manhã;Luciana Nunes;Mãe;139.574.862-46;(11) 96543-0000;luciana.nunes@exemplo.com;sim;;;;;;;;sim;sim

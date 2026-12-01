@@ -68,7 +68,7 @@
 
   // ================= PAINEL (Direção) =================
   T.painel = function () {
-    var s = S(), tot = B.A.length, faltas = 14, saidas = s.saidas.filter(function (x) { return x.autorizado; }).length;
+    var s = S(), tot = B.A.filter(P.ativo).length, faltas = 14, saidas = s.saidas.filter(function (x) { return x.autorizado; }).length;
     var tarde = s.atrasos.filter(function (x) { return x.hora >= "12:00"; }).length;
     var abertas = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }), graves = abertas.filter(function (o) { return o.grav == "Grave"; }).length;
     var venc = s.pedidos.filter(vencendo), ausHoje = s.ausencias.filter(function (a) { return a.data <= HOJE && a.ate >= HOJE; }), desc = s.aulas.filter(function (a) { return !a.cobre; });
@@ -118,19 +118,21 @@
     var nf = B.A.filter(function (a) { return a.faltas >= LIM_FALTAS; }).length; if (nf) L.push(["al", "alunos", P.plural(nf, "aluno com faltas acima de 30% do permitido", "alunos com faltas acima de 30% do permitido"), "Conversar com a família e avaliar a comunicação ao Conselho Tutelar.", "#/alunos?f=faltas"]);
     var ct = s.ocorrencias.filter(function (o) { return (o.tipo == "Violência" || o.tipo == "Automutilação ou risco à vida") && !o.ct; }).length; if (ct) L.push(["pe", "ocorrencias", P.plural(ct, "ocorrência para avaliar comunicação ao Conselho Tutelar", "ocorrências para avaliar comunicação ao Conselho Tutelar"), "Violência ou automutilação.", "#/ocorrencias"]);
     if (P.U.primeirosSocorros) P.U.primeirosSocorros().forEach(function (p) { if (p.ok < p.meta) L.push(["al", "funcionarios", "Primeiros socorros no turno da " + p.tu.toLowerCase() + ": " + p.ok + " de " + p.tot, "A Lei SP 15.661/2015 pede um terço por turno.", "#/funcionarios/documentos"]); });
+    if (U.alertasMetas) U.alertasMetas().forEach(function (x) { L.push(x); });
     if (!L.length) return '<li><div class="t">Tudo em dia.</div></li>';
     return L.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic(x[1]) + '</span><div><a class="t" href="' + x[4] + '" style="text-decoration:none;color:inherit">' + x[2] + '</a><div class="d">' + x[3] + "</div></div></li>"; }).join("");
   }
-  function feed(n, filtro) {
+  function feed(n, filtro, excluir) {
+    var ex = excluir && P.perfil == "direcao";
     var s = S(), L = [];
-    s.atrasos.forEach(function (x) { var a = P.aluno(x.aluno); L.push({ h: x.hora, k: "atraso", c: "al", i: "relogio", t: "Atraso: " + a.nome, d: nomeT(a.turma) + " · " + x.motivo + " · " + x.trouxe }); });
+    s.atrasos.forEach(function (x) { var a = P.aluno(x.aluno); L.push({ id: x.id, col: "atrasos", h: x.hora, k: "atraso", c: "al", i: "relogio", t: "Atraso: " + a.nome, d: nomeT(a.turma) + " · " + x.motivo + " · " + x.trouxe }); });
     s.saidas.forEach(function (x) { var a = P.aluno(x.aluno); L.push(x.autorizado ? { h: x.hora, k: "saida", c: "ok", i: "saida", t: "Saída antecipada: " + a.nome, d: "Com " + x.quem + " (" + x.par.toLowerCase() + "), documento conferido · " + x.motivo } : { h: x.hora, k: "alerta", c: "pe", i: "alerta", t: "Saída não liberada: " + a.nome, d: (x.quem || "Pessoa") + " não está entre os autorizados. Coordenação avisada." }); });
-    s.visitantes.forEach(function (x) { L.push({ h: x.entrada, k: "visitante", c: "", i: "visitante", t: "Visitante: " + x.nome, d: x.motivo + " · recebe: " + x.recebe + (x.saida ? " · saiu às " + x.saida : " · ainda na escola") }); });
+    s.visitantes.forEach(function (x) { L.push({ id: x.id, col: "visitantes", h: x.entrada, k: "visitante", c: "", i: "visitante", t: "Visitante: " + x.nome, d: x.motivo + " · recebe: " + x.recebe + (x.saida ? " · saiu às " + x.saida : " · ainda na escola") }); });
     s.ocorrencias.filter(function (o) { return o.data == HOJE; }).forEach(function (o) { L.push({ h: o.hora, k: "ocorrencia", c: "al", i: "ocorrencias", t: "Ocorrência " + o.id + ": " + o.tipo, d: o.alunos.map(function (id) { return P.aluno(id).nome; }).join(", ") }); });
     if (filtro && filtro != "tudo") L = L.filter(function (x) { return x.k == filtro; });
     L.sort(function (a, b) { return a.h < b.h ? 1 : -1; });
     if (!L.length) return '<li><div class="d">Nenhum registro ainda.</div></li>';
-    return L.slice(0, n || 999).map(function (x) { return '<li><span class="h">' + x.h + '</span><span class="ic ' + x.c + '">' + ic(x.i) + '</span><div><div class="t">' + esc(x.t) + '</div><div class="d">' + esc(x.d) + "</div></div></li>"; }).join("");
+    return L.slice(0, n || 999).map(function (x) { return '<li><span class="h">' + x.h + '</span><span class="ic ' + x.c + '">' + ic(x.i) + '</span><div><div class="t">' + esc(x.t) + '</div><div class="d">' + esc(x.d) + "</div></div>" + (ex && x.col ? '<button class="bt dc fim" type="button" data-acao="excluirAbrir" data-col="' + x.col + '" data-id="' + x.id + '">Excluir</button>' : "") + "</li>"; }).join("");
   }
   P.U.feed = feed;
 
@@ -290,6 +292,7 @@
         (V.visita == l.id ? '<form class="form" data-form="marcarVisita" data-id="' + l.id + '" style="margin-top:12px"><div class="linha2"><div class="campo"><label for="v-d">Dia</label><input type="date" id="v-d" name="dia" value="' + DADOS.addUteis(HOJE, 1) + '" min="' + HOJE + '"></div><div class="campo"><label for="v-h">Hora</label><input type="time" id="v-h" name="hora" value="09:00"></div></div><button class="bt ok" type="submit">Confirmar visita</button></form>' : "") +
         '<p class="msg-r" style="margin-top:14px">Mensagem pronta</p><div class="msg">' + esc(msgLead(l)) + "</div></div>";
     } else g += so();
+    if (P.perfil == "direcao") g += '<div class="g-b"><button class="bt dc" type="button" data-acao="excluirAbrir" data-col="leads" data-id="' + l.id + '">Excluir este interessado</button><p class="nota" style="margin-top:6px">Só para cadastro de teste ou lançado por engano. Vai para a lixeira por 30 dias.</p></div>';
     g += '<div class="g-b"><h3>Histórico</h3><ul class="lista">' + l.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.etapa) + '</div><div class="d">' + fdc(x.em) + (x.hora ? " às " + x.hora : "") + " · " + esc(x.por) + "</div></div></li>"; }).join("") + "</ul></div></div></aside>";
     P.aoRender(function () { document.documentElement.classList.add("gaveta-on"); var x = document.querySelector(".g-x"); if (x) x.focus({ preventScroll: true }); });
     return telaFunil(g);
@@ -367,6 +370,7 @@
   T.alunos = function (r) {
     if (r.seg[0] == "turmas") return r.seg[1] && P.turma(r.seg[1]) ? telaTurma(P.turma(r.seg[1])) : telaTurmas();
     if (r.seg[0] == "busca-ativa") return telaBusca();
+    if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarAluno) return T.desativarAluno(P.aluno(r.seg[0]));
     if (r.seg[0] && P.aluno(r.seg[0])) return ficha(P.aluno(r.seg[0]));
     V.alN = V.alN || 40;
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
@@ -376,9 +380,11 @@
       abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa"]], "alunos") +
       '<div class="busca"><label class="sr" for="al-q">Buscar aluno</label>' + ic("busca") + '<input type="search" id="al-q" placeholder="Buscar pelo nome do aluno ou do responsável" data-digita="alBusca" value="' + esc(V.alQ || "") + '" autocomplete="off"></div>' +
       '<div class="linha2"><div class="campo"><label for="al-seg">Segmento</label>' + sel("seg", segs, V.alSeg || "", "al-seg", ' data-muda="alSeg"') + '</div><div class="campo"><label for="al-tu">Turma</label>' + sel("tu", tur, V.alTu || "", "al-tu", ' data-muda="alTu"') + "</div></div>" +
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px"><input type="checkbox" data-muda="alInat"' + (V.alInat ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Ver só os alunos inativos (transferidos, desistentes e concluintes)</label>' +
       '<label style="display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px"><input type="checkbox" data-muda="alFaltas"' + (V.alFaltas ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Só alunos com faltas acima de 30% do permitido</label>' +
       '<section class="cx tbx" id="al-lista">' + listaAlunos() + "</section>";
   };
+  A.alInat = function (c) { V.alInat = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
   A.alFaltas = function (c) { V.alFaltas = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
   function alertasAluno(a) {
     var x = [];
@@ -390,7 +396,7 @@
   }
   function listaAlunos() {
     var q = norm(V.alQ);
-    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
+    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) : P.ativo(a)) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
     var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
     return '<p class="nota" style="margin-bottom:8px">' + P.plural(L.length, "aluno encontrado", "alunos encontrados") + "</p>" + tabela([{ t: "Aluno", c: "prim" }, { t: "Turma" }, { t: "Responsável" }, { t: "Atenção" }], rows, "Nenhum aluno encontrado.") + (L.length > V.alN ? '<p style="margin-top:12px"><button class="bt ln" type="button" data-acao="alMais">Mostrar mais (' + (L.length - V.alN) + " restantes)</button></p>" : "");
   }
@@ -404,7 +410,7 @@
       '<section class="cx tbx">' + tabela([{ t: "Turma", c: "prim" }, { t: "Segmento" }, { t: "Professor(a) responsável" }, { t: "Alunos", c: "num" }], rows) + "</section>";
   }
   function telaTurma(t) {
-    var L = B.A.filter(function (a) { return a.turma == t.id; }), n = L.length;
+    var L = B.A.filter(function (a) { return a.turma == t.id && P.ativo(a); }), n = L.length;
     return '<a class="lk" href="#/alunos/turmas">Voltar para as turmas</a>' + ph(B.SEG[t.seg], esc(t.nome), "Professor(a) responsável: " + esc(P.func(t.prof).nome) + " · " + n + " de " + t.cap + " vagas ocupadas · " + esc(t.sala)) +
       '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Idade" }, { t: "Responsável" }, { t: "Atenção" }], L.map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), P.idade(a.nasc) + " anos", esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; })) + "</section>";
   }
@@ -437,6 +443,7 @@
     var ocAb = s.ocorrencias.filter(function (o) { return o.alunos.indexOf(a.id) > -1 && o.status != "Encerrada"; }).length;
     var h = '<a class="lk" href="#/alunos">Voltar para a lista</a>';
     h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
+    if (T.alunoStatus) h += T.alunoStatus(a);
     h += '<div class="kpis"><div class="kpi ' + (a.faltas >= LIM_FALTAS ? "pe" : "ok") + '"><span class="v">' + String(Math.round((100 - a.faltas) * 10) / 10).replace(".", ",") + '%</span><span class="r">Frequência</span><small>' + String(a.faltas).replace(".", ",") + '% de faltas no ano</small></div><div class="kpi ' + ((s.atrasosMes[a.id] || 0) >= 3 ? "al" : "") + '"><span class="v">' + (s.atrasosMes[a.id] || 0) + '</span><span class="r">Atrasos no mês</span><small>registrados pela portaria</small></div><div class="kpi ' + (ocAb ? "al" : "") + '"><span class="v">' + ocAb + '</span><span class="r">Ocorrências abertas</span><small>coordenação</small></div><div class="kpi"><span class="v" style="font-size:30px">Em dia</span><span class="r">Financeiro</span><small>na educbank (exemplo)</small></div></div>';
     h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"], ["financeiro", "Financeiro"]].map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {

@@ -554,6 +554,40 @@ body.menu-on .fab,html.gaveta-on .fab,html.camada-on .fab{display:none}
 .demo-n{flex:1;min-width:160px;display:grid;gap:2px}
 .demo-n small{font-size:15px;color:var(--suave)}
 .demo-l .bt{min-height:44px;padding:8px 14px;font-size:15px}
+/* ---------- implantação e importação ---------- */
+.impl-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.impl-i{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 14px;align-items:center;background:var(--surface);border:1px solid var(--linha);border-radius:14px;padding:12px 14px}
+.impl-n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--nuvem);color:var(--marinho);font-weight:700}
+.impl-n.ok{background:var(--ok-f);color:var(--ok-t)}.impl-n.al{background:var(--al-f);color:var(--al-t)}
+.impl-n svg{width:20px;height:20px}
+.impl-c{display:grid;gap:2px;min-width:0}
+.impl-c b{font-size:17px}
+.impl-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.impl-a select.in{width:auto;min-width:160px}
+@media (max-width:760px){.impl-i{grid-template-columns:auto minmax(0,1fr)}.impl-a{grid-column:1/-1;justify-content:flex-start}}
+.arq-bt{justify-self:start;cursor:pointer}
+.imp-rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.imp-r{background:var(--surface);border:1px solid var(--linha);border-left:4px solid var(--teal);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.imp-r.err{border-left-color:#D92D20}.imp-r.ign{border-left-color:var(--linha);background:var(--nuvem)}
+.imp-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.imp-e{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.imp-e p{font-size:16px}
+.imp-fx{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.imp-fx input{flex:1 1 200px;width:auto}
+/* ---------- poderes da direção e resultados ---------- */
+.lista li .fim{margin-left:auto;align-self:center;flex:none}
+.kpi .v.rs{font-size:30px}
+.kpi small.cmp{display:flex;gap:6px;align-items:center;font-weight:700}
+.seta{width:16px;height:16px;flex:none}.seta.sobe{fill:var(--ok-t)}.seta.desce{fill:var(--al-t)}
+.grade.g32{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media (max-width:900px){.grade.g32{grid-template-columns:1fr}}
+.graf{width:100%;height:auto;display:block;margin:8px 0}
+.gr-b{fill:var(--marinho)}.gr-h{fill:var(--laranja)}.gr-l{stroke:var(--linha);stroke-width:1}
+.gr-t{fill:var(--suave);font:600 12px Figtree,system-ui,sans-serif}
+.funil-v{display:grid;gap:8px;margin-top:8px}
+.fv{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--nuvem);overflow:hidden;z-index:0}
+.fv::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--teal);opacity:.22;z-index:-1}
+.fv span{font-weight:600}.fv b{font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--marinho)}
 
 /* abertura com a marca (modelo abertura-marca.html): crachá com o visto do monograma */
 :root{--in-fundo:#0B1F49;--in-cor:#fff;--in-destaque:#FF891C}
@@ -646,10 +680,12 @@ body.menu-on .fab,html.gaveta-on .fab,html.camada-on .fab{display:none}
 <button class="fab" type="button" data-acao="abrirAcoes" aria-haspopup="dialog" aria-controls="acoes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
 <div class="veu2" id="veu2" data-acao="fecharCamadas" hidden></div>
 <div class="demo-g" id="demo" role="dialog" aria-modal="true" aria-labelledby="demo-t" hidden></div>
+<div class="demo-g" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" hidden></div>
 <div class="acoes-g" id="acoes" role="dialog" aria-modal="true" aria-labelledby="acoes-t" hidden></div>
 <div class="busca-g" id="busca-g" role="dialog" aria-modal="true" aria-label="O que você quer fazer?" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
+var MODELOS_CSV = {"alunos-responsaveis.csv": "aluno_nome;aluno_nascimento;aluno_cpf;matricula;turma_codigo;resp1_nome;resp1_parentesco;resp1_cpf;resp1_celular;resp1_email;resp1_financeiro;resp2_nome;resp2_parentesco;resp2_cpf;resp2_celular;resp2_email;resp2_financeiro;alergias;pode_sair_sozinho;autoriza_imagem\nAna Clara Souza;2017-05-10;;250101;3º ano Manhã;Patrícia Souza;Mãe;905.182.736-95;(11) 98765-0000;patricia.souza@exemplo.com;sim;Roberto Souza;Pai;617.430.928-22;(11) 97654-0000;;nao;Amendoim;nao;sim\nGabriel Nunes Costa;2013-09-22;482.019.375-97;250102;7º ano Manhã;Luciana Nunes;Mãe;139.574.862-46;(11) 96543-0000;luciana.nunes@exemplo.com;sim;;;;;;;;sim;sim\n", "autorizados.csv": "aluno_matricula;nome;parentesco;documento;validade;forma_retirada;veiculo;observacao\n240173;Neide Ribeiro Alves;Avó;12.345.678-9;2027-06-30;A pé;;Busca às terças\n240306;Transporte Escolar Bom Caminho;Transporte escolar;98.765.432-1;2026-12-31;Van escolar;Van branca, placa ABC1D23;Lista da van da tarde\n", "exemplo-escola-alunos.csv": "aluno_nome;aluno_nascimento;aluno_cpf;matricula;turma_codigo;resp1_nome;resp1_parentesco;resp1_cpf;resp1_celular;resp1_email;resp1_financeiro;resp2_nome;resp2_parentesco;resp2_cpf;resp2_celular;resp2_email;resp2_financeiro;alergias;pode_sair_sozinho;autoriza_imagem\nBeatriz Lima Rocha;2018-03-14;;250201;2º ano Manhã;Simone Lima;Mãe;826.301.549-98;(11) 94321-0000;simone.lima@exemplo.com;sim;Paulo Rocha;Pai;470.268.193-13;(11) 93210-0000;;nao;;nao;sim\nDavi Martins Alves;2016-11-02;;250202;4º ano Tarde;Renata Martins;Mãe;358.174.206-35;(11) 92109-0000;;sim;;;;;;;Lactose;nao;sim\nHelena Castro Dias;2012-07-19;123.456.789-00;250203;8º ano Manhã;Fernanda Castro;Mãe;691.027.384-22;(11) 91098-0000;fernanda.castro@exemplo.com;sim;;;;;;;;sim;sim\nMiguel Freitas Ramos;2011-04-30;;250204;9º ano C;Carla Freitas;Mãe;243.985.170-14;(11) 99876-0000;;sim;Diego Ramos;Pai;804.716.253-53;(11) 98760-0000;;nao;;sim;nao\nSofia Andrade Pinto;2019-01-08;;250205;1º ano Tarde;Juliana Andrade;Mãe;572.639.018-03;;juliana.andrade@exemplo.com;sim;;;;;;;;nao;sim\nLucas Teixeira Melo;2014-06-25;;250206;6º ano Manhã;Adriana Teixeira;Mãe;348.129.560-05;(11) 97765-0000;;sim;Márcio Melo;Pai;512.837.046-17;(11) 96654-0000;;nao;;nao;sim\nBeatriz Lima Rocha;2018-03-14;;250207;2º ano Manhã;Simone Lima;Mãe;826.301.549-98;(11) 94321-0000;;sim;;;;;;;;nao;sim\nValentina Moreira Gomes;2020-09-12;;250208;Pré I Tarde;Tatiane Moreira;Mãe;731.264.058-35;(11) 95543-0000;;sim;;;;;;;Picada de inseto;nao;sim\n", "funcionarios.csv": "nome_completo;cpf;email_institucional;celular;cargo;setor;turno;vinculo;data_admissao;papel_no_portal\nMaria Aparecida Souza;348.129.560-05;maria.souza@escola.exemplo;(11) 91234-0000;Coordenadora do Fundamental I;Coordenação;Integral;CLT;2019-02-01;coordenacao\nJoão Carlos Lima;512.837.046-17;joao.lima@escola.exemplo;(11) 95678-0000;Porteiro;Portaria;Manhã;CLT;2021-08-02;portaria\n", "turmas.csv": "codigo;serie;segmento;periodo;capacidade;sala;professor_responsavel_cpf\n3º ano Manhã;3º ano;Fundamental I;Manhã;25;Sala 13;731.264.058-35\n7º ano Manhã;7º ano;Fundamental II;Manhã;30;Sala 21;264.817.305-62\n"};
 // Colégio Dom Bosco Vila Matilde: desenhos da marca (fonte única). Usado por build_index.js e make_og.py.
 // Releitura própria do monograma atual "DB": D aberto em azul petróleo com o visto laranja no lugar da haste,
 // B em laranja sobreposto e a palavra DOMBOSCO em letra condensada. Não é recorte do logo original.
@@ -979,7 +1015,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 5, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 7, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -1155,9 +1191,28 @@ var DADOS_EQUIPE = (function () {
     var tmp = S.contas[7]; tmp.status = "Temporária"; tmp.ate = addDias(HOJE, 9); tmp.cargo = HOMENS.indexOf(tmp.nome.split(" ")[0]) > -1 ? "Professor substituto" : "Professora substituta"; tmp.motivo = "Cobre a turma " + tInf.serie + " da tarde enquanto a professora está afastada"; tmp.turmas = [tInf.id];
     S.contas[6].turmas = T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }).map(function (t) { return t.id; });
 
+    // implantação: o que acontece depois do contrato assinado (exemplo fictício, a escola começa a usar)
+    S.implantacao = [
+      { id: "contrato", nome: "Contrato assinado", resp: "Direção", st: "Feito", em: subUteis(HOJE, 6) },
+      { id: "funcionarios", nome: "Importar funcionários", resp: "Secretaria", st: "Feito", em: subUteis(HOJE, 4), imp: "funcionarios.csv" },
+      { id: "acessos", nome: "Criar os acessos e enviar os convites", resp: "Direção", st: "Em andamento" },
+      { id: "turmas", nome: "Importar turmas", resp: "Secretaria", st: "Feito", em: subUteis(HOJE, 3), imp: "turmas.csv" },
+      { id: "alunos", nome: "Importar alunos e responsáveis", resp: "Secretaria", st: "Em andamento", imp: "alunos-responsaveis.csv" },
+      { id: "autorizados", nome: "Importar autorizados de busca", resp: "Secretaria", st: "A fazer", imp: "autorizados.csv" },
+      { id: "regimento", nome: "Configurar as regras do regimento", resp: "Coordenação", st: "A fazer", link: "#/config/regras" },
+      { id: "aparelhos", nome: "Cadastrar os aparelhos da portaria", resp: "Direção", st: "Feito", em: subUteis(HOJE, 2), link: "#/config/regras-acesso" },
+      { id: "familias", nome: "Convidar as famílias", resp: "Secretaria", st: "A fazer" },
+      { id: "treino", nome: "Treinamento por área (portaria, secretaria, coordenação, professores)", resp: "Implantação", st: "A fazer", data: addUteis(HOJE, 4) },
+      { id: "inicio", nome: "Data de início", resp: "Direção", st: "A fazer", data: addUteis(HOJE, 8) }
+    ];
+    S.importacoes = [];
+
     // vínculos encerrados e ex-alunos (os mesmos do Portal do Aluno e da Família, dados-familia.js)
     S.vinculosEnc = { a361: [{ resp: "Renata Batista Campos", em: "2026-11-18", motivo: "decisão judicial anexada ao cadastro pela secretaria" }] };
     S.exAlunos = [{ nome: "Rafael Moreira Lopes", mat: "230412", saida: "Concluiu a 3ª série do Ensino Médio em 2025", ate: "2027-01-31" }];
+
+    // poderes da direção: arquivados e lixeira (30 dias)
+    S.inativos = {}; S.funcInativos = {}; S.lixeira = [];
 
     // regras de acesso por perfil, aparelhos cadastrados e avisos de segurança (simulados)
     S.regrasAcesso = { direcao: "qualquer2", secretaria: "qualquer2", coordenacao: "qualquer2", portaria: "aparelho", professor: "qualquer" };
@@ -1167,6 +1222,12 @@ var DADOS_EQUIPE = (function () {
       { em: subUteis(HOJE, 1) + " 22:10", tipo: "pe", txt: "3 tentativas de senha erradas na conta de " + S.contas[5].nome + ", fora do horário. A conta foi protegida e ninguém entrou." },
       { em: subUteis(HOJE, 2) + " 18:30", tipo: "in", txt: "Acesso temporário criado para " + tmp.nome + " (" + tmp.cargo.toLowerCase() + ", até " + tmp.ate.slice(8) + "/" + tmp.ate.slice(5, 7) + ")." }
     ];
+    // resultados e metas (fictícios; na versão real vêm do site e da educbank). Sorteados depois de tudo: não mudam o resto.
+    var dias = [];
+    for (var d = 59; d >= 0; d--) { var dd = addDias(HOJE, -d), w = new Date(dd + "T12:00:00Z").getUTCDay(), base = w == 0 ? 22 : w == 6 ? 31 : 52; dias.push({ d: dd, v: Math.round(base * (1 + (59 - d) / 160) + ri(-8, 9)) }); }
+    S.site = { dias: dias, origens: [["Google (busca)", 41], ["Instagram", 27], ["Direto e WhatsApp", 18], ["Google Maps", 9], ["Indicação e outros", 5]], anuncio: { gasto: 1800, canal: "Google e Instagram" } };
+    S.valores = { infantil: 1290, fund1: 1390, fund2: 1490, medio: 1590, prevest: 690 };
+    S.metas = { visitasDia: 1, matriculasMes: 10, matriculas2027: 30, rematPct: 90, rematAte: addDias(HOJE, 14) };
     return S;
   }
 
@@ -1189,7 +1250,7 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 5 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 7 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
@@ -1214,6 +1275,8 @@ var P = (function () {
     { id: "funcionarios", nome: "Funcionários", perm: { direcao: "Total", coordenacao: "Substituições" } },
     { id: "comunicados", nome: "Comunicados e agenda", perm: { direcao: "Total", secretaria: "Total", coordenacao: "Total", professor: "Consulta" } },
     { id: "professor", nome: "Minhas turmas e chamada", perm: { professor: "Total" } },
+    { id: "resultados", nome: "Resultados e metas", perm: { direcao: "Total" } },
+    { id: "implantacao", nome: "Implantação e importação", perm: { direcao: "Total" } },
     { id: "config", nome: "Configurações e LGPD", perm: { direcao: "Total" } }
   ];
   var MOD = {}; MODS.forEach(function (m) { MOD[m.id] = m; });
@@ -1292,6 +1355,7 @@ var P = (function () {
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
   function vinculoEnc(a, nome) { return ((S.vinculosEnc || {})[a.id] || []).filter(function (x) { return x.resp == nome; })[0] || null; }
+  function ativo(a) { return !(S.inativos || {})[a.id]; }
   function auts(a) { return a.aut.concat(S.autExtra[a.id] || []).filter(function (u) { return !vinculoEnc(a, u.nome); }); }
   function autVencida(u) { return u.val && u.val < HOJE; }
   function seq() { S.seq = (S.seq || 500) + 1; return S.seq; }
@@ -1316,7 +1380,7 @@ var P = (function () {
     return { mod: seg[0] || "", seg: seg.slice(1), q: q };
   }
   function ir(h) { if (location.hash == h) render(); else location.hash = h; }
-  var PADRAO = { painel: "direcao", matriculas: "secretaria", alunos: "secretaria", turmas: "secretaria", portaria: "portaria", ocorrencias: "coordenacao", pedidos: "secretaria", funcionarios: "direcao", comunicados: "direcao", professor: "professor", config: "direcao" };
+  var PADRAO = { painel: "direcao", matriculas: "secretaria", alunos: "secretaria", turmas: "secretaria", portaria: "portaria", ocorrencias: "coordenacao", pedidos: "secretaria", funcionarios: "direcao", comunicados: "direcao", professor: "professor", implantacao: "direcao", resultados: "direcao", config: "direcao" };
   function setPerfil(p) {  // atalho da prévia: entra na primeira conta ativa daquele papel
     if (conta && conta.papel == p && contaAtiva(conta)) return;
     var c = contas().filter(function (x) { return x.papel == p && contaAtiva(x); })[0];
@@ -1388,7 +1452,7 @@ var P = (function () {
 
   // ---------- menu (modelo menu-celular.html) ----------
   var MENUS = {
-    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados e agenda", "comunicados"], ["config", "Configurações e LGPD", "config"]],
+    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados e agenda", "comunicados"], ["resultados", "Resultados e metas", "painel"], ["implantacao", "Implantação e importação", "pedidos"], ["config", "Configurações e LGPD", "config"]],
     secretaria: [["matriculas", "Matrículas 2027", "matriculas"], ["pedidos", "Pedidos das famílias", "pedidos"], ["alunos", "Alunos e turmas", "alunos"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
     coordenacao: [["ocorrencias", "Ocorrências", "ocorrencias"], ["alunos", "Alunos e turmas", "alunos"], ["alunos/busca-ativa", "Busca ativa", "busca"], ["funcionarios/substituicoes", "Substituições", "funcionarios"], ["matriculas", "Matrículas 2027 (consulta)", "matriculas"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
     portaria: [["portaria", "Buscar aluno", "busca"], ["portaria/atraso", "Registrar atraso", "relogio"], ["portaria/saida", "Saída antecipada", "saida"], ["portaria/visitantes", "Visitantes", "visitante"], ["portaria/hoje", "Registros de hoje", "lista"]],
@@ -1509,7 +1573,7 @@ var P = (function () {
     B: B, S: S, HOJE: HOJE, PERFIS: PERFIS, MENUS: MENUS, MODS: MODS, MOD: MOD, ORDEM: ORDEM, perfil: perfil, TELAS: TELAS, ACOES: ACOES, FORMS: FORMS,
     contas: contas, contaPor: contaPor, contaAtiva: contaAtiva, situacao: situacao, setConta: setConta, aplicarConta: aplicarConta, contaAtual: function () { return conta; }, sairConta: sairConta,
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
-    vinculoEnc: vinculoEnc, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
+    vinculoEnc: vinculoEnc, ativo: ativo, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
     aoRender: function (f) { depois.push(f); }, reduz: reduz, get: function () { return S; }
   };
@@ -1585,7 +1649,7 @@ var P = (function () {
 
   // ================= PAINEL (Direção) =================
   T.painel = function () {
-    var s = S(), tot = B.A.length, faltas = 14, saidas = s.saidas.filter(function (x) { return x.autorizado; }).length;
+    var s = S(), tot = B.A.filter(P.ativo).length, faltas = 14, saidas = s.saidas.filter(function (x) { return x.autorizado; }).length;
     var tarde = s.atrasos.filter(function (x) { return x.hora >= "12:00"; }).length;
     var abertas = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }), graves = abertas.filter(function (o) { return o.grav == "Grave"; }).length;
     var venc = s.pedidos.filter(vencendo), ausHoje = s.ausencias.filter(function (a) { return a.data <= HOJE && a.ate >= HOJE; }), desc = s.aulas.filter(function (a) { return !a.cobre; });
@@ -1635,19 +1699,21 @@ var P = (function () {
     var nf = B.A.filter(function (a) { return a.faltas >= LIM_FALTAS; }).length; if (nf) L.push(["al", "alunos", P.plural(nf, "aluno com faltas acima de 30% do permitido", "alunos com faltas acima de 30% do permitido"), "Conversar com a família e avaliar a comunicação ao Conselho Tutelar.", "#/alunos?f=faltas"]);
     var ct = s.ocorrencias.filter(function (o) { return (o.tipo == "Violência" || o.tipo == "Automutilação ou risco à vida") && !o.ct; }).length; if (ct) L.push(["pe", "ocorrencias", P.plural(ct, "ocorrência para avaliar comunicação ao Conselho Tutelar", "ocorrências para avaliar comunicação ao Conselho Tutelar"), "Violência ou automutilação.", "#/ocorrencias"]);
     if (P.U.primeirosSocorros) P.U.primeirosSocorros().forEach(function (p) { if (p.ok < p.meta) L.push(["al", "funcionarios", "Primeiros socorros no turno da " + p.tu.toLowerCase() + ": " + p.ok + " de " + p.tot, "A Lei SP 15.661/2015 pede um terço por turno.", "#/funcionarios/documentos"]); });
+    if (U.alertasMetas) U.alertasMetas().forEach(function (x) { L.push(x); });
     if (!L.length) return '<li><div class="t">Tudo em dia.</div></li>';
     return L.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic(x[1]) + '</span><div><a class="t" href="' + x[4] + '" style="text-decoration:none;color:inherit">' + x[2] + '</a><div class="d">' + x[3] + "</div></div></li>"; }).join("");
   }
-  function feed(n, filtro) {
+  function feed(n, filtro, excluir) {
+    var ex = excluir && P.perfil == "direcao";
     var s = S(), L = [];
-    s.atrasos.forEach(function (x) { var a = P.aluno(x.aluno); L.push({ h: x.hora, k: "atraso", c: "al", i: "relogio", t: "Atraso: " + a.nome, d: nomeT(a.turma) + " · " + x.motivo + " · " + x.trouxe }); });
+    s.atrasos.forEach(function (x) { var a = P.aluno(x.aluno); L.push({ id: x.id, col: "atrasos", h: x.hora, k: "atraso", c: "al", i: "relogio", t: "Atraso: " + a.nome, d: nomeT(a.turma) + " · " + x.motivo + " · " + x.trouxe }); });
     s.saidas.forEach(function (x) { var a = P.aluno(x.aluno); L.push(x.autorizado ? { h: x.hora, k: "saida", c: "ok", i: "saida", t: "Saída antecipada: " + a.nome, d: "Com " + x.quem + " (" + x.par.toLowerCase() + "), documento conferido · " + x.motivo } : { h: x.hora, k: "alerta", c: "pe", i: "alerta", t: "Saída não liberada: " + a.nome, d: (x.quem || "Pessoa") + " não está entre os autorizados. Coordenação avisada." }); });
-    s.visitantes.forEach(function (x) { L.push({ h: x.entrada, k: "visitante", c: "", i: "visitante", t: "Visitante: " + x.nome, d: x.motivo + " · recebe: " + x.recebe + (x.saida ? " · saiu às " + x.saida : " · ainda na escola") }); });
+    s.visitantes.forEach(function (x) { L.push({ id: x.id, col: "visitantes", h: x.entrada, k: "visitante", c: "", i: "visitante", t: "Visitante: " + x.nome, d: x.motivo + " · recebe: " + x.recebe + (x.saida ? " · saiu às " + x.saida : " · ainda na escola") }); });
     s.ocorrencias.filter(function (o) { return o.data == HOJE; }).forEach(function (o) { L.push({ h: o.hora, k: "ocorrencia", c: "al", i: "ocorrencias", t: "Ocorrência " + o.id + ": " + o.tipo, d: o.alunos.map(function (id) { return P.aluno(id).nome; }).join(", ") }); });
     if (filtro && filtro != "tudo") L = L.filter(function (x) { return x.k == filtro; });
     L.sort(function (a, b) { return a.h < b.h ? 1 : -1; });
     if (!L.length) return '<li><div class="d">Nenhum registro ainda.</div></li>';
-    return L.slice(0, n || 999).map(function (x) { return '<li><span class="h">' + x.h + '</span><span class="ic ' + x.c + '">' + ic(x.i) + '</span><div><div class="t">' + esc(x.t) + '</div><div class="d">' + esc(x.d) + "</div></div></li>"; }).join("");
+    return L.slice(0, n || 999).map(function (x) { return '<li><span class="h">' + x.h + '</span><span class="ic ' + x.c + '">' + ic(x.i) + '</span><div><div class="t">' + esc(x.t) + '</div><div class="d">' + esc(x.d) + "</div></div>" + (ex && x.col ? '<button class="bt dc fim" type="button" data-acao="excluirAbrir" data-col="' + x.col + '" data-id="' + x.id + '">Excluir</button>' : "") + "</li>"; }).join("");
   }
   P.U.feed = feed;
 
@@ -1807,6 +1873,7 @@ var P = (function () {
         (V.visita == l.id ? '<form class="form" data-form="marcarVisita" data-id="' + l.id + '" style="margin-top:12px"><div class="linha2"><div class="campo"><label for="v-d">Dia</label><input type="date" id="v-d" name="dia" value="' + DADOS.addUteis(HOJE, 1) + '" min="' + HOJE + '"></div><div class="campo"><label for="v-h">Hora</label><input type="time" id="v-h" name="hora" value="09:00"></div></div><button class="bt ok" type="submit">Confirmar visita</button></form>' : "") +
         '<p class="msg-r" style="margin-top:14px">Mensagem pronta</p><div class="msg">' + esc(msgLead(l)) + "</div></div>";
     } else g += so();
+    if (P.perfil == "direcao") g += '<div class="g-b"><button class="bt dc" type="button" data-acao="excluirAbrir" data-col="leads" data-id="' + l.id + '">Excluir este interessado</button><p class="nota" style="margin-top:6px">Só para cadastro de teste ou lançado por engano. Vai para a lixeira por 30 dias.</p></div>';
     g += '<div class="g-b"><h3>Histórico</h3><ul class="lista">' + l.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.etapa) + '</div><div class="d">' + fdc(x.em) + (x.hora ? " às " + x.hora : "") + " · " + esc(x.por) + "</div></div></li>"; }).join("") + "</ul></div></div></aside>";
     P.aoRender(function () { document.documentElement.classList.add("gaveta-on"); var x = document.querySelector(".g-x"); if (x) x.focus({ preventScroll: true }); });
     return telaFunil(g);
@@ -1884,6 +1951,7 @@ var P = (function () {
   T.alunos = function (r) {
     if (r.seg[0] == "turmas") return r.seg[1] && P.turma(r.seg[1]) ? telaTurma(P.turma(r.seg[1])) : telaTurmas();
     if (r.seg[0] == "busca-ativa") return telaBusca();
+    if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarAluno) return T.desativarAluno(P.aluno(r.seg[0]));
     if (r.seg[0] && P.aluno(r.seg[0])) return ficha(P.aluno(r.seg[0]));
     V.alN = V.alN || 40;
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
@@ -1893,9 +1961,11 @@ var P = (function () {
       abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa"]], "alunos") +
       '<div class="busca"><label class="sr" for="al-q">Buscar aluno</label>' + ic("busca") + '<input type="search" id="al-q" placeholder="Buscar pelo nome do aluno ou do responsável" data-digita="alBusca" value="' + esc(V.alQ || "") + '" autocomplete="off"></div>' +
       '<div class="linha2"><div class="campo"><label for="al-seg">Segmento</label>' + sel("seg", segs, V.alSeg || "", "al-seg", ' data-muda="alSeg"') + '</div><div class="campo"><label for="al-tu">Turma</label>' + sel("tu", tur, V.alTu || "", "al-tu", ' data-muda="alTu"') + "</div></div>" +
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px"><input type="checkbox" data-muda="alInat"' + (V.alInat ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Ver só os alunos inativos (transferidos, desistentes e concluintes)</label>' +
       '<label style="display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px"><input type="checkbox" data-muda="alFaltas"' + (V.alFaltas ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Só alunos com faltas acima de 30% do permitido</label>' +
       '<section class="cx tbx" id="al-lista">' + listaAlunos() + "</section>";
   };
+  A.alInat = function (c) { V.alInat = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
   A.alFaltas = function (c) { V.alFaltas = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
   function alertasAluno(a) {
     var x = [];
@@ -1907,7 +1977,7 @@ var P = (function () {
   }
   function listaAlunos() {
     var q = norm(V.alQ);
-    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
+    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) : P.ativo(a)) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
     var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
     return '<p class="nota" style="margin-bottom:8px">' + P.plural(L.length, "aluno encontrado", "alunos encontrados") + "</p>" + tabela([{ t: "Aluno", c: "prim" }, { t: "Turma" }, { t: "Responsável" }, { t: "Atenção" }], rows, "Nenhum aluno encontrado.") + (L.length > V.alN ? '<p style="margin-top:12px"><button class="bt ln" type="button" data-acao="alMais">Mostrar mais (' + (L.length - V.alN) + " restantes)</button></p>" : "");
   }
@@ -1921,7 +1991,7 @@ var P = (function () {
       '<section class="cx tbx">' + tabela([{ t: "Turma", c: "prim" }, { t: "Segmento" }, { t: "Professor(a) responsável" }, { t: "Alunos", c: "num" }], rows) + "</section>";
   }
   function telaTurma(t) {
-    var L = B.A.filter(function (a) { return a.turma == t.id; }), n = L.length;
+    var L = B.A.filter(function (a) { return a.turma == t.id && P.ativo(a); }), n = L.length;
     return '<a class="lk" href="#/alunos/turmas">Voltar para as turmas</a>' + ph(B.SEG[t.seg], esc(t.nome), "Professor(a) responsável: " + esc(P.func(t.prof).nome) + " · " + n + " de " + t.cap + " vagas ocupadas · " + esc(t.sala)) +
       '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Idade" }, { t: "Responsável" }, { t: "Atenção" }], L.map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), P.idade(a.nasc) + " anos", esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; })) + "</section>";
   }
@@ -1954,6 +2024,7 @@ var P = (function () {
     var ocAb = s.ocorrencias.filter(function (o) { return o.alunos.indexOf(a.id) > -1 && o.status != "Encerrada"; }).length;
     var h = '<a class="lk" href="#/alunos">Voltar para a lista</a>';
     h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
+    if (T.alunoStatus) h += T.alunoStatus(a);
     h += '<div class="kpis"><div class="kpi ' + (a.faltas >= LIM_FALTAS ? "pe" : "ok") + '"><span class="v">' + String(Math.round((100 - a.faltas) * 10) / 10).replace(".", ",") + '%</span><span class="r">Frequência</span><small>' + String(a.faltas).replace(".", ",") + '% de faltas no ano</small></div><div class="kpi ' + ((s.atrasosMes[a.id] || 0) >= 3 ? "al" : "") + '"><span class="v">' + (s.atrasosMes[a.id] || 0) + '</span><span class="r">Atrasos no mês</span><small>registrados pela portaria</small></div><div class="kpi ' + (ocAb ? "al" : "") + '"><span class="v">' + ocAb + '</span><span class="r">Ocorrências abertas</span><small>coordenação</small></div><div class="kpi"><span class="v" style="font-size:30px">Em dia</span><span class="r">Financeiro</span><small>na educbank (exemplo)</small></div></div>';
     h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"], ["financeiro", "Financeiro"]].map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {
@@ -2039,7 +2110,7 @@ var P = (function () {
   function radio(f, n) { var e = f.querySelector("[name='" + n + "']:checked"); return e ? e.value : ""; }
 
   // ================= PORTARIA (celular primeiro) =================
-  function buscar(q, n) { q = norm(q).trim(); if (q.length < 2) return []; return B.A.filter(function (a) { return norm(a.nome + " " + nomeT(a.turma)).indexOf(q) > -1; }).slice(0, n || 8); }
+  function buscar(q, n) { q = norm(q).trim(); if (q.length < 2) return []; return B.A.filter(function (a) { return P.ativo(a) && norm(a.nome + " " + nomeT(a.turma)).indexOf(q) > -1; }).slice(0, n || 8); }
   function resultados(q, modo) {
     var L = buscar(q), pode = P.total("portaria");
     if (norm(q).trim().length < 2) return "";
@@ -2232,7 +2303,7 @@ var P = (function () {
     var alertas = s.saidas.filter(function (x) { return !x.autorizado; }).length;
     return '<a class="lk" href="#/portaria">Voltar para a portaria</a>' + ph("Portaria · " + P.fdl(HOJE), "Registros de hoje", "Tudo o que a portaria registrou hoje, do mais recente para o mais antigo.") +
       filtros([["tudo", "Tudo"], ["atraso", "Atrasos", s.atrasos.length], ["saida", "Saídas", s.saidas.filter(function (x) { return x.autorizado; }).length], ["visitante", "Visitantes", s.visitantes.length], ["alerta", "Alertas", alertas]], V.hojeF, "hojeFiltro", "Tipo de registro") +
-      '<section class="cx"><ul class="lista">' + U.feed(0, V.hojeF) + "</ul></section>";
+      '<section class="cx"><ul class="lista">' + U.feed(0, V.hojeF, true) + "</ul></section>";
   }
   A.hojeFiltro = function (b) { V.hojeF = b.dataset.v; P.rerender(true); };
 
@@ -2279,6 +2350,7 @@ var P = (function () {
     h += '<div class="fluxo" aria-label="Situação">' + FLUXO.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '"' + (k == i ? ' aria-current="step"' : "") + ">" + e + "</span>"; }).join("") + "</div>";
     if (V.ocNova == o.id) h += '<div class="alerta ok"><h3>Ocorrência registrada</h3><p>A coordenação acompanha a partir daqui. A família recebe no Portal do Aluno e da Família (pai e mãe, cada um com o seu login).</p>' + U.ponte({ tipo: "ocorrencia", id: o.id, alunoId: o.alunos[0], alunos: o.alunos, data: o.data, hora: o.hora, categoria: o.tipo, relato: o.relato.slice(0, 280), providencia: o.prov.slice(0, 200), quemRegistrou: P.perfil == "professor" ? P.PERFIS.professor.papel : P.PERFIS[P.perfil].nome }) + "</div>";
     h += alertaCT(o);
+    if (P.perfil == "direcao") h += '<p><button class="bt dc" type="button" data-acao="excluirAbrir" data-col="ocorrencias" data-id="' + o.id + '">Excluir (lançada por engano)</button></p>';
     h += '<div class="grade g2"><section class="cx"><h2>Registro</h2><dl class="dl"><div><dt>Aluno(s)</dt><dd>' + o.alunos.map(function (id) { var x = P.aluno(id); return '<a href="#/alunos/' + id + '" style="color:var(--marinho);font-weight:700">' + esc(x.nome) + "</a> · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Acompanha</dt><dd>" + esc(o.resp || o.por) + "</dd></div><div><dt>Gravidade</dt><dd>" + esc(o.grav) + "</dd></div><div><dt>Relato</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>Providência</dt><dd>" + esc(o.prov) + "</dd></div>" + (o.medida && o.medida != "Nenhuma por enquanto" ? "<div><dt>Medida</dt><dd>" + esc(o.medida) + (o.imped ? ". Impedido de frequentar até " + fdc(DADOS.addDias(o.imped, -1)) + ", liberação em " + fdc(o.imped) : "") + "</dd></div>" : "") + "<div><dt>Anexos</dt><dd>" + (o.anexos ? esc(o.anexos) : "Nenhum") + "</dd></div><div><dt>Ciência da família</dt><dd>" + (o.ciencia ? "Ciente em " + fdc(o.ciencia.em) + " · " + esc(o.ciencia.por) : o.status == "Família comunicada" ? "Aguardando a confirmação no portal da família" : "A família ainda não foi comunicada") + "</dd></div></dl></section>";
     h += '<section class="cx"><h2>Andamento</h2>' + (pode && i < 3 ? '<div class="acoes" style="margin-bottom:14px">' + FLUXO.slice(i + 1).map(function (e) { return '<button class="bt ' + (e == "Encerrada" ? "dc" : "") + '" type="button" data-acao="ocMover" data-id="' + o.id + '" data-v="' + e + '">' + (e == "Família comunicada" ? "Comunicar a família" : e == "Encerrada" ? "Encerrar" : "Passar para " + e.toLowerCase()) + "</button>"; }).join("") + "</div>" : pode ? "" : so()) +
       '<ul class="lista">' + o.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.st) + '</div><div class="d">' + fdc(x.em) + (x.por ? " · " + esc(x.por) : "") + "</div></div></li>"; }).join("") + "</ul></section></div>";
@@ -2481,6 +2553,7 @@ var P = (function () {
     if (sub == "substituicoes") return telaSub();
     if (sub == "documentos") return telaDocs();
     if (sub == "escala") return telaEscala();
+    if (sub && P.func(sub) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarFunc) return T.desativarFunc(P.func(sub));
     if (sub && P.func(sub)) return telaFunc(P.func(sub));
     var q = norm(V.fQ), L = B.F.filter(function (f) { return (!V.fS || f.setor == V.fS) && (!q || norm(f.nome + " " + f.cargo).indexOf(q) > -1); });
     var setores = [["", "Todos os setores"]].concat(["Direção", "Coordenação", "Secretaria", "Pedagógico", "Portaria", "Apoio", "Cozinha"]);
@@ -2494,7 +2567,7 @@ var P = (function () {
   A.fSetor = function (c) { V.fS = c.value; P.rerender(true); };
   function telaFunc(f) {
     var aus = S().ausencias.filter(function (a) { return a.func == f.id; });
-    return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + '<section class="cx"><div class="ficha-top">' + av(f.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">' + esc(f.setor) + "</span><h1>" + esc(f.nome) + '</h1><p class="sub">' + esc(f.cargo) + " · " + esc(f.turno) + " · na escola desde " + f.desde + "</p></div></div></section>" +
+    return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + '<section class="cx"><div class="ficha-top">' + av(f.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">' + esc(f.setor) + "</span><h1>" + esc(f.nome) + '</h1><p class="sub">' + esc(f.cargo) + " · " + esc(f.turno) + " · na escola desde " + f.desde + "</p></div></div></section>" + (T.funcStatus ? T.funcStatus(f) : "") +
       '<div class="grade g2"><section class="cx"><h2>Contato e turno</h2><dl class="dl"><div><dt>Telefone</dt><dd>' + esc(f.tel) + "</dd></div><div><dt>Turno</dt><dd>" + esc(f.turno) + "</dd></div><div><dt>Vínculo</dt><dd>" + esc(f.vinculo) + "</dd></div><div><dt>Carga horária</dt><dd>" + esc(f.carga) + "</dd></div><div><dt>Cargo e setor</dt><dd>" + esc(f.cargo) + " · " + esc(f.setor) + "</dd></div>" + (f.disc ? "<div><dt>Disciplina</dt><dd>" + esc(f.disc) + "</dd></div>" : "") + "</dl></section>" +
       '<section class="cx"><h2>Documentos com validade</h2><ul class="lista">' + f.docs.map(function (d) { var x = P.difDias(d.val); return '<li><span class="ic ' + (x < 0 ? "pe" : x <= 30 ? "al" : "ok") + '">' + ic(x < 0 ? "alerta" : "check") + '</span><div><div class="t">' + esc(d.nome) + '</div><div class="d">' + (x < 0 ? "Venceu em " : "Vale até ") + fdc(d.val) + "</div></div></li>"; }).join("") + (f.docs.some(function (d) { return /socorros/.test(d.nome); }) ? "" : '<li><span class="ic al">' + ic("alerta") + '</span><div><div class="t">Primeiros socorros (Lei Lucas)</div><div class="d">Ainda sem o curso</div></div></li>') + "</ul></section></div>" +
       acessoPortal(f) +
@@ -2692,7 +2765,7 @@ var P = (function () {
       (temp ? "" : '<section class="cx"><h2>Horário de hoje</h2><ul class="lista">' + [["07:00", "1ª aula", L[0]], ["07:50", "2ª aula", L[1]], ["08:40", "3ª aula", L[2]], ["09:30", "Intervalo", null], ["09:50", "4ª aula", L[3]], ["10:40", "5ª aula", "Planejamento (hora-atividade)"], ["11:30", "6ª aula", L[0]]].map(function (x) { return '<li><span class="h">' + x[0] + '</span><div><div class="t">' + x[1] + '</div><div class="d">' + (x[2] && x[2].nome ? esc(x[2].nome) + " · Língua Portuguesa · " + esc(x[2].sala) : esc(x[2] || "Pátio")) + "</div></div></li>"; }).join("") + "</ul></section>");
   };
   function telaChamada(t) {
-    var s = S(), ch = s.chamadas[t.id + HOJE], L = B.A.filter(function (a) { return a.turma == t.id; });
+    var s = S(), ch = s.chamadas[t.id + HOJE], L = B.A.filter(function (a) { return a.turma == t.id && P.ativo(a); });
     var falta = ch ? ch.faltas : [];
     return '<a class="lk" href="#/professor">Voltar para as turmas</a>' + ph("Professor · chamada simulada", esc(t.nome), "Toque em quem faltou. Na prévia, a chamada fica só no portal: o diário oficial continua onde a escola lança hoje.") +
       filtros(minhasTurmas().map(function (x) { return [x.id, x.serie]; }), t.id, "chTurma", "Turma") +
@@ -2714,10 +2787,12 @@ var P = (function () {
   T.config = function (r) {
     var sub = r.seg[0] || "";
     if (sub == "contas" && r.seg[1] && r.seg[2] == "encerrar") return T.cfgEncerrar(P.contaPor(r.seg[1]));
-    var ab = abas([["config", "Perfis e permissões"], ["config/contas", "Contas e acessos"], ["config/regras-acesso", "Regras de acesso"], ["config/regras", "Regras do regimento"], ["config/acessos", "Registro de acessos"], ["config/dados", "Dados e LGPD"]], "config" + (sub ? "/" + sub : ""));
+    var ab = abas([["config", "Perfis e permissões"], ["config/contas", "Contas e acessos"], ["config/regras-acesso", "Regras de acesso"], ["config/regras", "Regras do regimento"], ["config/valores", "Valores"], ["config/acessos", "Registro de acessos"], ["config/lixeira", "Lixeira", (S().lixeira || []).length || null], ["config/dados", "Dados e LGPD"]], "config" + (sub ? "/" + sub : ""));
     var h = ph("Direção", "Configurações e LGPD", "Quem vê o quê, quem entra de onde, as regras da escola, quem acessou e onde ficam os dados.") + ab;
     if (sub == "contas") return h + T.cfgContas();
     if (sub == "regras-acesso") return h + T.cfgRegrasAcesso();
+    if (sub == "valores") return h + T.cfgValores();
+    if (sub == "lixeira") return h + T.cfgLixeira();
     if (sub == "regras") return h + telaRegras();
     if (sub == "acessos") return h + telaAcessos();
     if (sub == "dados") return h + telaDados();
@@ -2946,15 +3021,16 @@ var P = (function () {
     portaria: [["Registrar atraso", "#/portaria/atraso", "relogio", "atrasado chegou tarde"], ["Saída antecipada", "#/portaria/saida", "saida", "buscar sair cedo autorizado"], ["Registrar visitante", "#/portaria/visitantes", "visitante", "visita entrada fornecedor"]],
     coordenacao: [["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying violência"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Guardar celular", "#/ocorrencias/celular", "lista", "celular guarda"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Procurar quem está faltando", "#/alunos/busca-ativa", "busca", "faltas busca ativa"]],
     secretaria: [["Novo pedido", "#/pedidos/novo", "pedidos", "declaração histórico transferência requerimento boleto"], ["Nova família interessada", "#/matriculas/novo", "matriculas", "matrícula visita interessado"], ["Aprovar autorizados", "#/pedidos?f=autorizados", "alunos", "autorizado buscar"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"]],
-    direcao: [["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Registrar ausência de funcionário", "#/funcionarios/ausencias", "funcionarios", "atestado falta desligamento demissão"], ["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying"], ["Encerrar o acesso de alguém", "#/config/contas", "config", "demissão desligar senha conta acesso"]]
+    direcao: [["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Registrar ausência de funcionário", "#/funcionarios/ausencias", "funcionarios", "atestado falta desligamento demissão"], ["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying"], ["Encerrar o acesso de alguém", "#/config/contas", "config", "demissão desligar senha conta acesso"], ["Importar planilha", "#/implantacao/importar", "pedidos", "importar planilha csv excel implantação alunos funcionários"], ["Ver resultados e metas", "#/resultados", "painel", "receita meta matrícula site visitas financeiro"]]
   };
   function abrir(el) { fecharCamadas(true); el.hidden = false; document.getElementById("veu2").hidden = false; document.documentElement.classList.add("camada-on"); }
   function fecharCamadas(silencio) {
-    ["acoes", "busca-g", "demo", "veu2"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = true; });
+    ["acoes", "busca-g", "demo", "dlg", "veu2"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = true; });
     document.documentElement.classList.remove("camada-on");
     if (!silencio && ultimoFoco && document.body.contains(ultimoFoco)) ultimoFoco.focus({ preventScroll: true });
   }
   var ultimoFoco = null;
+  U.abrirCamada = function (el) { ultimoFoco = document.activeElement; abrir(el); }; U.fecharCamadas = fecharCamadas;
   A.fecharCamadas = function () { fecharCamadas(); };
   A.abrirAcoes = function (b) {
     if (!P.perfil) return;
@@ -2981,7 +3057,7 @@ var P = (function () {
     if (acs.length) h += '<p class="bg-g">' + (n ? "Ações" : "Sugestões para você") + '</p><ul class="acoes-l">' + acs.slice(0, 6).map(function (x) { return '<li><a href="' + x[1] + '" data-acao="irAcao" data-h="' + x[1] + '">' + ic(x[2]) + "<span>" + esc(x[0]) + "</span>" + ic("seta") + "</a></li>"; }).join("") + "</ul>";
     if (n.length >= 2) {
       var turmasProf = pf == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null;
-      var al = pf == "direcao" || pf == "secretaria" || pf == "coordenacao" || pf == "portaria" || pf == "professor" ? B.A.filter(function (a) { return (!turmasProf || turmasProf.indexOf(a.turma) > -1) && norm(a.nome).indexOf(n) > -1; }).slice(0, 6) : [];
+      var al = pf == "direcao" || pf == "secretaria" || pf == "coordenacao" || pf == "portaria" || pf == "professor" ? B.A.filter(function (a) { return P.ativo(a) && (!turmasProf || turmasProf.indexOf(a.turma) > -1) && norm(a.nome).indexOf(n) > -1; }).slice(0, 6) : [];
       if (al.length) h += '<p class="bg-g">Alunos</p><ul class="acoes-l">' + al.map(function (a) {
         var dest = pf == "portaria" ? [["Atraso", "#/portaria/atraso/" + a.id], ["Saída", "#/portaria/saida/" + a.id]] : pf == "professor" ? [["Registrar ocorrência", "#/ocorrencias/nova?aluno=" + a.id]] : [["Ficha", "#/alunos/" + a.id]];
         return '<li class="bg-al">' + av(a.nome) + '<span class="bg-n"><b>' + esc(a.nome) + "</b><small>" + esc(U.nomeT(a.turma)) + '</small></span><span class="bg-b">' + dest.map(function (d) { return '<a class="bt dc" href="' + d[1] + '" data-acao="irAcao" data-h="' + d[1] + '">' + d[0] + "</a>"; }).join("") + "</span></li>";
@@ -3038,6 +3114,410 @@ var P = (function () {
     var L = U.precisaHoje();
     return '<section class="cx hoje"><h2>Precisa de você hoje</h2>' + (L.length ? '<ul class="lista">' + L.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic(x[1]) + '</span><div><a class="t" href="' + x[4] + '" style="text-decoration:none;color:inherit">' + esc(x[2]) + '</a><div class="d">' + esc(x[3]) + "</div></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nada pendente agora.</p>') + "</section>";
   };
+})();
+
+// Portal Dom Bosco | Equipe: implantação e importação de planilhas (só a direção).
+// Mostra que, fechado o contrato, a escola começa a usar: checklist por etapa e importação conferida linha a linha.
+// Os modelos CSV ficam em site/modelos/ (servidos pelo site) e entram aqui pelo build.py (MODELOS_CSV).
+(function () {
+  "use strict";
+  var T = P.TELAS, A = P.ACOES, F = P.FORMS, B = P.B, HOJE = P.HOJE, V = P.V, U = P.U;
+  var ic = P.ic, esc = P.esc, st = P.st, fd = P.fd, fdc = P.fdc;
+  function S() { return P.S; }
+  var TIPOS = {
+    funcionarios: { nome: "Funcionários", arq: "funcionarios.csv", desc: "Cria as contas da equipe e prepara os convites de acesso.", passo: "funcionarios" },
+    turmas: { nome: "Turmas", arq: "turmas.csv", desc: "Turmas, períodos, capacidade e professor responsável.", passo: "turmas" },
+    alunos: { nome: "Alunos e responsáveis", arq: "alunos-responsaveis.csv", desc: "Um aluno por linha, com até dois responsáveis.", passo: "alunos" },
+    autorizados: { nome: "Autorizados de busca", arq: "autorizados.csv", desc: "Quem pode buscar cada aluno, além dos responsáveis.", passo: "autorizados" }
+  };
+  var ORDEM = ["funcionarios", "turmas", "alunos", "autorizados"];
+  var OBRIG = {
+    funcionarios: ["nome_completo", "cpf", "celular", "cargo", "setor", "turno"],
+    turmas: ["codigo", "serie", "segmento", "periodo", "capacidade"],
+    alunos: ["aluno_nome", "aluno_nascimento", "matricula", "turma_codigo", "resp1_nome", "resp1_parentesco", "resp1_cpf", "resp1_financeiro", "pode_sair_sozinho", "autoriza_imagem"],
+    autorizados: ["aluno_matricula", "nome", "parentesco", "documento"]
+  };
+  function norm(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[·]/g, " ").replace(/\s+/g, " ").trim(); }
+  var TURMAS = {}; B.T.forEach(function (t) { TURMAS[norm(t.nome)] = t; });
+  var MATS = {}; B.A.forEach(function (a) { MATS[a.mat] = a; });
+  function cpfOk(c) {
+    c = String(c).replace(/\D/g, ""); if (c.length != 11 || /^(\d)\1+$/.test(c)) return false;
+    var s = 0, i; for (i = 0; i < 9; i++) s += +c[i] * (10 - i); var d1 = (s * 10) % 11 % 10;
+    s = 0; for (i = 0; i < 10; i++) s += +c[i] * (11 - i); var d2 = (s * 10) % 11 % 10;
+    return d1 == +c[9] && d2 == +c[10];
+  }
+  function dataISO(s) { s = String(s || "").trim(); var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/) || s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (!m) return ""; return m[1].length == 4 ? m[1] + "-" + m[2] + "-" + m[3] : m[3] + "-" + m[2] + "-" + m[1]; }
+  function lerCSV(txt) {
+    var L = String(txt || "").replace(/^﻿/, "").split(/\r?\n/).filter(function (l) { return l.trim(); });
+    if (!L.length) return { cab: [], rows: [] };
+    var sep = L[0].indexOf(";") > -1 ? ";" : ",", cab = L[0].split(sep).map(function (x) { return x.trim(); });
+    return { cab: cab, rows: L.slice(1).map(function (l, i) { var v = l.split(sep), o = { _n: i + 2 }; cab.forEach(function (c, k) { o[c] = (v[k] || "").trim(); }); return o; }) };
+  }
+  function validar(tipo, rows) {
+    var vistos = {};
+    rows.forEach(function (r) {
+      var e = [];
+      OBRIG[tipo].forEach(function (c) { if (!r[c]) e.push([c, "campo obrigatório vazio"]); });
+      if (tipo == "alunos") {
+        if (r.resp1_nome && !r.resp1_celular) e.push(["resp1_celular", "responsável sem telefone: sem celular, ele não recebe o código de acesso nem os avisos"]);
+        ["aluno_cpf", "resp1_cpf", "resp2_cpf"].forEach(function (c) { if (r[c] && !cpfOk(r[c])) e.push([c, "CPF inválido: os dígitos verificadores não conferem"]); });
+        if (r.turma_codigo && !TURMAS[norm(r.turma_codigo)]) e.push(["turma_codigo", 'a turma "' + r.turma_codigo + '" não existe nas turmas da escola']);
+        if (r.aluno_nascimento && !dataISO(r.aluno_nascimento)) e.push(["aluno_nascimento", "data inválida: use AAAA-MM-DD ou DD/MM/AAAA"]);
+        var k = norm(r.aluno_nome) + "|" + dataISO(r.aluno_nascimento);
+        if (r.aluno_nome && !r._ign) { if (vistos[k]) e.push(["aluno_nome", "aluno duplicado: mesmo nome e nascimento da linha " + vistos[k]]); else vistos[k] = r._n; }
+      }
+      if (tipo == "funcionarios") {
+        if (r.cpf && !cpfOk(r.cpf)) e.push(["cpf", "CPF inválido: os dígitos verificadores não conferem"]);
+        if (r.setor && ["Direção", "Secretaria", "Coordenação", "Pedagógico", "Portaria", "Apoio", "Cozinha"].indexOf(r.setor) < 0) e.push(["setor", "setor fora da lista (Direção, Secretaria, Coordenação, Pedagógico, Portaria, Apoio, Cozinha)"]);
+        if (r.papel_no_portal && ["direcao", "secretaria", "coordenacao", "portaria", "professor"].indexOf(r.papel_no_portal) < 0) e.push(["papel_no_portal", "papel inválido: use direcao, secretaria, coordenacao, portaria ou professor"]);
+        if (r.papel_no_portal && !r.email_institucional) e.push(["email_institucional", "quem tem acesso ao portal precisa de e-mail para receber o convite"]);
+      }
+      if (tipo == "turmas") {
+        if (r.periodo && ["Manhã", "Tarde", "Integral"].indexOf(r.periodo) < 0) e.push(["periodo", "período inválido: Manhã, Tarde ou Integral"]);
+        if (r.capacidade && !/^\d+$/.test(r.capacidade)) e.push(["capacidade", "capacidade precisa ser um número"]);
+        if (r.professor_responsavel_cpf && !cpfOk(r.professor_responsavel_cpf)) e.push(["professor_responsavel_cpf", "CPF inválido: os dígitos verificadores não conferem"]);
+      }
+      if (tipo == "autorizados" && r.aluno_matricula && !MATS[r.aluno_matricula]) e.push(["aluno_matricula", "matrícula não encontrada entre os alunos da escola"]);
+      r._err = e;
+    });
+    return rows;
+  }
+  function principal(tipo, r) { return tipo == "funcionarios" ? r.nome_completo : tipo == "turmas" ? r.codigo : tipo == "alunos" ? r.aluno_nome + (r.turma_codigo ? " · " + r.turma_codigo : "") : r.nome + (r.aluno_matricula ? " · matrícula " + r.aluno_matricula : ""); }
+  function abasImp(at) { return U.abas([["implantacao", "Checklist"], ["implantacao/importar", "Importar planilha"], ["implantacao/modelos", "Modelos"]], at); }
+  var topo = function () { return U.ph("Direção · implantação", "Implantação e importação", "Fechou o contrato, a escola já começa a usar: o que falta, quem cuida e a importação das planilhas que a escola já tem."); };
+
+  T.implantacao = function (r) {
+    var sub = r.seg[0];
+    if (sub == "importar") return topo() + abasImp("implantacao/importar") + telaImportar(r);
+    if (sub == "modelos") return topo() + abasImp("implantacao/modelos") + telaModelos();
+    return topo() + abasImp("implantacao") + telaChecklist();
+  };
+
+  // ---------- checklist ----------
+  function telaChecklist() {
+    var L = S().implantacao, feitos = L.filter(function (x) { return x.st == "Feito"; }).length;
+    var h = '<section class="cx"><div class="cx-h"><h2>Andamento</h2><span class="muted" style="font-weight:700">' + feitos + " de " + L.length + " etapas</span></div>" + U.bar("Implantação", feitos, L.length, Math.round(feitos / L.length * 100) + "%") +
+      '<p class="nota" style="margin-top:10px">Só a direção vê esta área. Na versão real, a direção pode liberar a importação para a secretaria.</p></section>';
+    h += '<ol class="impl-l">' + L.map(function (x, i) {
+      var cls = x.st == "Feito" ? "ok" : x.st == "Em andamento" ? "al" : "";
+      var acao = "";
+      if (x.id == "acessos") acao = '<button class="bt dc" type="button" data-acao="impConvites" data-v="equipe">Enviar os convites de acesso</button>';
+      if (x.id == "familias") acao = '<button class="bt dc" type="button" data-acao="impConvites" data-v="familias">Enviar os convites às famílias</button>';
+      if (x.imp) acao = '<a class="bt dc" href="#/implantacao/importar?tipo=' + ORDEM.filter(function (k) { return TIPOS[k].arq == x.imp; })[0] + '">Importar ' + esc(x.imp) + "</a>";
+      if (x.link) acao = '<a class="bt dc" href="' + x.link + '">Abrir</a>';
+      if (x.id == "inicio") acao = '<label class="sr" for="imp-ini">Data de início</label><input type="date" id="imp-ini" value="' + (x.data || "") + '" data-muda="impData" data-id="' + x.id + '" style="max-width:200px">';
+      return '<li class="impl-i"><span class="impl-n ' + cls + '">' + (x.st == "Feito" ? ic("check") : i + 1) + '</span><div class="impl-c"><b>' + esc(x.nome) + '</b><span class="nota">Responsável: ' + esc(x.resp) + (x.em ? " · feito em " + fd(x.em) : x.data && x.id != "inicio" ? " · marcado para " + fd(x.data) : "") + '</span></div><div class="impl-a">' + acao +
+        '<label class="sr" for="st-' + x.id + '">Situação de ' + esc(x.nome) + "</label>" + U.sel("st", ["A fazer", "Em andamento", "Feito"], x.st, "st-" + x.id, ' data-muda="impSt" data-id="' + x.id + '"') + "</div></li>";
+    }).join("") + "</ol>";
+    return h;
+  }
+  function passo(id) { return S().implantacao.filter(function (x) { return x.id == id; })[0]; }
+  A.impSt = function (c) { var x = passo(c.dataset.id); x.st = c.value; if (x.st == "Feito") x.em = HOJE; P.log("Atualizou a implantação: " + x.nome + " (" + x.st + ")"); P.salvar(); P.toast(x.nome + ": " + x.st.toLowerCase() + "."); P.rerender(true); };
+  A.impData = function (c) { var x = passo(c.dataset.id); x.data = c.value; P.salvar(); P.toast("Data de início: " + fdc(c.value) + "."); };
+  A.impConvites = function (b) {
+    var fam = b.dataset.v == "familias", n;
+    if (fam) { var R = {}; B.A.forEach(function (a) { a.resp.forEach(function (r) { R[r.nome] = 1; }); }); n = Object.keys(R).length; }
+    else n = P.contas().filter(P.contaAtiva).length;
+    var x = passo(fam ? "familias" : "acessos"); x.st = "Feito"; x.em = HOJE;
+    P.log(fam ? "Enviou os convites às famílias" : "Enviou os convites de acesso da equipe"); P.salvar();
+    P.toast(fam ? "Prévia: " + n + " responsáveis recebem o convite do Portal do Aluno e da Família no WhatsApp e no e-mail." : "Prévia: " + n + " convites de acesso enviados por e-mail, com o link para criar a senha.");
+    P.rerender(true);
+  };
+
+  // ---------- importar planilha (assistente em passos) ----------
+  function fluxo(n) { return '<div class="fluxo" aria-label="Passos">' + ["1. O que importar", "2. Enviar o arquivo", "3. Conferir", "4. Importar"].map(function (e, k) { return '<span class="' + (k + 1 < n ? "feito" : k + 1 == n ? "atual" : "") + '"' + (k + 1 == n ? ' aria-current="step"' : "") + ">" + e + "</span>"; }).join("") + "</div>"; }
+  function telaImportar(r) {
+    V.imp = V.imp || { passo: 1, tipo: "alunos" };
+    if (r.q.tipo && TIPOS[r.q.tipo]) { V.imp = { passo: 2, tipo: r.q.tipo }; history.replaceState(null, "", "#/implantacao/importar"); }
+    var g = V.imp, t = TIPOS[g.tipo], h = fluxo(g.passo);
+    if (g.passo == 1) {
+      h += '<form class="cx form" data-form="impTipo"><fieldset><legend>O que você quer importar?</legend><div class="aut">' + ORDEM.map(function (k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="tipo" value="' + k + '"' + (k == g.tipo ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:var(--marinho)"><div><b>' + esc(TIPOS[k].nome) + "</b><small>" + esc(TIPOS[k].desc) + '</small></div><a class="bt dc" href="modelos/' + TIPOS[k].arq + '" download>Baixar o modelo</a></label>'; }).join("") + '</div></fieldset><p class="nota">Ordem recomendada: funcionários, turmas, alunos e responsáveis, autorizados.</p><button class="bt gr" type="submit">Continuar</button></form>';
+    } else if (g.passo == 2) {
+      h += '<section class="cx form"><h2>' + esc(t.nome) + '</h2><p class="muted">' + esc(t.desc) + ' Use o modelo: as colunas precisam ter os mesmos nomes.</p><p><a class="bt ln" href="modelos/' + t.arq + '" download>' + ic("pedidos") + "Baixar o modelo " + esc(t.arq) + "</a></p>" +
+        '<div class="campo"><span class="rot">Enviar a planilha preenchida (CSV)</span><label class="bt gr arq-bt" for="imp-arq">' + ic("mais") + 'Escolher o arquivo</label><input type="file" id="imp-arq" accept=".csv,text/csv" class="sr" data-muda="impArquivo"><span class="aj">CSV separado por ponto e vírgula, como o Excel salva em português.</span></div>' +
+        '<p class="nota">Na prévia, também dá para testar com estes arquivos:</p><div class="acoes"><button class="bt dc" type="button" data-acao="impModelo">Usar o modelo (2 linhas certas)</button>' + (g.tipo == "alunos" ? '<button class="bt dc" type="button" data-acao="impExemplo">Usar o arquivo de exemplo da escola (com erros)</button>' : "") + '</div><p><button class="lk" type="button" data-acao="impPasso" data-v="1">Voltar</button></p></section>';
+    } else if (g.passo == 3) {
+      var rows = g.rows, ativos = rows.filter(function (x) { return !x._ign; }), comErro = ativos.filter(function (x) { return x._err.length; }).length;
+      h += '<section class="cx"><div class="cx-h"><h2>Conferir ' + esc(g.arq) + '</h2><span class="muted" style="font-weight:700">' + P.plural(rows.length, "linha", "linhas") + "</span></div>" +
+        '<p style="display:flex;flex-wrap:wrap;gap:8px">' + st(P.plural(ativos.length - comErro, "linha pronta", "linhas prontas"), "ok") + (comErro ? st(P.plural(comErro, "linha com problema", "linhas com problema"), "pe") : "") + (rows.length - ativos.length ? st(P.plural(rows.length - ativos.length, "linha ignorada", "linhas ignoradas"), "sem") : "") + "</p>" +
+        '<p class="nota" style="margin-top:8px">Nada foi gravado ainda. Corrija na tela ou ignore a linha; depois importe.</p></section>';
+      h += '<ul class="imp-rows">' + rows.map(function (x) {
+        var cls = x._ign ? "ign" : x._err.length ? "err" : "ok";
+        return '<li class="imp-r ' + cls + '"><div class="imp-h"><b>Linha ' + x._n + ": " + esc(principal(g.tipo, x)) + "</b>" + (x._ign ? st("Ignorada", "sem") : x._err.length ? st("Problema", "pe") : st("Pronta", "ok")) + "</div>" +
+          (x._err.length && !x._ign ? '<ul class="imp-e">' + x._err.map(function (e, k) { var id = "fx-" + x._n + "-" + k; return '<li><p><b>' + esc(e[0]) + "</b>: " + esc(e[1]) + '</p><div class="imp-fx"><label class="sr" for="' + id + '">Novo valor de ' + esc(e[0]) + '</label><input type="text" id="' + id + '" value="' + esc(x[e[0]] || "") + '"><button class="bt dc" type="button" data-acao="impCorrigir" data-n="' + x._n + '" data-c="' + esc(e[0]) + '" data-i="' + id + '">Corrigir</button></div></li>'; }).join("") + "</ul>" : "") +
+          (x._err.length || x._ign ? '<p><button class="lk" type="button" data-acao="impIgnorar" data-n="' + x._n + '">' + (x._ign ? "Voltar a incluir" : "Ignorar linha") + "</button></p>" : "") + "</li>";
+      }).join("") + "</ul>";
+      h += '<div class="acoes">' + (comErro ? '<button class="bt gr" type="button" disabled>Importar ' + P.plural(ativos.length, "linha", "linhas") + '</button><p class="nota" style="align-self:center">Corrija ou ignore as linhas com problema para importar.</p>' : '<button class="bt lj gr" type="button" data-acao="impImportar">Importar ' + P.plural(ativos.length, "linha", "linhas") + "</button>") + '<button class="bt dc gr" type="button" data-acao="impPasso" data-v="2">Enviar outro arquivo</button></div>';
+    } else {
+      var f = g.fim;
+      h += '<section class="cx"><div class="ficha-top">' + U.visto() + '<div><h2>Importação concluída</h2><p class="muted">' + esc(f.resumo) + '</p></div></div><p class="nota" style="margin-top:12px">Prévia: nada foi gravado na escola de verdade. Na versão real, os dados entram no portal e a importação fica registrada (quem importou, quando, quantas linhas e quais foram ignoradas).</p>' +
+        '<div class="acoes" style="margin-top:12px"><button class="bt" type="button" data-acao="impPasso" data-v="1">Importar outra planilha</button><a class="bt dc" href="#/implantacao">Voltar para o checklist</a></div></section>';
+    }
+    var hist = S().importacoes;
+    if (hist.length) h += '<section class="cx"><h2>Importações feitas</h2><ul class="lista">' + hist.map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.resumo) + '</div><div class="d">' + esc(x.arq) + " · " + fd(x.em) + " às " + esc(x.hora) + " · " + esc(x.por) + (x.ign ? " · " + P.plural(x.ign, "linha ignorada", "linhas ignoradas") : "") + "</div></div></li>"; }).join("") + "</ul></section>";
+    return h;
+  }
+  function carregar(texto, arq) {
+    var g = V.imp, d = lerCSV(texto), falta = OBRIG[g.tipo].filter(function (c) { return d.cab.indexOf(c) < 0; });
+    if (falta.length) { P.toast("A planilha não segue o modelo de " + TIPOS[g.tipo].nome.toLowerCase() + ": faltam as colunas " + falta.slice(0, 3).join(", ") + "."); return; }
+    if (!d.rows.length) { P.toast("A planilha está vazia."); return; }
+    g.rows = validar(g.tipo, d.rows); g.arq = arq; g.passo = 3;
+    P.log("Conferiu a planilha " + arq); P.salvar(); P.rerender(false);
+  }
+  F.impTipo = function (f) { var v = (f.querySelector("[name=tipo]:checked") || {}).value; if (!v) return; V.imp = { passo: 2, tipo: v }; P.rerender(false); };
+  A.impPasso = function (b) { var n = +b.dataset.v; V.imp.passo = n; if (n == 1) { V.imp.rows = null; } P.rerender(false); };
+  A.impModelo = function () { var t = TIPOS[V.imp.tipo]; carregar(MODELOS_CSV[t.arq], t.arq); };
+  A.impExemplo = function () { carregar(MODELOS_CSV["exemplo-escola-alunos.csv"], "exemplo-escola-alunos.csv"); };
+  A.impArquivo = function (inp) {
+    var f = inp.files && inp.files[0]; if (!f) return;
+    if (!/\.csv$/i.test(f.name)) { P.toast("Envie o arquivo em CSV (no Excel: Salvar como > CSV separado por ponto e vírgula)."); return; }
+    var rd = new FileReader(); rd.onload = function () { carregar(String(rd.result), f.name); }; rd.readAsText(f, "utf-8");
+  };
+  function linha(n) { return V.imp.rows.filter(function (x) { return x._n == +n; })[0]; }
+  A.impCorrigir = function (b) { var x = linha(b.dataset.n), i = document.getElementById(b.dataset.i); x[b.dataset.c] = i.value.trim(); validar(V.imp.tipo, V.imp.rows); P.rerender(true); P.toast(x._err.length ? "Ainda falta resolver: " + x._err[0][1] + "." : "Linha " + x._n + " corrigida."); };
+  A.impIgnorar = function (b) { var x = linha(b.dataset.n); x._ign = !x._ign; validar(V.imp.tipo, V.imp.rows); P.rerender(true); };
+  A.impImportar = function () {
+    var g = V.imp, L = g.rows.filter(function (x) { return !x._ign; }), ign = g.rows.length - L.length, resumo;
+    if (g.tipo == "alunos") { var resp = 0, tur = {}; L.forEach(function (x) { resp += (x.resp1_nome ? 1 : 0) + (x.resp2_nome ? 1 : 0); tur[norm(x.turma_codigo)] = 1; }); resumo = P.plural(L.length, "aluno", "alunos") + ", " + P.plural(resp, "responsável", "responsáveis") + ", " + P.plural(Object.keys(tur).length, "turma", "turmas"); }
+    else if (g.tipo == "funcionarios") { var ac = L.filter(function (x) { return x.papel_no_portal; }).length; resumo = P.plural(L.length, "funcionário", "funcionários") + ", " + P.plural(ac, "convite de acesso pronto", "convites de acesso prontos"); }
+    else if (g.tipo == "turmas") { var cap = L.reduce(function (s, x) { return s + (+x.capacidade || 0); }, 0); resumo = P.plural(L.length, "turma", "turmas") + ", " + cap + " vagas"; }
+    else { var al = {}; L.forEach(function (x) { al[x.aluno_matricula] = 1; }); resumo = P.plural(L.length, "autorizado", "autorizados") + " para " + P.plural(Object.keys(al).length, "aluno", "alunos"); }
+    S().importacoes.unshift({ tipo: g.tipo, arq: g.arq, resumo: resumo, ign: ign, em: HOJE, hora: P.agora(), por: (P.contaAtual() || {}).nome || "Direção" });
+    var x = passo(TIPOS[g.tipo].passo); if (x) { x.st = "Feito"; x.em = HOJE; }
+    g.fim = { resumo: resumo + (ign ? " (" + P.plural(ign, "linha ignorada", "linhas ignoradas") + ")" : "") }; g.passo = 4;
+    P.log("Importou " + g.arq + ": " + resumo); P.salvar(); P.toast("Importado: " + resumo + "."); P.rerender(false);
+  };
+
+  // ---------- modelos ----------
+  function telaModelos() {
+    return '<p class="nota">Arquivos CSV separados por ponto e vírgula, como o Excel salva em português. A primeira linha é o cabeçalho; as duas seguintes são exemplos fictícios, para apagar.</p>' +
+      '<div class="grade g2">' + ORDEM.map(function (k) {
+        var t = TIPOS[k], cab = lerCSV(MODELOS_CSV[t.arq]).cab;
+        return '<section class="cx"><h2>' + esc(t.nome) + '</h2><p class="muted" style="margin:4px 0 10px">' + esc(t.desc) + '</p><p class="nota"><b>Colunas:</b> ' + cab.map(function (c) { return OBRIG[k].indexOf(c) > -1 ? "<b>" + esc(c) + "</b>" : esc(c); }).join(", ") + '. Em negrito, as obrigatórias.</p><p style="margin-top:12px"><a class="bt ln" href="modelos/' + t.arq + '" download>' + ic("pedidos") + "Baixar " + esc(t.arq) + "</a></p></section>";
+      }).join("") + "</div>" +
+      '<section class="cx"><h2>O que o portal confere antes de importar</h2><ul class="lista">' + [["CPF", "dígitos verificadores de cada CPF"], ["Turma", "se a turma do aluno existe"], ["Duplicados", "o mesmo aluno duas vezes (nome e nascimento)"], ["Telefone", "responsável sem celular, que não receberia o código nem os avisos"], ["Obrigatórios", "campos que não podem ficar vazios"]].map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + x[0] + '</div><div class="d">' + x[1] + "</div></div></li>"; }).join("") + "</ul></section>";
+  }
+})();
+
+// Portal Dom Bosco | Equipe: poderes da direção (arquivar aluno e funcionário, excluir com motivo, lixeira, valores)
+// e Resultados e metas (site, matrículas, receita, metas e financeiro), tudo com números fictícios da prévia.
+(function () {
+  "use strict";
+  var T = P.TELAS, A = P.ACOES, F = P.FORMS, B = P.B, HOJE = P.HOJE, V = P.V, U = P.U;
+  var ic = P.ic, esc = P.esc, st = P.st, fd = P.fd, fdc = P.fdc;
+  function S() { return P.S; }
+  function primeiro(n) { return String(n).split(" ")[0]; }
+  var BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  function reais(v) { return BRL.format(Math.round(v)).replace(/ /g, " "); }
+  var ARQUIVO = "Aluno e funcionário são arquivados, não apagados: dados acadêmicos e documentos têm guarda obrigatória. Registros lançados por engano (atraso duplicado, ocorrência registrada errado, interessado de teste) podem ser excluídos, com motivo, e ficam 30 dias na lixeira.";
+
+  // ================= ARQUIVAR ALUNO =================
+  var MOTIVOS_AL = { "Transferido": 60, "Desistente": 60, "Concluinte": 0 };
+  function fimAcesso(motivo, em) { return motivo == "Concluinte" ? (+em.slice(0, 4) + 1) + "-01-31" : DADOS.addDias(em, MOTIVOS_AL[motivo]); }
+  T.alunoStatus = function (a) {
+    var x = (S().inativos || {})[a.id];
+    if (x) return '<div class="alerta al"><h3>Aluno inativo desde ' + fd(x.em) + " (" + esc(x.motivo.toLowerCase()) + ')</h3><p>O histórico continua guardado. A família e o aluno entram no Portal do Aluno e da Família só para documentos, até ' + fdc(x.ate) + ". Arquivado por " + esc(x.por) + ".</p>" + (P.perfil == "direcao" ? '<div class="acoes"><button class="bt dc" type="button" data-acao="reativarAluno" data-id="' + a.id + '">Reativar o aluno</button></div>' : "") + "</div>";
+    return P.perfil == "direcao" ? '<p><a class="bt dc" href="#/alunos/' + a.id + '/desativar">Desativar aluno (transferido, desistente ou concluinte)</a></p>' : "";
+  };
+  T.desativarAluno = function (a) {
+    if ((S().inativos || {})[a.id]) return '<a class="lk" href="#/alunos/' + a.id + '">Voltar para a ficha</a>' + U.ph("Alunos", "Este aluno já está inativo", "");
+    return '<a class="lk" href="#/alunos/' + a.id + '">Voltar para a ficha</a>' + U.ph("Direção · alunos", "Desativar " + esc(a.nome), esc(U.nomeT(a.turma)) + ". O aluno é arquivado, não apagado.") +
+      '<form class="cx form" data-form="desativarAluno" data-id="' + a.id + '" style="max-width:760px"><fieldset><legend>Motivo</legend>' + U.opcs("motivo", ["Transferido", "Desistente", "Concluinte"], "Transferido", ' data-muda="dsResumo" data-id="' + a.id + '"') + '</fieldset><div class="campo"><label for="ds-em">A partir de</label><input type="date" id="ds-em" name="em" value="' + HOJE + '" style="max-width:220px"></div><div class="campo"><label for="ds-o">Observação (opcional)</label><input type="text" id="ds-o" name="obs" placeholder="Ex.: transferido para escola em Guarulhos"></div>' +
+      resumoDs(a, "Transferido", HOJE) + '<p class="nota">' + ARQUIVO + '</p><button class="bt pe gr" type="submit">Desativar ' + esc(primeiro(a.nome)) + "</button></form>";
+  };
+  function resumoDs(a, motivo, em) {
+    return U.aoSalvar([esc(primeiro(a.nome)) + " sai da turma, da chamada, da portaria e das buscas; a vaga de 2027 é liberada", "o histórico (frequência, ocorrências, documentos e pedidos) continua guardado", "a família e o aluno passam a entrar só para documentos, até " + fdc(fimAcesso(motivo, em)) + "; depois o acesso se encerra", "dá para reativar se for engano"], "ds-resumo");
+  }
+  A.dsResumo = function (c) { var f = c.closest("form"), a = P.aluno(f.dataset.id), el = document.getElementById("ds-resumo"); if (el) el.outerHTML = resumoDs(a, c.value, f.em.value || HOJE); };
+  F.desativarAluno = function (f) {
+    var a = P.aluno(f.dataset.id), m = (f.querySelector("[name=motivo]:checked") || {}).value || "Transferido", em = f.em.value || HOJE, s = S();
+    s.inativos[a.id] = { motivo: m, em: em, ate: fimAcesso(m, em), por: (P.contaAtual() || {}).nome || "Direção", obs: String(f.obs.value || "").slice(0, 120) };
+    if (s.rematr[a.id]) s.rematr[a.id] = { st: "Não volta", mot: m };
+    P.log("Desativou o aluno " + a.nome + " (" + m.toLowerCase() + ")"); P.salvar(); P.toast(a.nome + " foi arquivado. O histórico continua guardado."); P.ir("#/alunos/" + a.id);
+  };
+  A.reativarAluno = function (b) { var a = P.aluno(b.dataset.id); delete S().inativos[a.id]; P.log("Reativou o aluno " + a.nome); P.salvar(); P.toast(a.nome + " voltou a ficar ativo."); P.rerender(true); };
+
+  // ================= ARQUIVAR FUNCIONÁRIO =================
+  T.funcStatus = function (f) {
+    if (P.perfil != "direcao") return "";
+    var x = (S().funcInativos || {})[f.id], c = P.contas().filter(function (k) { return k.func == f.id; })[0];
+    if (x) return '<div class="alerta al"><h3>Funcionário inativo desde ' + fd(x.em) + " (" + esc(x.motivo.toLowerCase()) + ')</h3><p>O cadastro e o histórico ficam guardados.' + (c && P.contaAtiva(c) ? " A conta no portal ainda está ativa." : "") + '</p><div class="acoes">' + (c && P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar o acesso agora</a>' : "") + '<button class="bt dc" type="button" data-acao="reativarFunc" data-id="' + f.id + '">Reativar</button></div></div>';
+    return '<p><a class="bt dc" href="#/funcionarios/' + f.id + '/desativar">Desativar funcionário</a></p>';
+  };
+  T.desativarFunc = function (f) {
+    var c = P.contas().filter(function (k) { return k.func == f.id && P.contaAtiva(k); })[0];
+    return '<a class="lk" href="#/funcionarios/' + f.id + '">Voltar para a ficha</a>' + U.ph("Direção · RH", "Desativar " + esc(f.nome), esc(f.cargo) + ". O cadastro é arquivado, não apagado.") +
+      '<form class="cx form" data-form="desativarFunc" data-id="' + f.id + '" style="max-width:760px"><fieldset><legend>Motivo</legend>' + U.opcs("motivo", ["Desligamento", "Fim de contrato", "Afastamento longo"], "Desligamento") + '</fieldset>' +
+      U.aoSalvar([esc(primeiro(f.nome)) + " sai das escalas e das listas de substituição", "documentos, ausências e o que fez no portal ficam guardados", c ? "a conta no portal é encerrada em seguida, com a passagem das pendências" : "não tem conta no portal"]) +
+      '<p class="nota">' + ARQUIVO + '</p><button class="bt pe gr" type="submit">Desativar ' + esc(primeiro(f.nome)) + "</button></form>";
+  };
+  F.desativarFunc = function (f) {
+    var fu = P.func(f.dataset.id), m = (f.querySelector("[name=motivo]:checked") || {}).value || "Desligamento", c = P.contas().filter(function (k) { return k.func == fu.id && P.contaAtiva(k); })[0];
+    S().funcInativos[fu.id] = { motivo: m, em: HOJE, por: (P.contaAtual() || {}).nome || "Direção" };
+    P.log("Desativou o funcionário " + fu.nome); P.salvar();
+    if (c) { P.toast(fu.nome + " foi desativado. Agora encerre o acesso dele ao portal."); P.ir("#/config/contas/" + c.id + "/encerrar"); return; }
+    P.toast(fu.nome + " foi desativado."); P.ir("#/funcionarios/" + fu.id);
+  };
+  A.reativarFunc = function (b) { var fu = P.func(b.dataset.id); delete S().funcInativos[fu.id]; P.log("Reativou o funcionário " + fu.nome); P.salvar(); P.toast(fu.nome + " voltou a ficar ativo."); P.rerender(true); };
+
+  // ================= EXCLUIR COM MOTIVO + LIXEIRA =================
+  var COL = {
+    atrasos: { nome: "Atraso", rot: function (x) { var a = P.aluno(x.aluno); return "Atraso de " + a.nome + " às " + x.hora; }, volta: "#/portaria/hoje" },
+    visitantes: { nome: "Visitante", rot: function (x) { return "Visitante " + x.nome + " (" + x.motivo.toLowerCase() + ")"; }, volta: "#/portaria/hoje" },
+    ocorrencias: { nome: "Ocorrência", rot: function (x) { return "Ocorrência " + x.id + " (" + x.tipo.toLowerCase() + ")"; }, volta: "#/ocorrencias" },
+    leads: { nome: "Interessado", rot: function (x) { return "Interessado " + x.resp + " (" + x.origem + ")"; }, volta: "#/matriculas" }
+  };
+  function achar(col, id) { return (S()[col] || []).filter(function (x) { return x.id == id; })[0]; }
+  A.excluirAbrir = function (b) {
+    var col = b.dataset.col, x = achar(col, b.dataset.id); if (!x) return;
+    var el = document.getElementById("dlg");
+    el.innerHTML = '<div class="acoes-top"><h2 id="dlg-t">Excluir registro</h2><button class="bt dc g-x" type="button" data-acao="fecharCamadas" aria-label="Fechar">' + ic("x") + '</button></div><p style="margin-bottom:10px"><b>' + esc(COL[col].rot(x)) + '</b></p><p class="nota" style="margin-bottom:12px">' + ARQUIVO + "</p>" +
+      '<form class="form" data-form="excluir" data-col="' + col + '" data-id="' + x.id + '"><div class="campo"><label for="ex-m">Motivo (obrigatório)</label><textarea id="ex-m" name="motivo" style="min-height:80px" placeholder="Ex.: atraso registrado duas vezes"></textarea></div>' +
+      U.aoSalvar(["o registro sai das telas e vai para a lixeira por 30 dias", "dá para desfazer em Configurações e LGPD, Lixeira", "fica registrado quem excluiu, quando e o motivo"]) +
+      '<p class="erro" role="alert"></p><div class="acoes"><button class="bt pe" type="submit">Excluir</button><button class="bt dc" type="button" data-acao="fecharCamadas">Cancelar</button></div></form>';
+    U.abrirCamada(el); el.querySelector("textarea").focus();
+  };
+  F.excluir = function (f) {
+    var col = f.dataset.col, x = achar(col, f.dataset.id), e = f.querySelector(".erro"), m = String(f.motivo.value || "").trim();
+    if (m.length < 4) { e.textContent = "Escreva o motivo da exclusão."; f.motivo.focus(); return; }
+    var s = S(); s[col] = s[col].filter(function (y) { return y !== x; });
+    if (col == "atrasos") s.atrasosMes[x.aluno] = Math.max(0, (s.atrasosMes[x.aluno] || 1) - 1);
+    s.lixeira.unshift({ id: "lx" + P.seq(), col: col, rot: COL[col].rot(x), item: x, motivo: m.slice(0, 200), por: (P.contaAtual() || {}).nome || "Direção", em: HOJE, hora: P.agora(), expira: DADOS.addDias(HOJE, 30) });
+    P.log("Excluiu um registro: " + COL[col].rot(x)); P.salvar();
+    U.fecharCamadas(true);
+    P.toast("Excluído. Fica 30 dias na lixeira, em Configurações e LGPD."); P.ir(COL[col].volta);
+  };
+  T.cfgLixeira = function () {
+    var L = S().lixeira || [];
+    return '<p class="nota">' + ARQUIVO + "</p>" + '<section class="cx tbx">' + U.tabela([{ t: "Registro", c: "prim" }, { t: "Excluído por" }, { t: "Motivo" }, { t: "Apaga de vez em" }, { t: "Ação" }], L.map(function (x) {
+      return { cells: ["<b>" + esc(x.rot) + "</b>", esc(x.por) + '<br><span class="nota">' + fd(x.em) + " às " + esc(x.hora) + "</span>", esc(x.motivo), fdc(x.expira) + " (" + P.difDias(x.expira) + " dias)", '<button class="bt dc" type="button" data-acao="desfazerLx" data-id="' + x.id + '">Desfazer</button>'] };
+    }), "A lixeira está vazia.") + "</section>";
+  };
+  A.desfazerLx = function (b) {
+    var s = S(), x = s.lixeira.filter(function (y) { return y.id == b.dataset.id; })[0]; if (!x) return;
+    s[x.col].unshift(x.item); if (x.col == "atrasos") s.atrasosMes[x.item.aluno] = (s.atrasosMes[x.item.aluno] || 0) + 1;
+    s.lixeira = s.lixeira.filter(function (y) { return y !== x; });
+    P.log("Desfez a exclusão: " + x.rot); P.salvar(); P.toast("Restaurado: " + x.rot + "."); P.rerender(true);
+  };
+
+  // ================= VALORES (mensalidades fictícias) =================
+  T.cfgValores = function () {
+    var v = S().valores;
+    return '<div class="alerta al"><h3>Valores fictícios da prévia</h3><p>Na versão real, a direção preenche as mensalidades de 2027 (ou o portal lê da educbank). Elas servem para calcular a receita contratada e a receita em risco em Resultados e metas.</p></div>' +
+      '<form class="cx form" data-form="valores" style="max-width:640px"><h2>Mensalidade de 2027 por segmento</h2>' + Object.keys(B.SEG).map(function (k) { return '<div class="campo"><label for="vl-' + k + '">' + esc(B.SEG[k]) + '</label><input type="number" id="vl-' + k + '" name="' + k + '" min="0" step="10" value="' + v[k] + '" style="max-width:200px"></div>'; }).join("") + '<button class="bt gr" type="submit">Salvar valores</button></form>';
+  };
+  F.valores = function (f) { var v = S().valores; Object.keys(B.SEG).forEach(function (k) { var n = +f[k].value; if (n >= 0) v[k] = n; }); P.log("Alterou os valores das mensalidades"); P.salvar(); P.toast("Valores salvos. Resultados e metas já usam os novos números."); P.rerender(true); };
+
+  // ================= RESULTADOS E METAS =================
+  var ETAPAS = DADOS.ETAPAS;
+  function segDaSerie(serie) { var s = B.SERIES.filter(function (x) { return x[0] == serie; })[0]; return s ? s[1] : null; }
+  function somaDias(de, ate) { return S().site.dias.slice(60 - ate, 60 - de).reduce(function (s, x) { return s + x.v; }, 0); } // de/ate: dias atrás (0 = hoje)
+  function contaEntre(lista, f, d0, d1) { return lista.filter(function (x) { var d = f(x); return d && P.difDias(d) <= -d0 && P.difDias(d) > -d1 - 1; }).length; }
+  function seta(sobe) { return '<svg class="seta ' + (sobe ? "sobe" : "desce") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (sobe ? "M12 5l7 9h-14z" : "M12 19l7-9h-14z") + '"/></svg>'; }
+  function comp(atual, antes, rot, porque) {
+    var dif = atual - antes, sobe = dif >= 0, pct = antes ? Math.round(Math.abs(dif) / antes * 100) : 0;
+    return '<div class="kpi ' + (sobe ? "ok" : "al") + '"><span class="v" data-conta="' + atual + '">' + atual + '</span><span class="r">' + esc(rot) + '</span><small class="cmp">' + seta(sobe) + (dif == 0 ? "igual à semana anterior" : (sobe ? "+" : "") + dif + " (" + pct + "%) contra a semana anterior") + "</small>" + (porque ? "<small>" + esc(porque) + "</small>" : "") + "</div>";
+  }
+  function calc() {
+    var s = S(), v = s.valores, conf = 0, pend = 0, nao = 0, porSerieNao = {}, recConf = 0, recPend = 0, recNao = 0;
+    B.A.forEach(function (a) {
+      var r = s.rematr[a.id], t = P.turmaDe(a), m = v[t.seg] * 12; if (!r) return;
+      if (r.st == "Confirmada") { conf++; recConf += m; } else if (r.st == "Pendente") { pend++; recPend += m; } else { nao++; recNao += m; porSerieNao[t.serie] = (porSerieNao[t.serie] || 0) + 1; }
+    });
+    var novos = 0, recNovos = 0;
+    s.leads.forEach(function (l) { var i = ETAPAS.indexOf(l.etapa); if (i == 6) l.filhos.forEach(function (f) { var g = segDaSerie(f.serie); novos++; if (g) recNovos += v[g] * 12; }); });
+    var transf = s.pedidos.filter(function (p) { return p.tipo == "Transferência" && U.pedidoAberto(p); }), recTransf = 0;
+    transf.forEach(function (p) { var a = P.aluno(p.aluno); recTransf += v[P.turmaDe(a).seg] * 12; });
+    var topNao = Object.keys(porSerieNao).sort(function (x, y) { return porSerieNao[y] - porSerieNao[x]; })[0];
+    var matHist = []; s.leads.forEach(function (l) { l.hist.forEach(function (h) { if (h.etapa == "Matriculado" && h.em <= HOJE) matHist.push(h.em); }); });
+    var remHist = []; Object.keys(s.rematr).forEach(function (id) { if (s.rematr[id].st == "Confirmada" && s.rematr[id].em) remHist.push(s.rematr[id].em); });
+    return { conf: conf, pend: pend, nao: nao, elegiveis: conf + pend + nao, recConf: recConf, recNovos: recNovos, recPend: recPend, recNao: recNao, novos: novos, transf: transf.length, recTransf: recTransf, topNao: topNao, nTopNao: topNao ? porSerieNao[topNao] : 0, matHist: matHist, remHist: remHist };
+  }
+  function previsoes(c) {
+    var s = S(), m = s.metas, hoje = new Date(HOJE + "T12:00:00Z"), dim = new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() + 1, 0)).getUTCDate();
+    var mes = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][hoje.getUTCMonth()];
+    var mat30 = c.matHist.filter(function (d) { return P.difDias(d) > -30; }).length, noMes = c.matHist.filter(function (d) { return d.slice(0, 7) == HOJE.slice(0, 7); }).length;
+    var dia = hoje.getUTCDate(), prevMat = noMes + Math.round(mat30 / 30 * (dim - dia + 1)), pctMat = m.matriculasMes ? Math.round(prevMat / m.matriculasMes * 100) : 100;
+    var rem14 = c.remHist.filter(function (d) { return P.difDias(d) > -14; }).length, diasAte = Math.max(0, P.difDias(m.rematAte)), alvo = Math.ceil(c.elegiveis * m.rematPct / 100);
+    var prevRem = Math.min(c.conf + c.pend, c.conf + Math.round(rem14 / 14 * diasAte)), pctRem = alvo ? Math.round(prevRem / alvo * 100) : 100;
+    var ag = []; s.leads.forEach(function (l) { l.hist.forEach(function (h) { if (h.etapa == "Visita agendada" && h.em <= HOJE) ag.push(h.em); }); });
+    var visHoje = ag.filter(function (d) { return d == HOJE; }).length, ini5 = DADOS.subUteis(HOJE, 5), vis5 = ag.filter(function (d) { return d >= ini5 && d < HOJE; }).length, media5 = Math.round(vis5 / 5 * 10) / 10;
+    return { media5: media5, mes: mes, dim: dim, noMes: noMes, prevMat: prevMat, pctMat: pctMat, alvoRem: alvo, prevRem: prevRem, pctRem: pctRem, visHoje: visHoje, diasAte: diasAte };
+  }
+  U.alertasMetas = function () {
+    if (P.perfil != "direcao") return [];
+    var c = calc(), p = previsoes(c), L = [];
+    if (p.pctMat < 100) L.push(["al", "painel", "Meta de matrículas de " + p.mes + ": no ritmo atual fecha em " + p.pctMat + "%", "Previsão de " + p.prevMat + " de " + S().metas.matriculasMes + ". Veja em Resultados e metas.", "#/resultados/metas"]);
+    if (p.pctRem < 100) L.push(["al", "painel", "Rematrícula até " + fd(S().metas.rematAte) + ": no ritmo atual chega a " + p.pctRem + "% da meta", c.pend + " famílias ainda não confirmaram.", "#/resultados/metas"]);
+    return L;
+  };
+  function graficoVisitas() {
+    var d = S().site.dias.slice(30), max = Math.max.apply(null, d.map(function (x) { return x.v; })), W = 600, H = 170, bw = W / d.length;
+    var barras = d.map(function (x, i) { var h = Math.round((x.v / max) * (H - 30)); return '<rect class="' + (i == d.length - 1 ? "gr-h" : "gr-b") + '" x="' + (i * bw + 2).toFixed(1) + '" y="' + (H - 20 - h) + '" width="' + (bw - 4).toFixed(1) + '" height="' + h + '" rx="3"><title>' + fd(x.d) + ": " + x.v + " visitas</title></rect>"; }).join("");
+    var rot = [0, 10, 20, 29].map(function (i) { var an = i == 0 ? "start" : i == 29 ? "end" : "middle", x = i == 0 ? 2 : i == 29 ? W - 2 : i * bw + bw / 2; return '<text class="gr-t" x="' + x.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + an + '">' + fd(d[i].d) + "</text>"; }).join("");
+    return '<svg class="graf" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Visitas ao site por dia nos últimos 30 dias: de ' + Math.min.apply(null, d.map(function (x) { return x.v; })) + " a " + max + ' por dia; hoje ' + d[d.length - 1].v + '.">' + '<line class="gr-l" x1="0" y1="' + (H - 20) + '" x2="' + W + '" y2="' + (H - 20) + '"/>' + barras + rot + "</svg>";
+  }
+  function aviso() { return '<div class="alerta al"><h3>Valores fictícios da prévia</h3><p>Na versão real, as visitas vêm do site da escola e os números de cobrança vêm da educbank, pela integração.</p></div>'; }
+  T.resultados = function (r) {
+    var sub = r.seg[0] || "";
+    var h = U.ph("Direção", "Resultados e metas", "Site, matrículas, receita e metas, num lugar só. Só a direção vê esta tela.") + U.abas([["resultados", "Site e captação"], ["resultados/receita", "Matrículas e receita"], ["resultados/metas", "Metas"], ["resultados/financeiro", "Financeiro"]], "resultados" + (sub ? "/" + sub : "")) + aviso();
+    if (sub == "receita") return h + telaReceita();
+    if (sub == "metas") return h + telaMetas();
+    if (sub == "financeiro") return h + telaFinanceiro();
+    return h + telaSite();
+  };
+  function telaSite() {
+    var s = S(), hoje = s.site.dias[59].v, sem = somaDias(0, 6), semAnt = somaDias(7, 13), mes = somaDias(0, 29), mesAnt = somaDias(30, 59);
+    var pedidos = s.leads.filter(function (l) { return l.origem == "Site" && P.difDias(l.criado) > -30; }).length, pedSem = contaEntre(s.leads.filter(function (l) { return l.origem == "Site"; }), function (l) { return l.criado; }, 0, 6), pedSemAnt = contaEntre(s.leads.filter(function (l) { return l.origem == "Site"; }), function (l) { return l.criado; }, 7, 13);
+    var inter = 0, mats = 0;
+    var anuncio = s.leads.filter(function (l) { return l.etapa == "Matriculado" && (l.origem == "Google" || l.origem == "Instagram"); }).length;
+    var h = '<div class="kpis"><div class="kpi"><span class="v" data-conta="' + hoje + '">' + hoje + '</span><span class="r">Visitas hoje</span><small>no site de matrículas</small></div>' + comp(sem, semAnt, "Visitas na semana", "") + '<div class="kpi ' + (mes >= mesAnt ? "ok" : "al") + '"><span class="v" data-conta="' + mes + '">' + mes + '</span><span class="r">Visitas no mês</span><small class="cmp">' + seta(mes >= mesAnt) + Math.round(Math.abs(mes - mesAnt) / mesAnt * 100) + "% " + (mes >= mesAnt ? "acima" : "abaixo") + " dos 30 dias anteriores</small></div>" + comp(pedSem, pedSemAnt, "Pedidos de visita pelo site na semana", "") + "</div>";
+    h += '<div class="grade g32"><section class="cx"><div class="cx-h"><h2>Visitas por dia</h2><span class="muted">últimos 30 dias</span></div>' + graficoVisitas() + '<p class="nota">Fim de semana tem menos visitas. A barra laranja é hoje.</p></section>' +
+      '<section class="cx"><h2>De onde vieram</h2><div class="barras">' + s.site.origens.map(function (o) { return U.bar(esc(o[0]), o[1], 100, o[1] + "%"); }).join("") + "</div></section></div>";
+    var sl = s.leads.filter(function (l) { return l.origem == "Site" && P.difDias(l.criado) > -60; }), ix = function (l) { return ETAPAS.indexOf(l.etapa); };
+    var etp = [["Pedidos de visita pelo site", sl.length], ["Fizeram a visita", sl.filter(function (l) { return ix(l) >= 2; }).length], ["Pré-matrícula ou depois", sl.filter(function (l) { return ix(l) >= 3; }).length], ["Matriculados", sl.filter(function (l) { return ix(l) == 6; }).length]];
+    h += '<div class="grade g2"><section class="cx"><div class="cx-h"><h2>Do site até a matrícula</h2><span class="muted">últimos 60 dias</span></div><div class="funil-v">' + etp.map(function (x, i) { var p = etp[0][1] ? Math.max(6, Math.round(x[1] / etp[0][1] * 100)) : 6; return '<div class="fv" style="--p:' + p + '%"><span>' + x[0] + (i && etp[i - 1][1] ? " · " + Math.round(x[1] / etp[i - 1][1] * 100) + "% da etapa anterior" : "") + '</span><b>' + x[1] + "</b></div>"; }).join("") + '</div><p class="nota" style="margin-top:10px">Taxa de visita para pedido no mês: ' + (Math.round(pedidos / mes * 1000) / 10).toString().replace(".", ",") + "% (" + pedidos + " pedidos em " + mes + " visitas).</p></section>" +
+      '<section class="cx"><h2>Anúncios</h2><dl class="dl"><div><dt>Gasto no mês</dt><dd>' + reais(s.site.anuncio.gasto) + " (" + esc(s.site.anuncio.canal) + ")</dd></div><div><dt>Matrículas vindas de anúncio</dt><dd>" + anuncio + "</dd></div><div><dt>Custo por matrícula</dt><dd>" + (anuncio ? reais(s.site.anuncio.gasto / anuncio) : "sem matrícula de anúncio ainda") + "</dd></div></dl></section></div>";
+    return h;
+  }
+  function telaReceita() {
+    var s = S(), c = calc(), m = s.metas, totConf = c.recConf + c.recNovos, risco = c.recPend + c.recTransf + c.recNao;
+    var remSem = contaEntre(c.remHist, function (d) { return d; }, 0, 6), remSemAnt = contaEntre(c.remHist, function (d) { return d; }, 7, 13);
+    var matSem = contaEntre(c.matHist, function (d) { return d; }, 0, 6), matSemAnt = contaEntre(c.matHist, function (d) { return d; }, 7, 13);
+    var h = '<div class="kpis">' + '<div class="kpi ok"><span class="v rs">' + reais(totConf) + '</span><span class="r">Receita anual contratada para 2027</span><small>' + c.conf + " rematrículas e " + c.novos + " matrículas novas, pela mensalidade de cada segmento</small></div>" +
+      '<div class="kpi pe"><span class="v rs">' + reais(risco) + '</span><span class="r">Receita em risco</span><small>rematrículas pendentes, transferências pedidas e desistências</small></div>' +
+      comp(remSem, remSemAnt, "Rematrículas confirmadas na semana", c.pend + " ainda pendentes") + comp(matSem, matSemAnt, "Matrículas novas na semana", "") + "</div>";
+    h += '<div class="grade g2"><section class="cx"><h2>Matrículas e rematrículas de 2027</h2><div class="barras">' + U.bar("Matrículas novas", c.novos, m.matriculas2027, c.novos + " de " + m.matriculas2027) + U.bar("Rematrículas", c.conf, c.elegiveis, c.conf + " de " + c.elegiveis) + '</div><p class="nota" style="margin-top:10px">Meta de rematrícula: ' + m.rematPct + "% até " + fdc(m.rematAte) + ". Meta de matrículas novas: " + m.matriculas2027 + ".</p></section>" +
+      '<section class="cx"><h2>De onde vem o risco</h2><ul class="lista">' +
+      '<li><span class="ic al">' + ic("relogio") + '</span><div><div class="t">' + reais(c.recPend) + " em rematrículas pendentes</div><div class=\"d\">" + c.pend + ' famílias ainda não confirmaram. <a href="#/matriculas/rematricula" style="color:var(--marinho);font-weight:700;display:inline-flex;align-items:center;min-height:44px">Ver quem falta</a></div></div></li>' +
+      '<li><span class="ic pe">' + ic("saida") + '</span><div><div class="t">' + reais(c.recTransf) + " em transferências pedidas</div><div class=\"d\">" + P.plural(c.transf, "pedido de transferência em aberto", "pedidos de transferência em aberto") + "</div></div></li>" +
+      '<li><span class="ic pe">' + ic("alerta") + '</span><div><div class="t">' + reais(c.recNao) + " em desistências</div><div class=\"d\">" + P.plural(c.nao, "família não volta", "famílias não voltam") + (c.topNao ? "; a maior parte no " + esc(c.topNao) + " (" + c.nTopNao + ")" : "") + ".</div></div></li></ul></section></div>";
+    return h;
+  }
+  function telaMetas() {
+    var s = S(), m = s.metas, c = calc(), p = previsoes(c);
+    function meta(rot, atual, alvo, prev, pct, detalhe) {
+      return '<section class="cx"><div class="cx-h"><h2>' + rot + "</h2>" + st(pct >= 100 ? "No ritmo" : "Abaixo do ritmo", pct >= 100 ? "ok" : "al") + '</div><div class="barras">' + U.bar("Agora", atual, alvo, atual + " de " + alvo) + U.bar("Previsão", prev, alvo, pct + "% da meta") + '</div><p class="nota" style="margin-top:10px">' + detalhe + "</p></section>";
+    }
+    function metaDia() {
+      var pct = m.visitasDia ? Math.round(p.media5 / m.visitasDia * 100) : 100, mv = String(p.media5).replace(".", ",");
+      return '<section class="cx"><div class="cx-h"><h2>Visitas agendadas por dia</h2>' + st(pct >= 100 ? "No ritmo" : "Abaixo do ritmo", pct >= 100 ? "ok" : "al") + '</div><div class="barras">' + U.bar("Hoje", p.visHoje, m.visitasDia, p.visHoje + " de " + m.visitasDia) + U.bar("Média da semana", p.media5, m.visitasDia, mv + " por dia") + '</div><p class="nota" style="margin-top:10px">Meta diária: ' + m.visitasDia + " visitas agendadas. Nos últimos 5 dias úteis, a média foi " + mv + " por dia (" + pct + "% da meta).</p></section>";
+    }
+    var h = '<div class="grade g2">' +
+      metaDia() +
+      meta("Matrículas em " + p.mes, p.noMes, m.matriculasMes, p.prevMat, p.pctMat, "No ritmo dos últimos 30 dias, a meta de " + p.mes + " fecha em " + p.pctMat + "%.") +
+      meta("Rematrícula até " + fd(m.rematAte), c.conf, p.alvoRem, p.prevRem, p.pctRem, "Meta: " + m.rematPct + "% das famílias. Faltam " + p.diasAte + " dias; no ritmo das últimas duas semanas, chega a " + p.pctRem + "% da meta.") +
+      "</div>";
+    h += '<form class="cx form" data-form="metas" style="max-width:760px"><h2>Ajustar as metas</h2><div class="linha2"><div class="campo"><label for="mt-v">Visitas agendadas por dia</label><input type="number" id="mt-v" name="visitasDia" min="0" value="' + m.visitasDia + '"></div><div class="campo"><label for="mt-m">Matrículas novas no mês</label><input type="number" id="mt-m" name="matriculasMes" min="0" value="' + m.matriculasMes + '"></div></div><div class="linha2"><div class="campo"><label for="mt-t">Matrículas novas para 2027</label><input type="number" id="mt-t" name="matriculas2027" min="0" value="' + m.matriculas2027 + '"></div><div class="campo"><label for="mt-p">Rematrícula (% das famílias)</label><input type="number" id="mt-p" name="rematPct" min="0" max="100" value="' + m.rematPct + '"></div></div><div class="campo"><label for="mt-d">Rematrícula até</label><input type="date" id="mt-d" name="rematAte" value="' + m.rematAte + '" style="max-width:220px"></div><button class="bt gr" type="submit">Salvar metas</button><p class="nota">Quando uma meta fica abaixo do ritmo, o aviso aparece no Painel, em Precisa de você hoje.</p></form>';
+    return h;
+  }
+  F.metas = function (f) { var m = S().metas; ["visitasDia", "matriculasMes", "matriculas2027", "rematPct"].forEach(function (k) { var n = +f[k].value; if (n >= 0) m[k] = n; }); if (f.rematAte.value) m.rematAte = f.rematAte.value; P.log("Alterou as metas"); P.salvar(); P.toast("Metas salvas."); P.rerender(true); };
+  function telaFinanceiro() {
+    var v = S().valores, mensal = B.A.filter(P.ativo).reduce(function (s, a) { return s + v[P.turmaDe(a).seg]; }, 0);
+    var atrasoFam = Math.round(B.A.length * .04), venc = HOJE.slice(0, 8) + "10";
+    return '<div class="kpis"><div class="kpi ok"><span class="v rs">' + reais(mensal) + '</span><span class="r">Recebido em novembro</span><small>mês fechado, pela educbank</small></div><div class="kpi"><span class="v rs">' + reais(mensal) + '</span><span class="r">A receber em dezembro</span><small>vencimento em ' + fd(venc) + '</small></div><div class="kpi al"><span class="v">' + atrasoFam + '</span><span class="r">Famílias com boleto em atraso</span><small>a negociação é feita pela educbank</small></div></div>' +
+      '<section class="cx"><h2>A cobrança continua na educbank</h2><p>Boletos, Pix, segunda via, negociação e a garantia das mensalidades ficam na educbank, conforme o contrato da escola com ela. O portal só mostra este resumo pela integração e leva a família para "Minhas Faturas".</p><p class="nota" style="margin-top:10px">Na prévia, os números são calculados com as mensalidades fictícias de Configurações e LGPD, Valores.</p></section>';
+  }
 })();
 P.iniciar();
 

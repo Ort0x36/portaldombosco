@@ -30,6 +30,9 @@ Push na `main` publica sozinho na Vercel.
 | `assets-src/app3.js` | Telas: portaria (atraso, saída antecipada, visitantes, registros do dia), ocorrências (e guarda de celular), pedidos das famílias e a entrada da ponte `#/chegou` |
 | `assets-src/app5.js` | Contas, login simulado, encerrar acesso, regras de acesso, "+ Registrar", busca, "Ao salvar" e "Precisa de você hoje" |
 | `assets-src/app4.js` | Telas: funcionários (ausências, substituições, documentos, escala), comunicados e agenda (eventos com confirmação), professor (turmas, horário do dia e chamada), configurações e LGPD |
+| `assets-src/app6.js` | Implantação e importação (só direção): checklist da implantação e assistente "Importar planilha" (escolher, baixar o modelo, enviar, conferir linha a linha com CPF, turma, duplicado e telefone, corrigir ou ignorar, importar simulado) |
+| `assets-src/app7.js` | Poderes da direção (desativar e reativar aluno e funcionário, excluir com motivo, Lixeira de 30 dias, Valores das mensalidades) e Resultados e metas (site e captação, matrículas e receita, metas com previsão e aviso no Painel, financeiro pela educbank simulado, gráfico em SVG) |
+| `modelos/*.csv` | Modelos de planilha servidos para baixar e lidos pelo `build.py` (variável `MODELOS_CSV`). `exemplo-escola-alunos.csv` é fictício, com 4 erros de propósito. Cópia comentada em `sistema/implantacao/` |
 
 ## O que é prévia
 
@@ -43,6 +46,7 @@ Push na `main` publica sozinho na Vercel.
 - WhatsApp: as mensagens são montadas, mas o número fica vazio. O botão mostra "Prévia: no sistema real, a mensagem vai para o WhatsApp do responsável".
 - Nenhuma foto de criança: alunos e autorizados aparecem com as iniciais.
 - `noindex` enquanto for prévia (`PREVIEW = True` no `build.py`).
+- Resultados e metas, Implantação e importação, Valores e Lixeira são só da direção. Os números de site, receita e financeiro são fictícios (banner na tela); a importação confere de verdade o CSV enviado, mas não grava nada fora do aparelho.
 - Aparência: Claro, Escuro ou Sistema (segue o aparelho), no topo, no menu do celular e na entrada. A escolha fica no `localStorage` (`pdb-tema`) e um script no `<head>` aplica antes de desenhar, sem piscar.
 
 ## Ligação com a landing

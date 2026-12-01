@@ -14,7 +14,7 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 5 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 7 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
@@ -39,6 +39,8 @@ var P = (function () {
     { id: "funcionarios", nome: "Funcionários", perm: { direcao: "Total", coordenacao: "Substituições" } },
     { id: "comunicados", nome: "Comunicados e agenda", perm: { direcao: "Total", secretaria: "Total", coordenacao: "Total", professor: "Consulta" } },
     { id: "professor", nome: "Minhas turmas e chamada", perm: { professor: "Total" } },
+    { id: "resultados", nome: "Resultados e metas", perm: { direcao: "Total" } },
+    { id: "implantacao", nome: "Implantação e importação", perm: { direcao: "Total" } },
     { id: "config", nome: "Configurações e LGPD", perm: { direcao: "Total" } }
   ];
   var MOD = {}; MODS.forEach(function (m) { MOD[m.id] = m; });
@@ -117,6 +119,7 @@ var P = (function () {
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
   function vinculoEnc(a, nome) { return ((S.vinculosEnc || {})[a.id] || []).filter(function (x) { return x.resp == nome; })[0] || null; }
+  function ativo(a) { return !(S.inativos || {})[a.id]; }
   function auts(a) { return a.aut.concat(S.autExtra[a.id] || []).filter(function (u) { return !vinculoEnc(a, u.nome); }); }
   function autVencida(u) { return u.val && u.val < HOJE; }
   function seq() { S.seq = (S.seq || 500) + 1; return S.seq; }
@@ -141,7 +144,7 @@ var P = (function () {
     return { mod: seg[0] || "", seg: seg.slice(1), q: q };
   }
   function ir(h) { if (location.hash == h) render(); else location.hash = h; }
-  var PADRAO = { painel: "direcao", matriculas: "secretaria", alunos: "secretaria", turmas: "secretaria", portaria: "portaria", ocorrencias: "coordenacao", pedidos: "secretaria", funcionarios: "direcao", comunicados: "direcao", professor: "professor", config: "direcao" };
+  var PADRAO = { painel: "direcao", matriculas: "secretaria", alunos: "secretaria", turmas: "secretaria", portaria: "portaria", ocorrencias: "coordenacao", pedidos: "secretaria", funcionarios: "direcao", comunicados: "direcao", professor: "professor", implantacao: "direcao", resultados: "direcao", config: "direcao" };
   function setPerfil(p) {  // atalho da prévia: entra na primeira conta ativa daquele papel
     if (conta && conta.papel == p && contaAtiva(conta)) return;
     var c = contas().filter(function (x) { return x.papel == p && contaAtiva(x); })[0];
@@ -213,7 +216,7 @@ var P = (function () {
 
   // ---------- menu (modelo menu-celular.html) ----------
   var MENUS = {
-    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados e agenda", "comunicados"], ["config", "Configurações e LGPD", "config"]],
+    direcao: [["painel", "Painel", "painel"], ["matriculas", "Matrículas 2027", "matriculas"], ["alunos", "Alunos e turmas", "alunos"], ["portaria", "Portaria", "portaria"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Pedidos das famílias", "pedidos"], ["funcionarios", "Funcionários", "funcionarios"], ["comunicados", "Comunicados e agenda", "comunicados"], ["resultados", "Resultados e metas", "painel"], ["implantacao", "Implantação e importação", "pedidos"], ["config", "Configurações e LGPD", "config"]],
     secretaria: [["matriculas", "Matrículas 2027", "matriculas"], ["pedidos", "Pedidos das famílias", "pedidos"], ["alunos", "Alunos e turmas", "alunos"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
     coordenacao: [["ocorrencias", "Ocorrências", "ocorrencias"], ["alunos", "Alunos e turmas", "alunos"], ["alunos/busca-ativa", "Busca ativa", "busca"], ["funcionarios/substituicoes", "Substituições", "funcionarios"], ["matriculas", "Matrículas 2027 (consulta)", "matriculas"], ["portaria/hoje", "Portaria (consulta)", "portaria"], ["comunicados", "Comunicados e agenda", "comunicados"]],
     portaria: [["portaria", "Buscar aluno", "busca"], ["portaria/atraso", "Registrar atraso", "relogio"], ["portaria/saida", "Saída antecipada", "saida"], ["portaria/visitantes", "Visitantes", "visitante"], ["portaria/hoje", "Registros de hoje", "lista"]],
@@ -334,7 +337,7 @@ var P = (function () {
     B: B, S: S, HOJE: HOJE, PERFIS: PERFIS, MENUS: MENUS, MODS: MODS, MOD: MOD, ORDEM: ORDEM, perfil: perfil, TELAS: TELAS, ACOES: ACOES, FORMS: FORMS,
     contas: contas, contaPor: contaPor, contaAtiva: contaAtiva, situacao: situacao, setConta: setConta, aplicarConta: aplicarConta, contaAtual: function () { return conta; }, sairConta: sairConta,
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
-    vinculoEnc: vinculoEnc, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
+    vinculoEnc: vinculoEnc, ativo: ativo, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
     aoRender: function (f) { depois.push(f); }, reduz: reduz, get: function () { return S; }
   };

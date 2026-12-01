@@ -1,0 +1,9 @@
+﻿aluno_nome;aluno_nascimento;aluno_cpf;matricula;turma_codigo;resp1_nome;resp1_parentesco;resp1_cpf;resp1_celular;resp1_email;resp1_financeiro;resp2_nome;resp2_parentesco;resp2_cpf;resp2_celular;resp2_email;resp2_financeiro;alergias;pode_sair_sozinho;autoriza_imagem
+Beatriz Lima Rocha;2018-03-14;;250201;2º ano Manhã;Simone Lima;Mãe;826.301.549-98;(11) 94321-0000;simone.lima@exemplo.com;sim;Paulo Rocha;Pai;470.268.193-13;(11) 93210-0000;;nao;;nao;sim
+Davi Martins Alves;2016-11-02;;250202;4º ano Tarde;Renata Martins;Mãe;358.174.206-35;(11) 92109-0000;;sim;;;;;;;Lactose;nao;sim
+Helena Castro Dias;2012-07-19;123.456.789-00;250203;8º ano Manhã;Fernanda Castro;Mãe;691.027.384-22;(11) 91098-0000;fernanda.castro@exemplo.com;sim;;;;;;;;sim;sim
+Miguel Freitas Ramos;2011-04-30;;250204;9º ano C;Carla Freitas;Mãe;243.985.170-14;(11) 99876-0000;;sim;Diego Ramos;Pai;804.716.253-53;(11) 98760-0000;;nao;;sim;nao
+Sofia Andrade Pinto;2019-01-08;;250205;1º ano Tarde;Juliana Andrade;Mãe;572.639.018-03;;juliana.andrade@exemplo.com;sim;;;;;;;;nao;sim
+Lucas Teixeira Melo;2014-06-25;;250206;6º ano Manhã;Adriana Teixeira;Mãe;348.129.560-05;(11) 97765-0000;;sim;Márcio Melo;Pai;512.837.046-17;(11) 96654-0000;;nao;;nao;sim
+Beatriz Lima Rocha;2018-03-14;;250207;2º ano Manhã;Simone Lima;Mãe;826.301.549-98;(11) 94321-0000;;sim;;;;;;;;nao;sim
+Valentina Moreira Gomes;2020-09-12;;250208;Pré I Tarde;Tatiane Moreira;Mãe;731.264.058-35;(11) 95543-0000;;sim;;;;;;;Picada de inseto;nao;sim

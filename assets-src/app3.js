@@ -9,7 +9,7 @@
   function radio(f, n) { var e = f.querySelector("[name='" + n + "']:checked"); return e ? e.value : ""; }
 
   // ================= PORTARIA (celular primeiro) =================
-  function buscar(q, n) { q = norm(q).trim(); if (q.length < 2) return []; return B.A.filter(function (a) { return norm(a.nome + " " + nomeT(a.turma)).indexOf(q) > -1; }).slice(0, n || 8); }
+  function buscar(q, n) { q = norm(q).trim(); if (q.length < 2) return []; return B.A.filter(function (a) { return P.ativo(a) && norm(a.nome + " " + nomeT(a.turma)).indexOf(q) > -1; }).slice(0, n || 8); }
   function resultados(q, modo) {
     var L = buscar(q), pode = P.total("portaria");
     if (norm(q).trim().length < 2) return "";
@@ -202,7 +202,7 @@
     var alertas = s.saidas.filter(function (x) { return !x.autorizado; }).length;
     return '<a class="lk" href="#/portaria">Voltar para a portaria</a>' + ph("Portaria · " + P.fdl(HOJE), "Registros de hoje", "Tudo o que a portaria registrou hoje, do mais recente para o mais antigo.") +
       filtros([["tudo", "Tudo"], ["atraso", "Atrasos", s.atrasos.length], ["saida", "Saídas", s.saidas.filter(function (x) { return x.autorizado; }).length], ["visitante", "Visitantes", s.visitantes.length], ["alerta", "Alertas", alertas]], V.hojeF, "hojeFiltro", "Tipo de registro") +
-      '<section class="cx"><ul class="lista">' + U.feed(0, V.hojeF) + "</ul></section>";
+      '<section class="cx"><ul class="lista">' + U.feed(0, V.hojeF, true) + "</ul></section>";
   }
   A.hojeFiltro = function (b) { V.hojeF = b.dataset.v; P.rerender(true); };
 
@@ -249,6 +249,7 @@
     h += '<div class="fluxo" aria-label="Situação">' + FLUXO.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '"' + (k == i ? ' aria-current="step"' : "") + ">" + e + "</span>"; }).join("") + "</div>";
     if (V.ocNova == o.id) h += '<div class="alerta ok"><h3>Ocorrência registrada</h3><p>A coordenação acompanha a partir daqui. A família recebe no Portal do Aluno e da Família (pai e mãe, cada um com o seu login).</p>' + U.ponte({ tipo: "ocorrencia", id: o.id, alunoId: o.alunos[0], alunos: o.alunos, data: o.data, hora: o.hora, categoria: o.tipo, relato: o.relato.slice(0, 280), providencia: o.prov.slice(0, 200), quemRegistrou: P.perfil == "professor" ? P.PERFIS.professor.papel : P.PERFIS[P.perfil].nome }) + "</div>";
     h += alertaCT(o);
+    if (P.perfil == "direcao") h += '<p><button class="bt dc" type="button" data-acao="excluirAbrir" data-col="ocorrencias" data-id="' + o.id + '">Excluir (lançada por engano)</button></p>';
     h += '<div class="grade g2"><section class="cx"><h2>Registro</h2><dl class="dl"><div><dt>Aluno(s)</dt><dd>' + o.alunos.map(function (id) { var x = P.aluno(id); return '<a href="#/alunos/' + id + '" style="color:var(--marinho);font-weight:700">' + esc(x.nome) + "</a> · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Acompanha</dt><dd>" + esc(o.resp || o.por) + "</dd></div><div><dt>Gravidade</dt><dd>" + esc(o.grav) + "</dd></div><div><dt>Relato</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>Providência</dt><dd>" + esc(o.prov) + "</dd></div>" + (o.medida && o.medida != "Nenhuma por enquanto" ? "<div><dt>Medida</dt><dd>" + esc(o.medida) + (o.imped ? ". Impedido de frequentar até " + fdc(DADOS.addDias(o.imped, -1)) + ", liberação em " + fdc(o.imped) : "") + "</dd></div>" : "") + "<div><dt>Anexos</dt><dd>" + (o.anexos ? esc(o.anexos) : "Nenhum") + "</dd></div><div><dt>Ciência da família</dt><dd>" + (o.ciencia ? "Ciente em " + fdc(o.ciencia.em) + " · " + esc(o.ciencia.por) : o.status == "Família comunicada" ? "Aguardando a confirmação no portal da família" : "A família ainda não foi comunicada") + "</dd></div></dl></section>";
     h += '<section class="cx"><h2>Andamento</h2>' + (pode && i < 3 ? '<div class="acoes" style="margin-bottom:14px">' + FLUXO.slice(i + 1).map(function (e) { return '<button class="bt ' + (e == "Encerrada" ? "dc" : "") + '" type="button" data-acao="ocMover" data-id="' + o.id + '" data-v="' + e + '">' + (e == "Família comunicada" ? "Comunicar a família" : e == "Encerrada" ? "Encerrar" : "Passar para " + e.toLowerCase()) + "</button>"; }).join("") + "</div>" : pode ? "" : so()) +
       '<ul class="lista">' + o.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.st) + '</div><div class="d">' + fdc(x.em) + (x.por ? " · " + esc(x.por) : "") + "</div></div></li>"; }).join("") + "</ul></section></div>";

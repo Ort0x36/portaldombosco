@@ -183,15 +183,16 @@
     portaria: [["Registrar atraso", "#/portaria/atraso", "relogio", "atrasado chegou tarde"], ["Saída antecipada", "#/portaria/saida", "saida", "buscar sair cedo autorizado"], ["Registrar visitante", "#/portaria/visitantes", "visitante", "visita entrada fornecedor"]],
     coordenacao: [["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying violência"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Guardar celular", "#/ocorrencias/celular", "lista", "celular guarda"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Procurar quem está faltando", "#/alunos/busca-ativa", "busca", "faltas busca ativa"]],
     secretaria: [["Novo pedido", "#/pedidos/novo", "pedidos", "declaração histórico transferência requerimento boleto"], ["Nova família interessada", "#/matriculas/novo", "matriculas", "matrícula visita interessado"], ["Aprovar autorizados", "#/pedidos?f=autorizados", "alunos", "autorizado buscar"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"]],
-    direcao: [["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Registrar ausência de funcionário", "#/funcionarios/ausencias", "funcionarios", "atestado falta desligamento demissão"], ["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying"], ["Encerrar o acesso de alguém", "#/config/contas", "config", "demissão desligar senha conta acesso"]]
+    direcao: [["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Registrar ausência de funcionário", "#/funcionarios/ausencias", "funcionarios", "atestado falta desligamento demissão"], ["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying"], ["Encerrar o acesso de alguém", "#/config/contas", "config", "demissão desligar senha conta acesso"], ["Importar planilha", "#/implantacao/importar", "pedidos", "importar planilha csv excel implantação alunos funcionários"], ["Ver resultados e metas", "#/resultados", "painel", "receita meta matrícula site visitas financeiro"]]
   };
   function abrir(el) { fecharCamadas(true); el.hidden = false; document.getElementById("veu2").hidden = false; document.documentElement.classList.add("camada-on"); }
   function fecharCamadas(silencio) {
-    ["acoes", "busca-g", "demo", "veu2"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = true; });
+    ["acoes", "busca-g", "demo", "dlg", "veu2"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = true; });
     document.documentElement.classList.remove("camada-on");
     if (!silencio && ultimoFoco && document.body.contains(ultimoFoco)) ultimoFoco.focus({ preventScroll: true });
   }
   var ultimoFoco = null;
+  U.abrirCamada = function (el) { ultimoFoco = document.activeElement; abrir(el); }; U.fecharCamadas = fecharCamadas;
   A.fecharCamadas = function () { fecharCamadas(); };
   A.abrirAcoes = function (b) {
     if (!P.perfil) return;
@@ -218,7 +219,7 @@
     if (acs.length) h += '<p class="bg-g">' + (n ? "Ações" : "Sugestões para você") + '</p><ul class="acoes-l">' + acs.slice(0, 6).map(function (x) { return '<li><a href="' + x[1] + '" data-acao="irAcao" data-h="' + x[1] + '">' + ic(x[2]) + "<span>" + esc(x[0]) + "</span>" + ic("seta") + "</a></li>"; }).join("") + "</ul>";
     if (n.length >= 2) {
       var turmasProf = pf == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null;
-      var al = pf == "direcao" || pf == "secretaria" || pf == "coordenacao" || pf == "portaria" || pf == "professor" ? B.A.filter(function (a) { return (!turmasProf || turmasProf.indexOf(a.turma) > -1) && norm(a.nome).indexOf(n) > -1; }).slice(0, 6) : [];
+      var al = pf == "direcao" || pf == "secretaria" || pf == "coordenacao" || pf == "portaria" || pf == "professor" ? B.A.filter(function (a) { return P.ativo(a) && (!turmasProf || turmasProf.indexOf(a.turma) > -1) && norm(a.nome).indexOf(n) > -1; }).slice(0, 6) : [];
       if (al.length) h += '<p class="bg-g">Alunos</p><ul class="acoes-l">' + al.map(function (a) {
         var dest = pf == "portaria" ? [["Atraso", "#/portaria/atraso/" + a.id], ["Saída", "#/portaria/saida/" + a.id]] : pf == "professor" ? [["Registrar ocorrência", "#/ocorrencias/nova?aluno=" + a.id]] : [["Ficha", "#/alunos/" + a.id]];
         return '<li class="bg-al">' + av(a.nome) + '<span class="bg-n"><b>' + esc(a.nome) + "</b><small>" + esc(U.nomeT(a.turma)) + '</small></span><span class="bg-b">' + dest.map(function (d) { return '<a class="bt dc" href="' + d[1] + '" data-acao="irAcao" data-h="' + d[1] + '">' + d[0] + "</a>"; }).join("") + "</span></li>";
@@ -276,4 +277,3 @@
     return '<section class="cx hoje"><h2>Precisa de você hoje</h2>' + (L.length ? '<ul class="lista">' + L.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic(x[1]) + '</span><div><a class="t" href="' + x[4] + '" style="text-decoration:none;color:inherit">' + esc(x[2]) + '</a><div class="d">' + esc(x[3]) + "</div></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nada pendente agora.</p>') + "</section>";
   };
 })();
-P.iniciar();
