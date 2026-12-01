@@ -880,6 +880,16 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .bus-bt kbd{font-size:14px}
 @media (min-width:981px){html.com-acoes .reg-bt{background:var(--marinho);color:var(--on-brand)}}
 .arquivo{border-style:dashed}
+/* ---------- C4: conta visível e Sair fora da lista de telas ---------- */
+.m-conta{display:flex;gap:10px;align-items:center;padding:4px 4px 14px;margin-bottom:10px;border-bottom:1px solid var(--linha)}
+.m-conta div{display:grid;line-height:1.25;min-width:0}.m-conta b{font-size:16px}.m-conta small{font-size:14px;color:var(--suave)}
+.m-sair-w{margin-top:10px;padding-top:10px;border-top:1px solid var(--linha)}
+.m-sair{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--tinta);font:600 16px var(--f-tx);cursor:pointer;text-align:left}
+.m-sair:hover{background:var(--nuvem)}.m-sair svg{width:22px;height:22px;color:var(--suave)}
+.conta-topo{display:flex;align-items:center}
+.conta-topo:empty{display:none}
+@media (max-width:639px){.conta-topo .ds-conta-n{display:none}.conta-topo .ds-conta-bt{padding:4px;border:0}}
+@media (max-width:419px){.conta-topo{display:none}}
 
 /* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
 .tela-login main,.com-login main{padding:0}
@@ -1043,6 +1053,7 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
   <div class="temas temas-topo" role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div>
   <button class="bus-bt" type="button" data-acao="abrirBusca" aria-label="O que você quer fazer? Buscar ações, alunos e telas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
   <button class="reg-bt" type="button" data-acao="abrirAcoes" aria-haspopup="dialog" aria-controls="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
+  <div id="conta-topo" class="conta-topo"></div>
   <button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
  </div></header>
 </div>
@@ -2197,10 +2208,13 @@ var P = (function () {
       var L = MENUS[perfil], ativo = null;
       L.forEach(function (it) { if (cur == it[0] || (!ativo && r.mod == it[0].split("/")[0])) ativo = it[0]; });
       L.forEach(function (it) { if (cur == it[0]) ativo = it[0]; });
-      h = '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
+      // C4 (E-05): quem está logado aparece no topo do menu e no botão da conta; Sair sai da lista de telas
+      var cc = conta, car = cc ? (cc.cargo || (FU[cc.func] && FU[cc.func].cargo) || PERFIS[perfil].papel) : "";
+      h = (cc ? '<div class="m-conta"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(cc.nome)) + '</span><div><b>' + esc(cc.nome) + "</b><small>" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</small></div></div>" : "") + '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
         var n = contagem(it[0]);
         return '<li><a href="#/' + it[0] + '"' + (ativo == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-      }).join("") + '<li><a href="#/" data-acao="sair">' + ic("saida") + "<span>Sair</span></a></li></ul>";
+      }).join("") + "</ul>" + (cc ? '<div class="m-sair-w"><button class="m-sair" type="button" data-acao="sair">' + ic("saida") + "<span>Sair</span></button></div>" : "");
+      var ct = document.getElementById("conta-topo"); if (ct) ct.innerHTML = cc ? DS.conta({ nome: cc.nome, papel: PERFIS[perfil].nome, acao: "abrirConta" }) : "";
     }
     box.innerHTML = h;
     document.querySelectorAll("[data-perfil-sel]").forEach(function (s) {
@@ -2283,7 +2297,11 @@ var P = (function () {
     });
     window.addEventListener("hashchange", render);
     ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
-    ACOES.sair = function () { if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
+    ACOES.abrirConta = function () {
+      if (!conta) return; var car = conta.cargo || (FU[conta.func] && FU[conta.func].cargo) || PERFIS[perfil].papel;
+      DS.camada.abrir({ titulo: "Sua conta", lado: "baixo", corpoHtml: '<div class="ds-conta-topo"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(conta.nome)) + '</span><div><b>' + esc(conta.nome) + "</b><br><span class=\"muted\">" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</span><br><span class=\"muted\">" + esc(conta.login) + "</span></div></div>" + DS.botao({ rotulo: "Sair", tipo: "discreto", largo: true, acao: "sair", icone: "voltar" }) + '<p class="nota">Sair encerra a sessão neste aparelho. Na prévia, a troca de pessoa é pelo botão Contas de demonstração, na faixa do topo.</p>' });
+    };
+    ACOES.sair = function () { if (typeof DS != "undefined") DS.camada.fecharTudo(true); if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
     marcarTema(); corBarra();
     // Restaurar: volta exatamente ao estado inicial da demonstração (dados, contas e telas); recarrega para limpar o que ficou na memória
     ACOES.restaurar = function () {

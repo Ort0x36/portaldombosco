@@ -243,10 +243,13 @@ var P = (function () {
       var L = MENUS[perfil], ativo = null;
       L.forEach(function (it) { if (cur == it[0] || (!ativo && r.mod == it[0].split("/")[0])) ativo = it[0]; });
       L.forEach(function (it) { if (cur == it[0]) ativo = it[0]; });
-      h = '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
+      // C4 (E-05): quem está logado aparece no topo do menu e no botão da conta; Sair sai da lista de telas
+      var cc = conta, car = cc ? (cc.cargo || (FU[cc.func] && FU[cc.func].cargo) || PERFIS[perfil].papel) : "";
+      h = (cc ? '<div class="m-conta"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(cc.nome)) + '</span><div><b>' + esc(cc.nome) + "</b><small>" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</small></div></div>" : "") + '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
         var n = contagem(it[0]);
         return '<li><a href="#/' + it[0] + '"' + (ativo == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-      }).join("") + '<li><a href="#/" data-acao="sair">' + ic("saida") + "<span>Sair</span></a></li></ul>";
+      }).join("") + "</ul>" + (cc ? '<div class="m-sair-w"><button class="m-sair" type="button" data-acao="sair">' + ic("saida") + "<span>Sair</span></button></div>" : "");
+      var ct = document.getElementById("conta-topo"); if (ct) ct.innerHTML = cc ? DS.conta({ nome: cc.nome, papel: PERFIS[perfil].nome, acao: "abrirConta" }) : "";
     }
     box.innerHTML = h;
     document.querySelectorAll("[data-perfil-sel]").forEach(function (s) {
@@ -329,7 +332,11 @@ var P = (function () {
     });
     window.addEventListener("hashchange", render);
     ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
-    ACOES.sair = function () { if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
+    ACOES.abrirConta = function () {
+      if (!conta) return; var car = conta.cargo || (FU[conta.func] && FU[conta.func].cargo) || PERFIS[perfil].papel;
+      DS.camada.abrir({ titulo: "Sua conta", lado: "baixo", corpoHtml: '<div class="ds-conta-topo"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(conta.nome)) + '</span><div><b>' + esc(conta.nome) + "</b><br><span class=\"muted\">" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</span><br><span class=\"muted\">" + esc(conta.login) + "</span></div></div>" + DS.botao({ rotulo: "Sair", tipo: "discreto", largo: true, acao: "sair", icone: "voltar" }) + '<p class="nota">Sair encerra a sessão neste aparelho. Na prévia, a troca de pessoa é pelo botão Contas de demonstração, na faixa do topo.</p>' });
+    };
+    ACOES.sair = function () { if (typeof DS != "undefined") DS.camada.fecharTudo(true); if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
     marcarTema(); corBarra();
     // Restaurar: volta exatamente ao estado inicial da demonstração (dados, contas e telas); recarrega para limpar o que ficou na memória
     ACOES.restaurar = function () {
