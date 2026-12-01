@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://portaldombosco.vercel.app/sitemap.xml

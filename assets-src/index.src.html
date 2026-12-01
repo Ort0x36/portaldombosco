@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal Dom Bosco | Equipe</title>
+<meta name="description" content="Prévia do portal interno do Colégio Dom Bosco Vila Matilde: portaria, matrículas 2027, ocorrências, pedidos das famílias e equipe num lugar só. Dados fictícios.">
+{{ROBOTS}}
+<meta name="theme-color" content="#0B1F49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Portal Dom Bosco | Equipe">
+<meta property="og:description" content="A rotina da escola num lugar só: portaria, matrículas, ocorrências e pedidos das famílias. Prévia com dados fictícios.">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:image" content="{{SITE}}og-image.jpg?v={{OG_VER}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(h){h.classList.add("js");try{if(sessionStorage.getItem("pdb-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("sem-intro")}catch(e){}setTimeout(function(){h.classList.add("sem-intro","intro-fim","pronto")},4000)})(document.documentElement)</script>
+<style>
+{{CSS}}
+/* abertura com a marca (modelo abertura-marca.html): crachá com o visto do monograma */
+:root{--in-fundo:#0B1F49;--in-cor:#fff;--in-destaque:#FF891C}
+#intro{display:none}
+.js #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--in-fundo);color:var(--in-cor);transition:transform .7s cubic-bezier(.75,0,.2,1),visibility 0s .7s}
+.sem-intro #intro{display:none!important}
+.js:not(.sem-intro):not(.intro-fim) body{overflow:hidden}
+#intro.sai{transform:translateY(-100%);visibility:hidden}
+.in-c{display:grid;justify-items:center;gap:12px;width:min(320px,80vw);text-align:center}
+.in-s{width:150px;height:105px}
+.in-s svg{width:100%;height:100%;overflow:visible}
+.in-s svg>*{opacity:0;transform:translateY(24px);animation:inSobe .7s cubic-bezier(.2,.9,.3,1.2) forwards}
+.in-s svg>*:nth-child(2){animation-delay:.18s}.in-s svg>*:nth-child(3){animation-delay:.3s}.in-s svg>*:nth-child(4){animation-delay:.46s}
+@keyframes inSobe{to{opacity:1;transform:none}}
+.in-n{font:700 clamp(38px,11vw,52px)/1 var(--f-tt,sans-serif);color:var(--in-cor);letter-spacing:.02em;opacity:0;animation:inFade .5s .45s forwards}
+.in-n span{color:var(--in-destaque)}
+.in-t{font:700 13px/1.3 var(--f-tx,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#BFE9E7;opacity:0;animation:inFade .5s .6s forwards}
+@keyframes inFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.in-p{position:relative;width:100%;height:30px;margin-top:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.in-p i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--in-destaque);opacity:.3;animation:inBarra 1.3s .2s cubic-bezier(.4,0,.2,1) forwards}
+.in-p .in-peca{position:absolute;top:3px;width:48px;height:24px;left:-50px;animation:inPeca 1.3s .2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes inBarra{to{width:100%}}
+@keyframes inPeca{to{left:calc(100% - 48px)}}
+.js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .55s,transform .65s cubic-bezier(.2,.9,.3,1.15)}
+.js:not(.sem-intro) .hero .lead,.js:not(.sem-intro) .hero .ctas{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.pronto .hero h1 .w{opacity:1;transform:none}
+.pronto .hero h1 .w:nth-child(2){transition-delay:.07s}.pronto .hero h1 .w:nth-child(3){transition-delay:.14s}.pronto .hero h1 .w:nth-child(4){transition-delay:.21s}.pronto .hero h1 .w:nth-child(5){transition-delay:.3s}.pronto .hero h1 .w:nth-child(6){transition-delay:.38s}
+.pronto .hero .lead,.pronto .hero .ctas{opacity:1!important;transform:none!important}
+.pronto .hero .lead{transition-delay:.45s!important}.pronto .hero .ctas{transition-delay:.55s!important}
+@media (prefers-reduced-motion:reduce){.js .hero h1 .w{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body class="sem-perfil">
+<div id="intro" aria-hidden="true"><div class="in-c">
+ <div class="in-s">{{MONO_INTRO}}</div>
+ <div class="in-n">Portal <span>Dom Bosco</span></div>
+ <div class="in-t">Equipe · Vila Matilde</div>
+ <div class="in-p"><i></i><svg class="in-peca" viewBox="0 0 48 24" aria-hidden="true"><rect x="6" y="2" width="36" height="20" rx="4" fill="#fff"/><rect x="6" y="2" width="10" height="20" rx="4" fill="#239394"/><rect x="12" y="2" width="4" height="20" fill="#239394"/><path d="M22 12.5l4 4 9-9" fill="none" stroke="#FF891C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo">
+ <div class="faixa" role="note">Prévia com dados fictícios</div>
+ <header id="hd"><div class="hd">
+  <a class="logo" href="#/" aria-label="Portal Dom Bosco, Equipe: tela de entrada">{{MONO}}<span class="lt"><b>Portal Dom Bosco</b><small>Equipe</small></span></a>
+  <div class="quem"><label for="perfil-topo">Ver como</label><select class="sel" id="perfil-topo" data-perfil-sel></select></div>
+  <button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+ </div></header>
+</div>
+<div class="casca">
+ <nav class="menu" id="menu" aria-label="Menu do portal">
+  <div class="mperfil"><label for="perfil-menu">Ver o portal como</label><select class="sel" id="perfil-menu" data-perfil-sel></select></div>
+  <div id="menu-itens"><ul>
+   <li><a href="#/painel">Direção</a></li><li><a href="#/matriculas">Secretaria</a></li><li><a href="#/ocorrencias">Coordenação</a></li><li><a href="#/portaria">Portaria</a></li><li><a href="#/professor">Professor</a></li>
+  </ul></div>
+  <div class="mpe">
+   <p>Prévia com dados fictícios. As ações ficam guardadas só neste aparelho.</p>
+   <button class="bt dc" type="button" data-acao="restaurar">Restaurar a prévia</button>
+   <p class="cred">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
+  </div>
+ </nav>
+ <main id="conteudo" tabindex="-1">
+  <noscript><p class="sem-js">O portal precisa do JavaScript ligado para funcionar.</p></noscript>
+  <div class="entrada" id="entrada">
+   <section class="hero" aria-labelledby="t-entrada">
+    <div class="tx">
+     <span class="eb" id="saud">Colégio Dom Bosco Vila Matilde</span>
+     <h1 id="t-entrada"><span class="w">A</span> <span class="w">rotina</span> <span class="w">da</span> <span class="w">escola</span> <span class="w"><em>num</em></span> <span class="w"><em>lugar só</em></span></h1>
+     <p class="lead">Portaria, matrículas 2027, ocorrências, pedidos das famílias e equipe no mesmo portal, no computador da secretaria e no celular da portaria. Escolha abaixo como quer entrar: cada pessoa vê só o que precisa.</p>
+    </div>
+    <div class="cena so-desk" aria-hidden="true">{{ESCOLA}}
+     <div class="bolha b1">{{ico:relogio}}<span><b>07:42 Atraso registrado</b>Mensagem pronta para a mãe</span></div>
+     <div class="bolha b2">{{ico:calendario}}<span><b>Visita pedida pelo site</b>Já está no funil da secretaria</span></div>
+    </div>
+   </section>
+   <section aria-labelledby="t-perfis" class="ph">
+    <h2 id="t-perfis">Entrar como</h2>
+    <p class="sub">Na prévia não tem senha. No portal de verdade, cada pessoa da equipe tem o seu login. Alunos e famílias usam outro portal, só com os próprios dados.</p>
+   </section>
+   <div class="perfis">
+    <a class="perfil" href="#/painel" data-perfil="direcao">{{ico:alvo}}<b>Direção</b><span>O dia da escola em números, matrículas, rematrícula e equipe.</span><span class="vai">Entrar</span></a>
+    <a class="perfil" href="#/matriculas" data-perfil="secretaria">{{ico:doc}}<b>Secretaria</b><span>Funil de matrículas, pedidos das famílias e fichas dos alunos.</span><span class="vai">Entrar</span></a>
+    <a class="perfil" href="#/ocorrencias" data-perfil="coordenacao">{{ico:lampada}}<b>Coordenação</b><span>Ocorrências, alunos e aulas sem professor.</span><span class="vai">Entrar</span></a>
+    <a class="perfil" href="#/portaria" data-perfil="portaria">{{ico:escudo}}<b>Portaria</b><span>Atrasos, saídas antecipadas e visitantes, no celular.</span><span class="vai">Entrar</span></a>
+    <a class="perfil" href="#/professor" data-perfil="professor">{{ico:lousa}}<b>Professor</b><span>Só as suas turmas, a chamada e as ocorrências que abriu.</span><span class="vai">Entrar</span></a>
+   </div>
+    <div class="cena so-cel" aria-hidden="true">{{ESCOLA2}}
+     <div class="bolha b1">{{ico:relogio}}<span><b>07:42 Atraso registrado</b>Mensagem pronta para a mãe</span></div>
+     <div class="bolha b2">{{ico:calendario}}<span><b>Visita pedida pelo site</b>Já está no funil da secretaria</span></div>
+    </div>
+   <section class="liga" aria-labelledby="t-liga">
+    <h2 id="t-liga">Ligado ao site de matrículas</h2>
+    <p>Quando uma família pede visita no site da escola, o pedido entra aqui como "Interessado, origem: site", com os filhos, a série de 2027 e o período. Teste: preencha o formulário de visita em <a href="https://dombosco-eta.vercel.app/#visita" target="_blank" rel="noopener">dombosco-eta.vercel.app</a> e toque no link da prévia que aparece depois do envio.</p>
+   </section>
+   <div class="aviso-p">
+    <p>Todos os nomes, telefones e registros desta prévia foram gerados por computador. Nada aqui é de aluno, família ou funcionário real. O que você fizer fica guardado só neste aparelho.</p>
+    <button class="bt ln" type="button" data-acao="restaurar">Restaurar a prévia</button>
+   </div>
+  </div>
+  <div id="app" hidden></div>
+ </main>
+</div>
+<footer><div class="fw">
+ <p class="rod-av">Prévia com dados fictícios. O portal real conversa com a Secretaria Escolar Digital, a plataforma pedagógica e a educbank, sem substituir nenhum deles.</p>
+ <div class="rod-fim">
+  <p>&copy; 2026 Colégio Dom Bosco Vila Matilde · Portal da equipe</p>
+  <p class="credito">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
+ </div>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{{JS}}
+</script>
+</body>
+</html>
