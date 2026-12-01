@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Componentes DS | Portais Dom Bosco</title>
+<script>(function(h){h.classList.add("js");try{var t=new URLSearchParams(location.search).get("tema");if(t)h.setAttribute("data-tema",t)}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="ds.css">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(../../site/fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400 700;src:url(../../site/fonts/figtree.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--f-tx)}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:20px}
+.grade{display:grid;gap:16px;align-items:start}
+@media (min-width:760px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h2.sec{font:700 22px/1.2 var(--f-tt);color:var(--brand);margin:16px 0 0}
+form{display:grid;gap:16px}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<div id="toast"></div>
+<script src="ds.js"></script>
+<script>
+(function(){
+"use strict";
+var m=document.getElementById("m"), h="";
+h+=DS.cabecalho({area:"Ocorrências",titulo:"OC-0314: Violência",sobre:"27/11/2026 às 10:12 · Pátio · registrada por Bruna Melo",trilha:[{rotulo:"Ocorrências",href:"#/ocorrencias"},{rotulo:"OC-0314"}],acao:DS.botao({rotulo:"Comunicar a família",tipo:"primario",acao:"abrirConfirmar",id:"bt-conf"})});
+h+=DS.cabecalho({area:"Portaria",titulo:"Registrar atraso",voltar:{href:"#/portaria",rotulo:"Voltar para a portaria"}});
+h+='<h2 class="sec">Botões</h2><div class="ds-acoes" id="botoes">'+["primario","secundario","discreto","perigoso","ok","whats","texto"].map(function(t){return DS.botao({rotulo:"Botão "+t,tipo:t})}).join("")+DS.botao({rotulo:"Desabilitado",tipo:"primario",desabilitado:true})+DS.botao({rotulo:"Enviar o código",tipo:"secundario",acao:"enviar",id:"bt-enviar"})+DS.botao({rotulo:"Vou",tipo:"secundario",acao:"vou",umClique:true,id:"bt-vou"})+'</div><p>Cliques em "Vou": <b id="vou-n">0</b></p>';
+h+='<h2 class="sec">Status</h2><div class="ds-acoes" id="status">'+[["ok","Confirmada"],["atencao","Vence hoje"],["perigo","Não autorizado"],["info","Família comunicada"],["neutro","Leve"],["restrito","Acesso restrito"]].map(function(x){return DS.status(x[0],x[1])}).join("")+'</div>';
+h+='<h2 class="sec">Alertas</h2><div class="grade">'+DS.alerta({tom:"perigo",titulo:"Não autorizado: não libere a aluna",texto:"Essa pessoa não está na lista de autorizados."})+DS.alerta({tom:"atencao",titulo:"Avaliar a comunicação ao Conselho Tutelar",texto:"Violência envolvendo aluno."})+DS.alerta({tom:"ok",titulo:"Atraso registrado",texto:"A família foi avisada."})+DS.alerta({tom:"info",titulo:"Você consulta esta tela",texto:"Quem registra é a portaria."})+'</div>';
+h+='<h2 class="sec">Números</h2><div class="ds-nums">'+DS.numero({valor:11,rotulo:"Atrasos hoje",sub:"3 no turno da tarde",href:"#/portaria/hoje?f=atraso",tom:"atencao"})+DS.numero({valor:480,rotulo:"Presentes",sub:"estimativa"})+DS.numero({valor:6,rotulo:"Aulas sem professor",href:"#/funcionarios/substituicoes",tom:"perigo"})+'</div>';
+h+='<div class="grade">'+DS.precisa({itens:[{tom:"atencao",icone:"relogio",titulo:"6 pedidos vencendo",texto:"Prazo até amanhã ou vencido.",href:"#/pedidos?f=vencendo"},{tom:"perigo",icone:"alerta",titulo:"1 autorizado para aprovar",texto:"Pedido pelo Portal da Família.",href:"#/pedidos?f=autorizados"}]})+DS.cartao({titulo:"Últimos registros",link:{href:"#/portaria/hoje",rotulo:"Ver todos"},corpoHtml:DS.lista([{hora:"07:42",titulo:"Atraso: Pedro Ribeiro Santos",texto:"7º ano · Manhã · Trânsito"},{hora:"10:20",titulo:"Saída: Laura Ribeiro Santos",texto:"Com Camila (mãe), documento conferido"}])})+'</div>';
+h+=DS.cartao({titulo:"Sem registros",corpoHtml:DS.vazio({titulo:"Nenhuma ocorrência aguardando ciência",texto:"Quando a coordenação comunicar uma família, ela aparece aqui até a família confirmar a leitura.",acao:DS.botao({rotulo:"Ver todas as ocorrências",tipo:"secundario",href:"#/ocorrencias"})})});
+h+=DS.vazio({tom:"bloqueio",titulo:"Esta tela é só da direção",texto:"Resultados e metas mostram receita e metas da escola.",acao:DS.botao({rotulo:"Ir para o início",tipo:"secundario",href:"#/"})});
+h+='<h2 class="sec">Tabela que vira cartão</h2>'+DS.cartao({titulo:"Ocorrências",corpoHtml:DS.tabela({rotulo:"Ocorrências",colunas:[{t:"Ocorrência",principal:true},{t:"Situação",status:true},{t:"Aluno",cartao:true},{t:"Data",cartao:true},{t:"Local"},{t:"Registrada por"}],linhas:[{href:"#/ocorrencias/OC-0314",cells:["OC-0314 · Violência",DS.status("perigo","Grave")+DS.status("atencao","Em acompanhamento"),"Pedro Ribeiro Santos","27/11","Pátio","Bruna Melo"]},{href:"#/ocorrencias/OC-0341",cells:["OC-0341 · Uso de celular",DS.status("neutro","Leve")+DS.status("info","Família comunicada"),"Laura Ribeiro Santos","30/11","Sala de aula","Patrícia Moura"]}]})});
+h+='<h2 class="sec">Abas e passos</h2>'+DS.abas({itens:[{href:"#a",rotulo:"Em aberto",cont:14},{href:"#b",rotulo:"Aguardando ciência",cont:4},{href:"#c",rotulo:"Encerradas"}],atual:"#a",rotulo:"Partes de Ocorrências"})+DS.passos(["Escolher","Enviar","Conferir","Importar"],3);
+h+='<h2 class="sec">Formulário</h2><form id="f" data-ds-demo novalidate>'+DS.campo({id:"f-cpf",nome:"cpf",rotulo:"CPF",mascara:"cpf",ajuda:"11 números. Os pontos entram sozinhos."})+DS.campo({id:"f-tel",nome:"tel",rotulo:"Celular com DDD",mascara:"telefone"})+DS.campo({id:"f-u",nome:"u",rotulo:"E-mail ou CPF",mascara:"email-cpf"})+DS.campo({id:"f-cod",nome:"cod",rotulo:"Código",mascara:"codigo"})+DS.campo({id:"f-s",nome:"s",rotulo:"Senha",tipo:"senha"})+DS.campo({id:"f-sel",nome:"sel",rotulo:"Turno",tipo:"select",opcoes:["Manhã","Tarde"],valor:"Tarde"})+DS.campo({id:"f-obs",nome:"obs",rotulo:"Observação",tipo:"area",opcional:true})+DS.opcoes({nome:"motivo",legenda:"Motivo",itens:["Trânsito","Consulta médica","Perdeu a hora"],grande:true})+DS.aoSalvar(["a família recebe a mensagem no WhatsApp","o atraso entra nos registros de hoje"])+DS.botao({rotulo:"Registrar atraso",tipo:"primario",submit:true,grande:true})+'</form><p>Envios aceitos: <b id="env-n">0</b></p>';
+h+='<h2 class="sec">Camadas e conta</h2><div class="ds-acoes">'+DS.botao({rotulo:"Abrir gaveta",tipo:"secundario",acao:"gaveta",id:"bt-gav"})+DS.botao({rotulo:"Toast com desfazer",tipo:"discreto",acao:"toastDesf",id:"bt-toast"})+DS.conta({nome:"Helena Duarte",papel:"Direção"})+'</div><p>Desfeito: <b id="desf">não</b>. Confirmado: <b id="conf">não</b>.</p>';
+m.innerHTML=h;
+var A={
+ vou:function(){var n=document.getElementById("vou-n");n.textContent=+n.textContent+1},
+ enviar:function(b){DS.enviando(b,{texto:"Enviando o código"}).then(function(){DS.toast("Prévia: no portal real, o código vai para o WhatsApp.",{tipo:"info"})})},
+ abrirConfirmar:function(){DS.confirmar({titulo:"Comunicar a família agora?",texto:"A mensagem vai para Camila e André.",motivo:{rotulo:"Motivo"},aoSalvar:["a família recebe a mensagem","a ocorrência fica como Família comunicada"],confirmar:"Comunicar a família",aoConfirmar:function(mo){document.getElementById("conf").textContent="sim: "+mo;DS.toast("Família comunicada.")}})},
+ gaveta:function(){DS.camada.abrir({titulo:"Interessado: Juliana Teixeira",lado:"direita",corpoHtml:"<p>Etapa: Visita agendada.</p>"+DS.campo({id:"g-n",nome:"n",rotulo:"Nota"})+DS.botao({rotulo:"Avançar",tipo:"secundario"})})},
+ toastDesf:function(){DS.toast("Resposta registrada: Vou.",{desfazer:function(){document.getElementById("desf").textContent="sim"}})},
+ abrirConta:function(){DS.camada.abrir({titulo:"Sua conta",lado:"baixo",corpoHtml:'<div class="ds-conta-topo"><span class="ds-ini">HD</span><div><b>Helena Duarte</b><br>Direção</div></div>'+DS.botao({rotulo:"Sair",tipo:"discreto",largo:true})})}
+};
+document.addEventListener("click",function(e){var a=e.target.closest("[data-acao]");if(a&&A[a.dataset.acao]){e.preventDefault();A[a.dataset.acao](a,e)}});
+document.addEventListener("submit",function(e){var f=e.target;if(!f.matches("[data-ds-demo]"))return;e.preventDefault();DS.limparErros(f);var ok=true;
+ if(DS.digitos(f.cpf.value).length!=11){DS.erroCampo(f,"cpf","Digite o CPF com 11 números.");ok=false}
+ if(DS.digitos(f.tel.value).length<10){DS.erroCampo(f,"tel","Digite o celular com DDD.",!ok);ok=false}
+ if(!ok)return;var n=document.getElementById("env-n");n.textContent=+n.textContent+1;DS.toast("Atraso registrado.")});
+})();
+</script>
+</body>
+</html>

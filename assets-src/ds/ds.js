@@ -269,7 +269,7 @@ var DS = (function () {
       var b = e.target.querySelector("[type=submit][data-um-clique]");
       if (!b) return;
       if (b.dataset.dsOcupado) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-      umClique(b); setTimeout(function () { if (d.body.contains(b) && b.dataset.dsOcupado) b.disabled = true; }, 0);
+      umClique(b); b.disabled = true;
     }, true);
     d.addEventListener("keydown", function (e) {
       var el = aberta(); if (!el) return;
