@@ -193,7 +193,18 @@
     if (gaveta) h += gaveta;
     if (V.destaque) {
       var dz = V.destaque; V.destaque = null;
-      P.aoRender(function () { var el = document.getElementById("ld-" + dz); if (!el) return; el.classList.add("chegou"); var y = el.getBoundingClientRect().top + scrollY - 160; if (!gaveta) scrollTo({ top: Math.max(0, y), behavior: P.reduz ? "auto" : "smooth" }); });
+      P.aoRender(function () {
+        var el = document.getElementById("ld-" + dz); if (!el || gaveta) return;
+        // espera a abertura com a marca sair (a página fica travada enquanto ela está na tela) e centraliza a linha
+        var t0 = Date.now();
+        (function rolar() {
+          var h = document.documentElement;
+          if (!h.classList.contains("pronto") && !h.classList.contains("sem-intro") && Date.now() - t0 < 4500) return setTimeout(rolar, 120);
+          el.classList.remove("chegou"); void el.offsetWidth; el.classList.add("chegou");
+          var y = el.getBoundingClientRect().top + scrollY - (innerHeight - el.offsetHeight) / 2;
+          scrollTo({ top: Math.max(0, y), behavior: P.reduz ? "auto" : "smooth" });
+        })();
+      });
     }
     return h;
   }

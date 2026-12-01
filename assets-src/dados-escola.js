@@ -60,8 +60,12 @@ var DADOS = (function () {
 
     // ----- funcionários (60) -----
     var nf = 0;
+    // cargo no feminino ou no masculino conforme o nome sorteado
+    var PARES = [["Diretor", "Diretora"], ["Coordenador", "Coordenadora"], ["Professor", "Professora"], ["Porteiro", "Porteira"], ["Inspetor", "Inspetora"], ["Secretário", "Secretária"], ["Cozinheiro", "Cozinheira"], ["Bibliotecário", "Bibliotecária"], ["Orientador", "Orientadora"], ["administrativo", "administrativa"]];
+    function generoCargo(c, fem) { PARES.forEach(function (p) { c = c.replace(new RegExp("\\b" + p[1] + "\\b"), p[0]); }); if (fem) PARES.forEach(function (p) { c = c.replace(new RegExp("\\b" + p[0] + "\\b"), p[1]); }); return c; }
     function func(cargo, setor, turno, extra) {
       var fem = chance(.7), nome = (fem ? pick(MULHERES) : pick(HOMENS)) + " " + pick(SOBRE);
+      cargo = generoCargo(cargo, fem);  // só texto: não muda nenhum sorteio
       var f = { id: "f" + pad(++nf), nome: nome, cargo: cargo, setor: setor, turno: turno, tel: tel(), desde: ri(2006, 2025), vinculo: "CLT", carga: /Professor/.test(cargo) && !/Educação Infantil|Fundamental I$/.test(cargo) ? ri(12, 32) + " aulas por semana" : turno == "Integral" ? "44 horas por semana" : ri(20, 30) + " horas por semana" };
       for (var k in extra) f[k] = extra[k];
       F.push(f); return f;
@@ -97,7 +101,7 @@ var DADOS = (function () {
       f.docs = [];
       f.docs.push({ nome: "ASO periódico", val: addDias(HOJE, ri(-40, 330)) });
       f.docs.push({ nome: "Certidão de antecedentes criminais", val: addDias(HOJE, ri(-20, 340)) });
-      var lida = /Professor|Auxiliar de classe|Inspetor|Porteiro|Coordena|Orientadora|Diretor|Secretária/.test(f.cargo);
+      var lida = /Professor|Auxiliar de classe|Inspetor|Porteir|Coordena|Orientador|Diretor|Secretári/.test(f.cargo);
       if (lida ? chance(.58) : chance(.3)) f.docs.push({ nome: "Primeiros socorros (Lei Lucas)", val: addDias(HOJE, ri(-25, 320)) });
     });
 

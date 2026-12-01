@@ -26,7 +26,7 @@ var P = (function () {
     secretaria: { nome: "Secretaria", pessoa: "Rosana Lima", papel: "Secretária escolar", home: "matriculas" },
     coordenacao: { nome: "Coordenação", pessoa: "Patrícia Moura", papel: "Coordenadora pedagógica", home: "ocorrencias" },
     portaria: { nome: "Portaria", pessoa: "Antônio Ferreira", papel: "Porteiro", home: "portaria" },
-    professor: { nome: "Professor", pessoa: (B.F.filter(function (f) { return f.disc == "Língua Portuguesa"; })[0] || {}).nome || "Professor", papel: "Professor de Língua Portuguesa", home: "professor" }
+    professor: { nome: "Professor", pessoa: (B.F.filter(function (f) { return f.disc == "Língua Portuguesa"; })[0] || {}).nome || "Professor", papel: (B.F.filter(function (f) { return f.disc == "Língua Portuguesa"; })[0] || {}).cargo || "Professor", home: "professor" }
   };
   var ORDEM = ["direcao", "secretaria", "coordenacao", "portaria", "professor"];
   var MODS = [

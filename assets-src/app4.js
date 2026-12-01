@@ -123,7 +123,7 @@
   A.dFiltro = function (b) { V.dF = b.dataset.v; P.rerender(true); };
   A.docLembrar = function (b) { P.log("Lembrou um funcionário de renovar documento"); P.salvar(); P.toast("Prévia: no sistema real, " + P.func(b.dataset.id).nome.split(" ")[0] + " recebe o lembrete no WhatsApp."); };
   function telaEscala() {
-    var por = B.F.filter(function (f) { return f.cargo == "Porteiro"; }), ins = B.F.filter(function (f) { return f.cargo == "Inspetor de alunos"; });
+    var por = B.F.filter(function (f) { return /^Porteir/.test(f.cargo); }), ins = B.F.filter(function (f) { return /^Inspetor/.test(f.cargo); });
     var dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"];
     var postos = [["Portão principal, manhã", function (d) { return por[0]; }], ["Portão principal, tarde", function () { return por[1]; }], ["Entrada da Educação Infantil, manhã", function (d) { return d == 2 ? ins[1] : ins[0]; }], ["Pátio e intervalo, manhã", function (d) { return d == 2 ? ins[0] : ins[1]; }], ["Pátio e intervalo, tarde", function () { return ins[2]; }], ["Saída da tarde", function (d) { return d % 2 ? ins[2] : por[1]; }]];
     return ph("Direção · RH", "Funcionários", "Escala da portaria e dos inspetores na semana. Quem falta aparece em Ausências e a coordenação ajusta aqui.") + abasFunc("funcionarios/escala") +

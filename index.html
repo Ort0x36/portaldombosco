@@ -774,8 +774,12 @@ var DADOS = (function () {
 
     // ----- funcionários (60) -----
     var nf = 0;
+    // cargo no feminino ou no masculino conforme o nome sorteado
+    var PARES = [["Diretor", "Diretora"], ["Coordenador", "Coordenadora"], ["Professor", "Professora"], ["Porteiro", "Porteira"], ["Inspetor", "Inspetora"], ["Secretário", "Secretária"], ["Cozinheiro", "Cozinheira"], ["Bibliotecário", "Bibliotecária"], ["Orientador", "Orientadora"], ["administrativo", "administrativa"]];
+    function generoCargo(c, fem) { PARES.forEach(function (p) { c = c.replace(new RegExp("\\b" + p[1] + "\\b"), p[0]); }); if (fem) PARES.forEach(function (p) { c = c.replace(new RegExp("\\b" + p[0] + "\\b"), p[1]); }); return c; }
     function func(cargo, setor, turno, extra) {
       var fem = chance(.7), nome = (fem ? pick(MULHERES) : pick(HOMENS)) + " " + pick(SOBRE);
+      cargo = generoCargo(cargo, fem);  // só texto: não muda nenhum sorteio
       var f = { id: "f" + pad(++nf), nome: nome, cargo: cargo, setor: setor, turno: turno, tel: tel(), desde: ri(2006, 2025), vinculo: "CLT", carga: /Professor/.test(cargo) && !/Educação Infantil|Fundamental I$/.test(cargo) ? ri(12, 32) + " aulas por semana" : turno == "Integral" ? "44 horas por semana" : ri(20, 30) + " horas por semana" };
       for (var k in extra) f[k] = extra[k];
       F.push(f); return f;
@@ -811,7 +815,7 @@ var DADOS = (function () {
       f.docs = [];
       f.docs.push({ nome: "ASO periódico", val: addDias(HOJE, ri(-40, 330)) });
       f.docs.push({ nome: "Certidão de antecedentes criminais", val: addDias(HOJE, ri(-20, 340)) });
-      var lida = /Professor|Auxiliar de classe|Inspetor|Porteiro|Coordena|Orientadora|Diretor|Secretária/.test(f.cargo);
+      var lida = /Professor|Auxiliar de classe|Inspetor|Porteir|Coordena|Orientador|Diretor|Secretári/.test(f.cargo);
       if (lida ? chance(.58) : chance(.3)) f.docs.push({ nome: "Primeiros socorros (Lei Lucas)", val: addDias(HOJE, ri(-25, 320)) });
     });
 
@@ -1105,7 +1109,7 @@ var P = (function () {
     secretaria: { nome: "Secretaria", pessoa: "Rosana Lima", papel: "Secretária escolar", home: "matriculas" },
     coordenacao: { nome: "Coordenação", pessoa: "Patrícia Moura", papel: "Coordenadora pedagógica", home: "ocorrencias" },
     portaria: { nome: "Portaria", pessoa: "Antônio Ferreira", papel: "Porteiro", home: "portaria" },
-    professor: { nome: "Professor", pessoa: (B.F.filter(function (f) { return f.disc == "Língua Portuguesa"; })[0] || {}).nome || "Professor", papel: "Professor de Língua Portuguesa", home: "professor" }
+    professor: { nome: "Professor", pessoa: (B.F.filter(function (f) { return f.disc == "Língua Portuguesa"; })[0] || {}).nome || "Professor", papel: (B.F.filter(function (f) { return f.disc == "Língua Portuguesa"; })[0] || {}).cargo || "Professor", home: "professor" }
   };
   var ORDEM = ["direcao", "secretaria", "coordenacao", "portaria", "professor"];
   var MODS = [
@@ -1577,7 +1581,18 @@ var P = (function () {
     if (gaveta) h += gaveta;
     if (V.destaque) {
       var dz = V.destaque; V.destaque = null;
-      P.aoRender(function () { var el = document.getElementById("ld-" + dz); if (!el) return; el.classList.add("chegou"); var y = el.getBoundingClientRect().top + scrollY - 160; if (!gaveta) scrollTo({ top: Math.max(0, y), behavior: P.reduz ? "auto" : "smooth" }); });
+      P.aoRender(function () {
+        var el = document.getElementById("ld-" + dz); if (!el || gaveta) return;
+        // espera a abertura com a marca sair (a página fica travada enquanto ela está na tela) e centraliza a linha
+        var t0 = Date.now();
+        (function rolar() {
+          var h = document.documentElement;
+          if (!h.classList.contains("pronto") && !h.classList.contains("sem-intro") && Date.now() - t0 < 4500) return setTimeout(rolar, 120);
+          el.classList.remove("chegou"); void el.offsetWidth; el.classList.add("chegou");
+          var y = el.getBoundingClientRect().top + scrollY - (innerHeight - el.offsetHeight) / 2;
+          scrollTo({ top: Math.max(0, y), behavior: P.reduz ? "auto" : "smooth" });
+        })();
+      });
     }
     return h;
   }
@@ -2414,7 +2429,7 @@ var P = (function () {
   A.dFiltro = function (b) { V.dF = b.dataset.v; P.rerender(true); };
   A.docLembrar = function (b) { P.log("Lembrou um funcionário de renovar documento"); P.salvar(); P.toast("Prévia: no sistema real, " + P.func(b.dataset.id).nome.split(" ")[0] + " recebe o lembrete no WhatsApp."); };
   function telaEscala() {
-    var por = B.F.filter(function (f) { return f.cargo == "Porteiro"; }), ins = B.F.filter(function (f) { return f.cargo == "Inspetor de alunos"; });
+    var por = B.F.filter(function (f) { return /^Porteir/.test(f.cargo); }), ins = B.F.filter(function (f) { return /^Inspetor/.test(f.cargo); });
     var dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"];
     var postos = [["Portão principal, manhã", function (d) { return por[0]; }], ["Portão principal, tarde", function () { return por[1]; }], ["Entrada da Educação Infantil, manhã", function (d) { return d == 2 ? ins[1] : ins[0]; }], ["Pátio e intervalo, manhã", function (d) { return d == 2 ? ins[0] : ins[1]; }], ["Pátio e intervalo, tarde", function () { return ins[2]; }], ["Saída da tarde", function (d) { return d % 2 ? ins[2] : por[1]; }]];
     return ph("Direção · RH", "Funcionários", "Escala da portaria e dos inspetores na semana. Quem falta aparece em Ausências e a coordenação ajusta aqui.") + abasFunc("funcionarios/escala") +
