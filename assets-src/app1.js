@@ -104,10 +104,10 @@ var P = (function () {
   function ini(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
   function hashN(s) { var h = 0; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
   function av(n, gr) { return '<span class="av c' + (hashN(n) % 5) + (gr ? " gr" : "") + '" aria-hidden="true">' + esc(ini(n)) + "</span>"; }
-  var DS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  var DSEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   function fd(iso) { if (!iso) return ""; var p = iso.slice(0, 10).split("-"); return p[2] + "/" + p[1]; }
   function fdc(iso) { if (!iso) return ""; var p = iso.slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
-  function fdl(iso) { return DS[DADOS.diaSemana(iso.slice(0, 10))] + ", " + fd(iso); }
+  function fdl(iso) { return DSEM[DADOS.diaSemana(iso.slice(0, 10))] + ", " + fd(iso); }
   function difDias(iso) { return Math.round((Date.parse(iso.slice(0, 10) + "T12:00:00Z") - Date.parse(HOJE + "T12:00:00Z")) / 864e5); }
   function rel(iso) { var d = difDias(iso); return d == 0 ? "hoje" : d == 1 ? "amanhã" : d == -1 ? "ontem" : d > 1 ? "em " + d + " dias" : "há " + (-d) + " dias"; }
   function st(t, c) { return '<span class="st ' + (c || "") + '">' + esc(t) + "</span>"; }

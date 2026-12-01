@@ -37,6 +37,16 @@ ESCURO = {"--gelo": "#0C1526", "--surface": "#131F35", "--nuvem": "#1B2A45", "--
           "--msg-f": "#10261C", "--msg-b": "#24543A", "--msg-t": "#5BD49A",
           "--av0f": "#12352F", "--av0t": "#7FE0D2", "--av1f": "#3A2412", "--av1t": "#FFB877", "--av2f": "#1E2E52", "--av2t": "#A9C5F7", "--av3f": "#332A10", "--av3t": "#FFD36B", "--av4f": "#2B2142", "--av4t": "#C9B5F0",
           "--e0f": "#1B2A45", "--e0t": "#A9C5F7", "--e1f": "#15323C", "--e1t": "#8FDDEB", "--e2f": "#12352F", "--e2t": "#7FE0D2", "--e3f": "#3A2412", "--e3t": "#FFB877", "--e4f": "#40280E", "--e4t": "#FFC98F", "--e5f": "#143522", "--e5t": "#86E0A8", "--e6f": "#5CC9C6", "--e6t": "#0C1526"}
+# Design system comum (sistema/ux/ds, cópia em assets-src/ds): ele declara os tokens com os nomes novos (--bg, --brand, --warn-t...).
+# Os nomes antigos deste portal viram apelidos dos novos, para nada quebrar enquanto cada módulo migra para as classes ds-.
+APELIDOS = {"--gelo": "--bg", "--nuvem": "--surface-2", "--linha": "--line", "--tinta": "--text", "--suave": "--muted", "--marinho": "--brand",
+            "--laranjaD": "--accent-txt", "--tealD": "--teal-txt", "--laranja": "--cta", "--marinhoD": "--deep", "--foco": "--focus", "--campo": "--field-line",
+            "--al-t": "--warn-t", "--al-f": "--warn-f", "--pe-t": "--danger-t", "--pe-f": "--danger-f", "--in-t": "--info-t", "--in-f": "--info-f"}
+DO_DS = ["--surface", "--on-brand", "--on-cta", "--ok-t", "--ok-f", "--ne-t", "--ne-f", "--sh", "--f-tt", "--f-tx"]
+for d_ in (FIXOS, CLARO, ESCURO):
+    for k in list(d_):
+        if k in APELIDOS or k in DO_DS: del d_[k]
+FIXOS.update({k: "var(%s)" % v for k, v in APELIDOS.items()})
 def bloco(d): return ";".join(k + ":" + v for k, v in d.items())
 TEMA = (":root{" + bloco(FIXOS) + ";" + bloco(CLARO) + ";color-scheme:light}\n"
         '@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){' + bloco(ESCURO) + ";color-scheme:dark}}\n"
@@ -57,10 +67,10 @@ I = {
  "MONO_INTRO": pref(M["intro"], "dbi"),
  "ESCOLA": pref(M["escola"], "dbe"),
  "ESCOLA2": pref(M["escola"], "dbf"),
- "CSS": TEMA + (HERE / "app.css").read_text(encoding="utf-8") + "\n" + LOGIN_CSS,
+ "CSS": TEMA + (HERE / "ds" / "ds.css").read_text(encoding="utf-8") + "\n" + (HERE / "app.css").read_text(encoding="utf-8") + "\n" + LOGIN_CSS,
  # modelos de planilha da implantação (site/modelos/*.csv) entram no JS para a conferência funcionar sem rede
  "JS": "var MODELOS_CSV = " + json.dumps({f.name: f.read_text(encoding="utf-8").lstrip("\ufeff") for f in sorted((SITE_DIR / "modelos").glob("*.csv"))}, ensure_ascii=False) + ";\n" +
-       "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js", "app5.js", "app6.js", "app7.js", "app8.js"]),
+       "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "ds/ds.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js", "app5.js", "app6.js", "app7.js", "app8.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")
