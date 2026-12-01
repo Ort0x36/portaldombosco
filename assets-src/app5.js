@@ -223,7 +223,7 @@
     document.documentElement.classList.remove("camada-on");
     if (!silencio && ultimoFoco && document.body.contains(ultimoFoco)) ultimoFoco.focus({ preventScroll: true });
   }
-  var ultimoFoco = null;
+  var ultimoFoco = null, obsAt = null;
   U.abrirCamada = function (el) { ultimoFoco = document.activeElement; abrir(el); }; U.fecharCamadas = fecharCamadas;
   A.fecharCamadas = function () { fecharCamadas(); };
   A.abrirAcoes = function (b) {
@@ -273,8 +273,10 @@
     var r = P.rota(), dentro = !!P.perfil && !!r.mod && r.mod != "entrar";
     document.documentElement.classList.toggle("com-acoes", dentro);
     // em tela de formulário a ação principal é o botão do próprio formulário: o "+ Registrar" do celular sai do caminho
-    var form = /\/(nova|novo|encerrar)\b|\/(atraso|saida)\/|\/lead\/|\/chamada|^#\/portaria/.test(location.hash);
+    var form = /\/(nova|novo|encerrar)\b|\/(atraso|saida)\/|\/lead\/|\/chamada/.test(location.hash);
     var fab = document.querySelector(".fab"); if (fab) fab.hidden = !dentro || form;
+    // EQ2: na portaria, os atalhos já são as mesmas ações; o botão flutuante some enquanto eles estão na tela (não cobre o atalho)
+    if (fab && "IntersectionObserver" in window) { if (obsAt) obsAt.disconnect(); fab.classList.remove("some-at"); P.aoRender(function (app) { var at = app.querySelector(".atalhos"); if (!at) return; obsAt = new IntersectionObserver(function (es) { fab.classList.toggle("some-at", es.some(function (x) { return x.isIntersecting; })); }); obsAt.observe(at); }); }
     fecharCamadas(true);
   };
   if ("IntersectionObserver" in window) {
