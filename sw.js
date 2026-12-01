@@ -6,7 +6,7 @@
 //  - Outros arquivos do mesmo endereço: rede, e o cache só quando não há rede.
 //  - install: guarda o shell e chama skipWaiting (seguro: o HTML vem sempre da rede primeiro).
 //  - activate: apaga os caches de versões antigas e assume as abas abertas (clients.claim).
-const CACHE = "equipe-f54f627ead";
+const CACHE = "equipe-ff247efc5c";
 const SHELL = ["./", "offline.html", "manifest.webmanifest", "favicon.svg", "apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "fonts/figtree.woff2", "fonts/barlow-condensed-700.woff2", "fonts/barlow-condensed-600.woff2"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

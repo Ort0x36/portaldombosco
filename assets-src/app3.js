@@ -375,7 +375,7 @@
     var L = s.pedidos.filter(function (p) { return V.pF == "todos" || (V.pF == "abertos" ? U.pedidoAberto(p) : V.pF == "vencendo" ? U.vencendo(p) : V.pF == "autorizados" ? p.tipo == "Inclusão de autorizado" : !U.pedidoAberto(p)); });
     L.sort(function (a, b) { return U.pedidoAberto(a) && U.pedidoAberto(b) ? (a.prazo < b.prazo ? -1 : 1) : 0; });
     var rows = L.map(function (p) { var a = P.aluno(p.aluno); return { href: "#/pedidos/" + p.id, cells: ['<a href="#/pedidos/' + p.id + '">' + p.id + "</a>", esc(p.tipo), esc(a.nome) + '<br><span class="nota">' + esc(nomeT(a.turma)) + "</span>", esc(p.solicitante) + '<br><span class="nota">' + esc(p.canal) + "</span>", prazoTxt(p), esc(p.resp), stP(p.status)] }; });
-    return ph("Secretaria · requerimentos", "Pedidos das famílias", "Cada pedido ganha um protocolo, um prazo e uma pessoa responsável. A família acompanha pelo portal.", P.total("pedidos") ? '<a class="bt lj" href="#/pedidos/novo">' + ic("mais") + "Novo pedido</a>" : "") +
+    return ph("Pedidos das famílias", "Pedidos das famílias", "Cada pedido ganha um protocolo, um prazo e uma pessoa responsável. A família acompanha pelo portal.", P.total("pedidos") ? '<a class="bt lj" href="#/pedidos/novo">' + ic("mais") + "Novo pedido</a>" : "") +
       filtros([["abertos", "Em aberto", s.pedidos.filter(U.pedidoAberto).length], ["vencendo", "Vencendo", s.pedidos.filter(U.vencendo).length], ["autorizados", "Autorizados para aprovar", aprovar.length], ["concluidos", "Concluídos"], ["todos", "Todos", s.pedidos.length]], V.pF, "pFiltro", "Situação dos pedidos") +
       '<section class="cx tbx">' + tabela([{ t: "Protocolo", c: "prim" }, { t: "Tipo" }, { t: "Aluno" }, { t: "Pedido por" }, { t: "Prazo" }, { t: "Responsável" }, { t: "Situação" }], rows, "Nenhum pedido com esse filtro.") + "</section>";
   };
@@ -389,7 +389,7 @@
   function telaP(p) {
     var a = P.aluno(p.aluno), pode = P.total("pedidos"), aut = p.tipo == "Inclusão de autorizado";
     var fl = aut ? ["Aguardando aprovação", p.status == "Recusado" ? "Recusado" : "Aprovado"] : FLUXO_P, i = fl.indexOf(p.status);
-    var h = '<a class="lk" href="#/pedidos">Voltar para os pedidos</a>' + ph("Protocolo " + p.id, esc(p.tipo), "Aberto em " + fdc(p.aberto) + " por " + esc(p.solicitante) + " · " + esc(p.canal));
+    var h = DS.cabecalho({ area: "Pedidos das famílias", titulo: p.id + ": " + p.tipo, sobre: "Aberto em " + fdc(p.aberto) + " por " + p.solicitante + " · " + p.canal, trilha: [{ rotulo: "Pedidos das famílias", href: "#/pedidos" }, { rotulo: p.id }] });
     if (V.chegou == p.id) h += '<div class="alerta ok"><h3>Chegou agora do Portal da Família</h3><p>' + esc(p.solicitante) + " fez este pedido pelo Portal do Aluno e da Família. Ele já tem protocolo, prazo e responsável aqui na secretaria.</p></div>";
     h += '<div class="fluxo">' + fl.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '">' + e + "</span>"; }).join("") + "</div>";
     if (notaP(p.tipo)) h += '<p class="nota">' + ic("info", "ii") + " " + notaP(p.tipo) + "</p>";
@@ -412,9 +412,10 @@
     p.status = "Aprovado"; p.hist.push({ st: "Aprovado e incluído na ficha", em: HOJE, por: P.nomePerfil() });
     P.log("Aprovou a inclusão de um autorizado de busca"); P.salvar(); P.toast("Aprovado. " + p.dados.nome + " já aparece na lista da portaria."); P.rerender(true);
   };
-  A.autRecusar = function (b) { var p = ped(b.dataset.id); p.status = "Recusado"; p.motivoRec = "faltou conferir o documento com a família. Passe na secretaria com o documento da pessoa"; p.hist.push({ st: "Recusado", em: HOJE, por: P.nomePerfil() }); P.log("Recusou a inclusão de um autorizado de busca"); P.salvar(); P.toast("Pedido recusado. A família vê o motivo no portal."); P.rerender(true); };
+  A.autRecusar = function (b) {
+    if (!b.dataset.ok) { var pp = ped(b.dataset.id); DS.confirmar({ titulo: "Recusar o autorizado " + pp.dados.nome + "?", texto: "A família recebe a recusa com o motivo e pode pedir de novo.", aoSalvar: ["o pedido fica como Recusado", "a família vê o motivo no Portal do Aluno e da Família", pp.dados.nome + " não entra na lista de quem pode buscar"], confirmar: "Recusar", aoConfirmar: function () { b.dataset.ok = 1; A.autRecusar(b); } }); return; } var p = ped(b.dataset.id); p.status = "Recusado"; p.motivoRec = "faltou conferir o documento com a família. Passe na secretaria com o documento da pessoa"; p.hist.push({ st: "Recusado", em: HOJE, por: P.nomePerfil() }); P.log("Recusou a inclusão de um autorizado de busca"); P.salvar(); P.toast("Pedido recusado. A família vê o motivo no portal."); P.rerender(true); };
   function telaNovoP() {
-    return '<a class="lk" href="#/pedidos">Voltar para os pedidos</a>' + ph("Secretaria", "Novo pedido", "Para o pedido que chegou pelo balcão, telefone ou WhatsApp. O prazo entra sozinho pelo tipo.") +
+    return '<a class="lk" href="#/pedidos">Voltar para os pedidos</a>' + ph("Pedidos das famílias", "Novo pedido", "Para o pedido que chegou pelo balcão, telefone ou WhatsApp. O prazo entra sozinho pelo tipo.") +
       '<form class="cx form" data-form="novoP" style="max-width:760px"><div class="busca"><label class="sr" for="np-q">Aluno</label>' + ic("busca") + '<input type="search" id="np-q" data-digita="npBusca" placeholder="Buscar aluno pelo nome" autocomplete="off"></div><div class="res" id="np-res"></div><input type="hidden" name="aluno" id="np-al">' +
       '<fieldset><legend>Tipo</legend>' + opcs("tipo", TIPOS_P.map(function (t) { return t[0]; }), "", ' data-muda="npTipo"') + '</fieldset><p class="nota" id="np-nota"></p>' +
       '<fieldset><legend>Chegou por</legend>' + opcs("canal", ["Balcão", "Telefone", "WhatsApp", "E-mail"], "Balcão") + "</fieldset>" +
