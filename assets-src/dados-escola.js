@@ -96,6 +96,14 @@ var DADOS = (function () {
       else t.prof = profF2[(t.idade * 3 + (t.per == "Tarde" ? 1 : 0)) % profF2.length].id;
     });
 
+    // pessoas fixas da demonstração (usadas nas contas do Portal da Equipe, no roteiro e na proposta).
+    // Só troca o nome e o gênero do cargo: nenhum sorteio, ID ou ordem muda.
+    function fixa(f, nome, fem) { f.nome = nome; f.cargo = generoCargo(f.cargo, fem); }
+    fixa(F[0], "Helena Duarte", true);                                                                       // diretora geral
+    fixa(F.filter(function (f) { return /^Secretári/.test(f.cargo); })[0], "Rosana Lima", true);            // secretária escolar
+    fixa(F.filter(function (f) { return /Fundamental II e Médio/.test(f.cargo); })[0], "Patrícia Moura", true); // coordenadora do fund. II e médio
+    fixa(F.filter(function (f) { return /^Porteir/.test(f.cargo); })[0], "Antônio Ferreira", false);        // porteiro da manhã
+
     // documentos com validade: ASO, antecedentes criminais (ECA, art. 59-A) e primeiros socorros (Lei Lucas)
     F.forEach(function (f, k) {
       f.docs = [];

@@ -28,11 +28,16 @@ Push na `main` publica sozinho na Vercel.
 | `assets-src/app1.js` | Núcleo: estado, perfis e permissões, rotas (`#/painel`, `#/portaria`...), menu e abertura |
 | `assets-src/app2.js` | Telas: painel, matrículas 2027 (barra do funil, lista "Precisa de ação" / "Próximos dias", quadro opcional, gaveta de detalhe, vagas, rematrícula, lead da landing), alunos e turmas (ficha Aluno 360, busca ativa) |
 | `assets-src/app3.js` | Telas: portaria (atraso, saída antecipada, visitantes, registros do dia), ocorrências (e guarda de celular), pedidos das famílias e a entrada da ponte `#/chegou` |
+| `assets-src/app5.js` | Contas, login simulado, encerrar acesso, regras de acesso, "+ Registrar", busca, "Ao salvar" e "Precisa de você hoje" |
 | `assets-src/app4.js` | Telas: funcionários (ausências, substituições, documentos, escala), comunicados e agenda (eventos com confirmação), professor (turmas, horário do dia e chamada), configurações e LGPD |
 
 ## O que é prévia
 
-- Sem login: a pessoa escolhe o perfil (Direção, Secretaria, Coordenação, Portaria, Professor) e o seletor do topo troca a qualquer hora.
+- Uma conta por pessoa (o setor é o papel da conta): Helena (Direção), Rosana e Fernanda (Secretaria), Patrícia e Bruna (Coordenação), Antônio (Portaria), Jéssica (Professora) e Marcelo (Professor substituto, conta temporária). As contas ficam em `S.contas` (`dados-equipe.js`).
+- A entrada é a tela de login (e-mail institucional ou CPF, senha e, para direção, secretaria e coordenação, código de verificação; "Esqueci a senha"). O papel vem da conta. Na prévia, o botão "Contas de demonstração" da faixa de prévia lista as contas de exemplo e "Usar esta conta" preenche o login e entra; qualquer código de 6 números passa. Conta desligada mostra "Este acesso foi encerrado pela direção". Página interna aberta sem login mostra o login e volta para ela depois. Exceções da prévia: o pedido vindo do site (`#/matriculas?lead=`) e a ponte (`#/chegou`) abrem direto na secretaria.
+- O Portal da Equipe não é linkado no site público da escola: na versão real, a equipe entra pelo endereço próprio ou pelo app instalado nos aparelhos da escola.
+- Configurações > Contas e acessos: encerrar o acesso de uma pessoa (bloqueia, derruba as sessões, passa as pendências para outra pessoa do mesmo papel, guarda o histórico) e reativar. Configurações > Regras de acesso: quem entra de onde, aparelhos da portaria e avisos de segurança (simulados).
+- "+ Registrar" (topo no computador, botão no canto no celular), busca "O que você quer fazer?" (Ctrl K) e o quadro "Ao salvar" antes de qualquer ação que avisa alguém.
 - Alunos e famílias **não entram neste portal**. Eles terão o Portal do Aluno e da Família, em outro endereço, só com os próprios dados. Os pedidos que a família faz lá aparecem aqui em Pedidos das famílias com o canal "Portal da Família" (na prévia, já vêm dois de exemplo).
 - O que a pessoa faz (registrar atraso, mover cartão, aprovar autorizado) fica no `localStorage` do aparelho, chave `pdb-estado`. Num dia novo, os dados voltam ao começo. O botão "Restaurar a prévia" (menu, entrada e Configurações) apaga as ações.
 - WhatsApp: as mensagens são montadas, mas o número fica vazio. O botão mostra "Prévia: no sistema real, a mensagem vai para o WhatsApp do responsável".

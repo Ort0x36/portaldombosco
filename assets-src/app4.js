@@ -38,7 +38,14 @@
     return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + '<section class="cx"><div class="ficha-top">' + av(f.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">' + esc(f.setor) + "</span><h1>" + esc(f.nome) + '</h1><p class="sub">' + esc(f.cargo) + " · " + esc(f.turno) + " · na escola desde " + f.desde + "</p></div></div></section>" +
       '<div class="grade g2"><section class="cx"><h2>Contato e turno</h2><dl class="dl"><div><dt>Telefone</dt><dd>' + esc(f.tel) + "</dd></div><div><dt>Turno</dt><dd>" + esc(f.turno) + "</dd></div><div><dt>Vínculo</dt><dd>" + esc(f.vinculo) + "</dd></div><div><dt>Carga horária</dt><dd>" + esc(f.carga) + "</dd></div><div><dt>Cargo e setor</dt><dd>" + esc(f.cargo) + " · " + esc(f.setor) + "</dd></div>" + (f.disc ? "<div><dt>Disciplina</dt><dd>" + esc(f.disc) + "</dd></div>" : "") + "</dl></section>" +
       '<section class="cx"><h2>Documentos com validade</h2><ul class="lista">' + f.docs.map(function (d) { var x = P.difDias(d.val); return '<li><span class="ic ' + (x < 0 ? "pe" : x <= 30 ? "al" : "ok") + '">' + ic(x < 0 ? "alerta" : "check") + '</span><div><div class="t">' + esc(d.nome) + '</div><div class="d">' + (x < 0 ? "Venceu em " : "Vale até ") + fdc(d.val) + "</div></div></li>"; }).join("") + (f.docs.some(function (d) { return /socorros/.test(d.nome); }) ? "" : '<li><span class="ic al">' + ic("alerta") + '</span><div><div class="t">Primeiros socorros (Lei Lucas)</div><div class="d">Ainda sem o curso</div></div></li>') + "</ul></section></div>" +
+      acessoPortal(f) +
       '<section class="cx"><h2>Ausências e afastamentos</h2><ul class="lista">' + (aus.length ? aus.map(function (a) { return '<li><span class="ic">' + ic("relogio") + '</span><div><div class="t">' + esc(a.tipo) + '</div><div class="d">' + fdc(a.data) + (a.ate != a.data ? " a " + fdc(a.ate) : "") + "</div></div></li>"; }).join("") : '<li><div class="d">Nenhuma ausência registrada.</div></li>') + "</ul></section>";
+  }
+  function acessoPortal(f) {
+    var c = P.contas().filter(function (x) { return x.func == f.id; })[0];
+    if (!c) return '<section class="cx"><h2>Acesso ao portal</h2><p class="muted">' + esc(f.nome.split(" ")[0]) + " não tem conta no Portal da Equipe.</p></section>";
+    var ok = P.contaAtiva(c);
+    return '<section class="cx"><div class="cx-h"><h2>Acesso ao portal</h2>' + (P.perfil == "direcao" && c.papel != "direcao" ? (ok ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "")) : "") + '</div><dl class="dl"><div><dt>Conta</dt><dd>' + esc(c.login) + "</dd></div><div><dt>Papel</dt><dd>" + esc(P.PERFIS[c.papel].nome) + "</dd></div><div><dt>Situação</dt><dd>" + st(P.situacao(c), ok ? (c.status == "Temporária" ? "al" : "ok") : "pe") + "</dd></div><div><dt>Último acesso</dt><dd>" + (c.status == "Desligada" ? "Sessões encerradas" : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11))) + "</dd></div><div><dt>Aparelhos</dt><dd>" + (c.status == "Desligada" ? "Nenhum" : esc(c.aparelhos.join(", "))) + '</dd></div></dl><p class="nota" style="margin-top:10px">Encerrar o acesso de uma pessoa não muda as outras contas do mesmo setor.</p></section>';
   }
   function atestadoTxt(a) {
     if (!/Atestado/.test(a.tipo)) return '<span class="nota">Não se aplica</span>';
@@ -50,8 +57,10 @@
     var cols = [{ t: "Funcionário", c: "prim" }, { t: "Tipo" }, { t: "Período" }, { t: "Atestado (48 h)" }, { t: "Observação" }];
     var row = function (a) { var f = P.func(a.func); return { cells: [pes(f.nome, esc(f.cargo)), esc(a.tipo), fd(a.data) + (a.ate != a.data ? " a " + fd(a.ate) : ""), atestadoTxt(a), esc(a.obs || "")] }; };
     var h = ph("Direção · RH", "Funcionários", "Ausências e atestados. Pela convenção dos professores, o atestado é abonado se entregue em até 48 horas.") + abasFunc("funcionarios/ausencias") + NAO_SUBST;
+    var pd = V.perguntaDesl && P.contaPor(V.perguntaDesl);
+    if (pd && P.contaAtiva(pd)) h += '<div class="alerta al" role="alert"><h3>Encerrar o acesso de ' + esc(pd.nome) + ' agora?</h3><p>' + esc(pd.nome.split(" ")[0]) + ' foi registrada como desligada, mas a conta dela no portal continua ativa. Encerrar agora bloqueia a entrada e passa as pendências para outra pessoa.</p><div class="acoes"><a class="bt pe" href="#/config/contas/' + pd.id + '/encerrar">Encerrar o acesso agora</a><button class="bt dc" type="button" data-acao="deslDepois">Depois</button></div></div>';
     h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Hoje (' + hoje.length + ")</h2>" + tabela(cols, hoje.map(row), "Ninguém ausente hoje.") + "</section>";
-    if (pode) h += '<form class="cx form" data-form="ausencia" style="max-width:860px"><h2>Registrar ausência</h2><div class="campo"><label for="au-f">Funcionário</label>' + sel("func", B.F.map(function (f) { return [f.id, f.nome + " · " + f.cargo]; }), "", "au-f") + '</div><fieldset><legend>Tipo</legend>' + opcs("tipo", ["Atestado médico", "Consulta médica", "Falta justificada", "Falta sem justificativa", "Luto ou casamento"], "Atestado médico") + '</fieldset><div class="linha2"><div class="campo"><label for="au-d">De</label><input type="date" id="au-d" name="de" value="' + HOJE + '"></div><div class="campo"><label for="au-a">Até</label><input type="date" id="au-a" name="ate" value="' + HOJE + '"></div></div><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="entregue" style="width:24px;height:24px;flex:none">Atestado já entregue</label><div class="campo"><label for="au-o">Observação (opcional)</label><input type="text" id="au-o" name="obs" autocomplete="off"></div><p class="nota">Se for professor, as aulas de hoje aparecem em Substituições para alguém cobrir.</p><button class="bt lj gr" type="submit">Registrar ausência</button></form>';
+    if (pode) h += '<form class="cx form" data-form="ausencia" style="max-width:860px"><h2>Registrar ausência</h2><div class="campo"><label for="au-f">Funcionário</label>' + sel("func", B.F.map(function (f) { return [f.id, f.nome + " · " + f.cargo]; }), "", "au-f") + '</div><fieldset><legend>Tipo</legend>' + opcs("tipo", ["Atestado médico", "Consulta médica", "Falta justificada", "Falta sem justificativa", "Luto ou casamento", "Desligamento"], "Atestado médico") + '</fieldset><div class="linha2"><div class="campo"><label for="au-d">De</label><input type="date" id="au-d" name="de" value="' + HOJE + '"></div><div class="campo"><label for="au-a">Até</label><input type="date" id="au-a" name="ate" value="' + HOJE + '"></div></div><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="entregue" style="width:24px;height:24px;flex:none">Atestado já entregue</label><div class="campo"><label for="au-o">Observação (opcional)</label><input type="text" id="au-o" name="obs" autocomplete="off"></div><p class="nota">Se for professor, as aulas de hoje aparecem em Substituições para alguém cobrir.</p><button class="bt lj gr" type="submit">Registrar ausência</button></form>';
     h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Antes de hoje</h2>' + tabela(cols, ant.map(row)) + "</section>";
     return h;
   }
@@ -64,9 +73,12 @@
       else { var M = ["07:00", "07:50", "08:40", "09:50", "10:40", "11:30"], tm = B.T.filter(function (x) { return (x.seg == "fund2" || x.seg == "medio") && x.per == "Manhã"; }); [1, 3, 4].forEach(function (k, j) { s.aulas.push({ id: "aula" + P.seq(), func: fu.id, turma: tm[(k + j * 2 + fu.id.length) % tm.length].id, inicio: M[k], ordem: (k + 1) + "ª aula", disc: fu.disc || "", cobre: null, modo: "" }); novas++; }); }
     }
     P.log("Registrou uma ausência de funcionário"); P.salvar();
+    var cd = P.contas().filter(function (c) { return c.func == fu.id && P.contaAtiva(c); })[0];
+    if (tipo == "Desligamento" && cd) { V.perguntaDesl = cd.id; P.toast("Desligamento registrado. Falta encerrar o acesso de " + fu.nome.split(" ")[0] + " ao portal."); P.rerender(false); return; }
     P.toast(novas ? P.plural(novas, "aula ficou", "aulas ficaram") + " sem professor. Veja em Substituições." : "Ausência registrada.");
     if (novas) P.ir("#/funcionarios/substituicoes"); else P.rerender(true);
   };
+  A.deslDepois = function () { V.perguntaDesl = null; P.rerender(true); };
   function candidatos(a) {
     var f = P.func(a.func), t = P.turma(a.turma), aus = S().ausencias.filter(function (x) { return x.data <= HOJE && x.ate >= HOJE; }).map(function (x) { return x.func; });
     var ocup = S().aulas.filter(function (x) { return x.inicio == a.inicio && x.cobre; }).map(function (x) { return x.cobre; });
@@ -88,7 +100,7 @@
         '<p class="muted" style="margin-bottom:10px">' + esc(a.disc) + " · " + esc(f.nome) + " (" + esc(S().ausencias.filter(function (z) { return z.func == f.id && z.data <= HOJE && z.ate >= HOJE; }).map(function (z) { return z.tipo.toLowerCase(); })[0] || "ausente") + ")</p>";
       if (c) x += '<p>' + st("Coberta", "ok") + " " + esc(c.nome) + " · " + esc(a.modo) + "</p>";
       else if (V.cobrir == a.id && pode) {
-        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:var(--marinho)">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset><div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
+        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:var(--marinho)">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset>' + U.aoSalvar(["quem você escolher recebe o aviso da substituição (na versão real, no WhatsApp)", "a aula sai da lista de aulas sem professor e fica registrada para o pagamento"]) + '<div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
       } else x += "<p>" + st("Sem professor", "pe") + "</p>" + (pode ? '<p style="margin-top:10px"><button class="bt lj" type="button" data-acao="cobrirAbrir" data-id="' + a.id + '">Cobrir esta aula</button></p>' : "");
       return x + "</section>";
     }).join("") + "</div>";
@@ -152,9 +164,21 @@
     return '<a class="lk" href="#/comunicados">Voltar para os comunicados</a>' + ph("Comunicação", "Novo comunicado", "Escreva uma vez: o aviso aparece no portal da família e, se quiser, também no WhatsApp.") +
       '<form class="cx form" data-form="comunicado" style="max-width:760px"><div class="campo"><label for="c-t">Título</label><input type="text" id="c-t" name="titulo" maxlength="80" required></div><div class="campo"><label for="c-x">Texto</label><textarea id="c-x" name="texto" maxlength="600"></textarea></div>' +
       '<fieldset><legend>Para quem</legend>' + opcs("pub", [["escola", "Toda a escola"], ["segmento", "Um segmento"], ["turma", "Uma turma"]], "escola", ' data-muda="cPub"') + '</fieldset><div id="c-alvo"></div>' +
-      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="wa" checked style="width:24px;height:24px;flex:none">Também avisar no WhatsApp</label><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar comunicado</button></form>';
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="wa" checked data-muda="pubResumo" style="width:24px;height:24px;flex:none">Também avisar no WhatsApp</label>' + resumoPub("comunicado", "escola", "", true) + '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar comunicado</button></form>';
   }
-  A.cPub = function (c) { var b = document.getElementById("c-alvo"); b.innerHTML = c.value == "segmento" ? '<div class="campo"><label for="c-s">Segmento</label>' + sel("seg", Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }), "fund1", "c-s") + "</div>" : c.value == "turma" ? '<div class="campo"><label for="c-u">Turma</label>' + sel("tur", B.T.map(function (t) { return [t.id, t.nome]; }), "", "c-u") + "</div>" : ""; };
+  function totPub(tp, v) { return B.A.filter(function (a) { var t = P.turmaDe(a); return tp == "escola" || (tp == "segmento" ? t.seg == v : t.id == v); }).length; }
+  function resumoPub(tipo, tp, v, extra) {
+    var n = totPub(tp, v), alvo = tp == "escola" ? "toda a escola" : tp == "segmento" ? B.SEG[v] : "a turma " + U.nomeT(v);
+    var L = tipo == "evento" ? ["o evento entra na agenda de " + n + " alunos (" + esc(alvo) + ") no Portal do Aluno e da Família", extra ? "pai e mãe podem responder Vou ou Não vou, e você vê as confirmações aqui" : "sem pedido de confirmação"] : ["as famílias de " + n + " alunos (" + esc(alvo) + ") recebem no Portal do Aluno e da Família", extra ? "também sai um aviso no WhatsApp de cada responsável" : "sem aviso no WhatsApp", "o portal conta quem já leu"];
+    return U.aoSalvar(L, "pub-resumo").replace('class="ao-salvar"', 'class="ao-salvar" data-tipo="' + tipo + '"');
+  }
+  A.pubResumo = function (c) {
+    var f = c.closest("form"), el = document.getElementById("pub-resumo"); if (!f || !el) return;
+    var tp = (f.querySelector("[name=pub]:checked") || {}).value || "escola", v = tp == "segmento" ? (f.seg ? f.seg.value : "fund1") : tp == "turma" ? (f.tur ? f.tur.value : B.T[0].id) : "";
+    var tipo = el.dataset.tipo, x = tipo == "evento" ? f.confirma.checked : f.wa.checked;
+    el.outerHTML = resumoPub(tipo, tp, v, x);
+  };
+  A.cPub = function (c) { var b = document.getElementById("c-alvo"); b.innerHTML = c.value == "segmento" ? '<div class="campo"><label for="c-s">Segmento</label>' + sel("seg", Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }), "fund1", "c-s", ' data-muda="pubResumo"') + "</div>" : c.value == "turma" ? '<div class="campo"><label for="c-u">Turma</label>' + sel("tur", B.T.map(function (t) { return [t.id, t.nome]; }), "", "c-u", ' data-muda="pubResumo"') + "</div>" : ""; A.pubResumo(c); };
   F.comunicado = function (f) {
     var e = f.querySelector(".erro"); if (!f.titulo.value.trim()) { e.textContent = "Coloque o título."; f.titulo.focus(); return; } if (!f.texto.value.trim()) { e.textContent = "Escreva o texto."; f.texto.focus(); return; }
     var tp = radio(f, "pub"), pub = { tipo: tp, valor: tp == "segmento" ? f.seg.value : tp == "turma" ? f.tur.value : "" };
@@ -182,7 +206,7 @@
       '<div class="linha2"><div class="campo"><label for="e-d">Data</label><input type="date" id="e-d" name="data" value="' + DADOS.addUteis(HOJE, 3) + '" min="' + HOJE + '"></div><div class="campo"><label for="e-h">Hora</label><input type="time" id="e-h" name="hora" value="08:00"></div></div>' +
       '<div class="campo"><label for="e-l">Local</label><input type="text" id="e-l" name="local" maxlength="60" placeholder="Ex.: Quadra coberta"></div>' +
       '<fieldset><legend>Para quem</legend>' + opcs("pub", [["escola", "Toda a escola"], ["segmento", "Um segmento"], ["turma", "Uma turma"]], "escola", ' data-muda="cPub"') + '</fieldset><div id="c-alvo"></div>' +
-      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="confirma" checked style="width:24px;height:24px;flex:none">Pedir confirmação de presença</label><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Publicar evento</button></form>';
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="confirma" checked data-muda="pubResumo" style="width:24px;height:24px;flex:none">Pedir confirmação de presença</label>' + resumoPub("evento", "escola", "", true) + '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Publicar evento</button></form>';
   }
   F.evento = function (f) {
     var e = f.querySelector(".erro"); if (!f.titulo.value.trim()) { e.textContent = "Coloque o nome do evento."; f.titulo.focus(); return; } if (!f.data.value || f.data.value < HOJE) { e.textContent = "Escolha uma data de hoje em diante."; return; }
@@ -199,12 +223,14 @@
     var L = minhasTurmas(), s = S(); s.chamadas = s.chamadas || {};
     if (r.seg[0] == "chamada") return telaChamada(P.turma(r.seg[1]) && L.some(function (t) { return t.id == r.seg[1]; }) ? P.turma(r.seg[1]) : L[0]);
     var pf = P.PERFIS.professor;
+    var conta = P.contaAtual(), temp = conta && conta.status == "Temporária", disc = temp ? "Polivalente" : "Língua Portuguesa";
     return ph("Professor · " + P.fdl(HOJE), "Minhas turmas", "Olá, " + esc(pf.pessoa.split(" ")[0]) + ". Você vê só as suas turmas, faz a chamada e registra ocorrências. Ficha completa, saúde e dados da família ficam com a secretaria e a coordenação.") +
+      (temp ? '<p class="nota">' + ic("info", "ii") + " Acesso temporário até " + P.fdc(conta.ate) + ". " + esc(conta.motivo || "") + ".</p>" : "") + U.blocoHoje() +
       '<div class="grade g2">' + L.map(function (t, k) {
         var n = B.A.filter(function (a) { return a.turma == t.id; }).length, ch = s.chamadas[t.id + HOJE];
-        return '<section class="cx"><div class="cx-h"><h2>' + esc(t.nome) + '</h2><span class="muted" style="font-weight:700">' + (k + 1) + "ª aula · " + AULAS_P[k] + '</span></div><p class="muted" style="margin-bottom:12px">' + n + " alunos · " + esc(t.sala) + " · Língua Portuguesa</p><p style=\"margin-bottom:12px\">" + (ch ? st("Chamada feita: " + ch.faltas.length + (ch.faltas.length == 1 ? " falta" : " faltas"), "ok") : st("Chamada de hoje pendente", "al")) + '</p><div class="acoes"><a class="bt" href="#/professor/chamada/' + t.id + '">' + (ch ? "Ver chamada" : "Fazer a chamada") + '</a><a class="bt dc" href="#/ocorrencias/nova">Registrar ocorrência</a></div></section>';
+        return '<section class="cx"><div class="cx-h"><h2>' + esc(t.nome) + '</h2><span class="muted" style="font-weight:700">' + (temp ? "Período todo · " + (t.per == "Tarde" ? "13:00" : "07:00") : (k + 1) + "ª aula · " + AULAS_P[k]) + '</span></div><p class="muted" style="margin-bottom:12px">' + n + " alunos · " + esc(t.sala) + " · " + disc + "</p><p style=\"margin-bottom:12px\">" + (ch ? st("Chamada feita: " + ch.faltas.length + (ch.faltas.length == 1 ? " falta" : " faltas"), "ok") : st("Chamada de hoje pendente", "al")) + '</p><div class="acoes"><a class="bt" href="#/professor/chamada/' + t.id + '">' + (ch ? "Ver chamada" : "Fazer a chamada") + '</a><a class="bt dc" href="#/ocorrencias/nova">Registrar ocorrência</a></div></section>';
       }).join("") + "</div>" +
-      '<section class="cx"><h2>Horário de hoje</h2><ul class="lista">' + [["07:00", "1ª aula", L[0]], ["07:50", "2ª aula", L[1]], ["08:40", "3ª aula", L[2]], ["09:30", "Intervalo", null], ["09:50", "4ª aula", L[3]], ["10:40", "5ª aula", "Planejamento (hora-atividade)"], ["11:30", "6ª aula", L[0]]].map(function (x) { return '<li><span class="h">' + x[0] + '</span><div><div class="t">' + x[1] + '</div><div class="d">' + (x[2] && x[2].nome ? esc(x[2].nome) + " · Língua Portuguesa · " + esc(x[2].sala) : esc(x[2] || "Pátio")) + "</div></div></li>"; }).join("") + "</ul></section>";
+      (temp ? "" : '<section class="cx"><h2>Horário de hoje</h2><ul class="lista">' + [["07:00", "1ª aula", L[0]], ["07:50", "2ª aula", L[1]], ["08:40", "3ª aula", L[2]], ["09:30", "Intervalo", null], ["09:50", "4ª aula", L[3]], ["10:40", "5ª aula", "Planejamento (hora-atividade)"], ["11:30", "6ª aula", L[0]]].map(function (x) { return '<li><span class="h">' + x[0] + '</span><div><div class="t">' + x[1] + '</div><div class="d">' + (x[2] && x[2].nome ? esc(x[2].nome) + " · Língua Portuguesa · " + esc(x[2].sala) : esc(x[2] || "Pátio")) + "</div></div></li>"; }).join("") + "</ul></section>");
   };
   function telaChamada(t) {
     var s = S(), ch = s.chamadas[t.id + HOJE], L = B.A.filter(function (a) { return a.turma == t.id; });
@@ -228,8 +254,11 @@
   // ================= CONFIGURAÇÕES E LGPD (Direção) =================
   T.config = function (r) {
     var sub = r.seg[0] || "";
-    var ab = abas([["config", "Perfis e permissões"], ["config/regras", "Regras do regimento"], ["config/acessos", "Registro de acessos"], ["config/dados", "Dados e LGPD"]], "config" + (sub ? "/" + sub : ""));
-    var h = ph("Direção", "Configurações e LGPD", "Quem vê o quê, as regras da escola, quem acessou e onde ficam os dados.") + ab;
+    if (sub == "contas" && r.seg[1] && r.seg[2] == "encerrar") return T.cfgEncerrar(P.contaPor(r.seg[1]));
+    var ab = abas([["config", "Perfis e permissões"], ["config/contas", "Contas e acessos"], ["config/regras-acesso", "Regras de acesso"], ["config/regras", "Regras do regimento"], ["config/acessos", "Registro de acessos"], ["config/dados", "Dados e LGPD"]], "config" + (sub ? "/" + sub : ""));
+    var h = ph("Direção", "Configurações e LGPD", "Quem vê o quê, quem entra de onde, as regras da escola, quem acessou e onde ficam os dados.") + ab;
+    if (sub == "contas") return h + T.cfgContas();
+    if (sub == "regras-acesso") return h + T.cfgRegrasAcesso();
     if (sub == "regras") return h + telaRegras();
     if (sub == "acessos") return h + telaAcessos();
     if (sub == "dados") return h + telaDados();
@@ -250,8 +279,8 @@
     V.lgF = V.lgF || "";
     var L = S().log.filter(function (x) { return !V.lgF || x.perfil == V.lgF; }).slice(0, 60);
     return filtros([["", "Todos"]].concat(P.ORDEM.map(function (k) { return [P.PERFIS[k].nome, P.PERFIS[k].nome]; })), V.lgF, "lgFiltro", "Perfil") +
-      '<p class="nota">Cada ação no portal fica registrada com data, hora e perfil. Na prévia, as suas ações também entram aqui.</p>' +
-      '<section class="cx tbx">' + tabela([{ t: "Quando", c: "prim" }, { t: "Perfil" }, { t: "O que fez" }], L.map(function (x) { return { cells: ["<b>" + fd(x.em) + " " + x.em.slice(11) + "</b>", esc(x.perfil), esc(x.acao)] }; }), "Nenhum registro.") + "</section>";
+      '<p class="nota">Cada ação no portal fica registrada com data, hora, a pessoa e o papel dela. Na prévia, as suas ações também entram aqui.</p>' +
+      '<section class="cx tbx">' + tabela([{ t: "Quando", c: "prim" }, { t: "Quem" }, { t: "O que fez" }], L.map(function (x) { return { cells: ["<b>" + fd(x.em) + " " + x.em.slice(11) + "</b>", esc((x.quem ? x.quem + ", " : "") + x.perfil), esc(x.acao)] }; }), "Nenhum registro.") + "</section>";
   }
   A.lgFiltro = function (b) { V.lgF = b.dataset.v; P.rerender(true); };
   function telaDados() {
@@ -266,10 +295,9 @@
 
   // ================= SEM ACESSO / NÃO ACHEI =================
   T.semacesso = function (mod) {
-    var m = P.MOD[mod], quem = P.ORDEM.filter(function (k) { return m.perm[k]; });
-    return ph("Permissões", "Esta tela não é do seu perfil", "Como " + P.nomePerfil() + ", você não vê " + esc(m.nome) + ". Cada perfil vê só o que precisa: é assim que o portal protege os dados dos alunos.") +
-      '<div class="acoes">' + quem.map(function (k) { return '<a class="bt ln" href="#/' + (mod == "turmas" ? "alunos" : mod) + '" data-perfil="' + k + '">Ver como ' + P.PERFIS[k].nome + "</a>"; }).join("") + '<a class="bt dc" href="#/' + P.PERFIS[P.perfil].home + '">Voltar para o início do perfil</a></div>';
+    var m = P.MOD[mod], quem = P.ORDEM.filter(function (k) { return m.perm[k]; }).map(function (k) { return P.PERFIS[k].nome; });
+    return ph("Permissões", "Esta tela não é do seu perfil", "Como " + P.nomePerfil() + ", você não vê " + esc(m.nome) + ". Quem vê: " + esc(quem.join(", ")) + ". Cada perfil vê só o que precisa: é assim que o portal protege os dados dos alunos.") +
+      '<div class="acoes"><a class="bt dc" href="#/' + P.PERFIS[P.perfil].home + '">Voltar para o início</a></div>';
   };
-  T.naoachei = function () { return ph("Portal Dom Bosco", "Página não encontrada", "O endereço não existe nesta prévia.") + '<p><a class="bt" href="#/">Ir para a entrada</a></p>'; };
+  T.naoachei = function () { return ph("Portal Dom Bosco", "Página não encontrada", "O endereço não existe nesta prévia.") + '<p><a class="bt" href="#/">Ir para o início</a></p>'; };
 })();
-P.iniciar();

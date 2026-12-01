@@ -14,11 +14,11 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 4 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 5 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
-  function restaurar() { S = DADOS_EQUIPE.estadoInicial(B); P.S = S; salvar(); }
+  function restaurar() { S = DADOS_EQUIPE.estadoInicial(B); P.S = S; salvar(); aplicarConta(conta ? contaPor(conta.id) : null); }
 
   // ---------- perfis e permissões ----------
   var PERFIS = {
@@ -42,7 +42,24 @@ var P = (function () {
     { id: "config", nome: "Configurações e LGPD", perm: { direcao: "Total" } }
   ];
   var MOD = {}; MODS.forEach(function (m) { MOD[m.id] = m; });
-  var perfil = lerLS(KP); if (!PERFIS[perfil]) perfil = null;
+  // ---------- contas: uma por pessoa; o papel (setor) vem da conta ----------
+  var KC = "pdb-conta", perfil = null, conta = null;
+  function contas() { return S.contas || []; }
+  function contaPor(id) { return contas().filter(function (c) { return c.id == id; })[0] || null; }
+  function contaAtiva(c) { return !!c && (c.status == "Ativa" || (c.status == "Temporária" && c.ate >= HOJE)); }
+  function situacao(c) { return c.status == "Desligada" ? "Desligada em " + fd(c.desligada.em) : c.status == "Temporária" ? (c.ate >= HOJE ? "Temporária até " + fd(c.ate) : "Encerrada em " + fd(DADOS.addDias(c.ate, 1))) : "Ativa"; }
+  function aplicarConta(c) {
+    conta = c || null; perfil = c ? c.papel : null;
+    if (c) { var f = FU[c.func]; PERFIS[c.papel].pessoa = c.nome; PERFIS[c.papel].papel = c.cargo || (f && f.cargo) || PERFIS[c.papel].nome; }
+    if (typeof P != "undefined") { P.perfil = perfil; }
+  }
+  function sairConta() { gravarLS(KC, null); gravarLS(KP, null); aplicarConta(null); }
+  function setConta(id) { var c = contaPor(id); if (!contaAtiva(c)) return false; gravarLS(KC, id); gravarLS(KP, c.papel); aplicarConta(c); c.ultimo = HOJE + " " + DADOS.agoraHM(); salvar(); return true; }
+  (function () {
+    var c = contaPor(lerLS(KC));
+    if (!contaAtiva(c)) { var kp = lerLS(KP); c = PERFIS[kp] ? contas().filter(function (x) { return x.papel == kp && contaAtiva(x); })[0] : null; }
+    aplicarConta(c);
+  })();
   function pode(mod) { return perfil && MOD[mod] ? MOD[mod].perm[perfil] || null : null; }
   function total(mod) { var p = pode(mod); return p && p != "Consulta"; }
   function restritoOk() { return perfil == "direcao" || perfil == "coordenacao"; }
@@ -99,12 +116,13 @@ var P = (function () {
   function turmaDe(a) { return TU[a.turma]; }
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
-  function auts(a) { return a.aut.concat(S.autExtra[a.id] || []); }
+  function vinculoEnc(a, nome) { return ((S.vinculosEnc || {})[a.id] || []).filter(function (x) { return x.resp == nome; })[0] || null; }
+  function auts(a) { return a.aut.concat(S.autExtra[a.id] || []).filter(function (u) { return !vinculoEnc(a, u.nome); }); }
   function autVencida(u) { return u.val && u.val < HOJE; }
   function seq() { S.seq = (S.seq || 500) + 1; return S.seq; }
-  function log(acao) { S.log.unshift({ em: HOJE + " " + agora(), perfil: nomePerfil() || "Prévia", acao: acao }); if (S.log.length > 200) S.log.length = 200; }
+  function log(acao) { S.log.unshift({ em: HOJE + " " + agora(), perfil: nomePerfil() || "Prévia", quem: conta ? conta.nome : "", acao: acao }); if (S.log.length > 200) S.log.length = 200; }
   function plural(n, s, p) { return n + " " + (n == 1 ? s : p); }
-  function respPrincipal(a) { return a.resp.filter(function (r) { return r.ped; })[0] || a.resp[0]; }
+  function respPrincipal(a) { var L = a.resp.filter(function (r) { return !vinculoEnc(a, r.nome); }); return L.filter(function (r) { return r.ped; })[0] || L[0] || a.resp[0]; }
 
   // ---------- aviso (toast) ----------
   var tT;
@@ -124,18 +142,34 @@ var P = (function () {
   }
   function ir(h) { if (location.hash == h) render(); else location.hash = h; }
   var PADRAO = { painel: "direcao", matriculas: "secretaria", alunos: "secretaria", turmas: "secretaria", portaria: "portaria", ocorrencias: "coordenacao", pedidos: "secretaria", funcionarios: "direcao", comunicados: "direcao", professor: "professor", config: "direcao" };
-  function setPerfil(p) { perfil = p; gravarLS(KP, p); P.perfil = p; }
+  function setPerfil(p) {  // atalho da prévia: entra na primeira conta ativa daquele papel
+    if (conta && conta.papel == p && contaAtiva(conta)) return;
+    var c = contas().filter(function (x) { return x.papel == p && contaAtiva(x); })[0];
+    if (c) setConta(c.id); else { perfil = p; gravarLS(KP, p); P.perfil = p; }
+  }
 
   var TELAS = {}, depois = [];
   function render() {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
     document.documentElement.classList.remove("gaveta-on");
     fecharMenu();
+    if (r.mod == "entrar") {  // endereço antigo de uma conta: vira o login com a conta de demonstração escolhida
+      if (TELAS.demoPreencher) TELAS.demoPreencher(r.seg[0]);
+      history.replaceState(null, "", "#/"); r = rota();
+    }
+    if (!r.mod && conta && contaAtiva(conta)) { history.replaceState(null, "", "#/" + PERFIS[conta.papel].home); r = rota(); }
+    // sem conta: só o pedido vindo do site e a ponte do Portal da Família abrem direto (prévia); o resto pede login
+    if (r.mod && !conta && !(r.mod == "chegou" || (r.mod == "matriculas" && r.q.lead))) {
+      if (TELAS.pedirLogin) TELAS.pedirLogin(location.hash);
+      history.replaceState(null, "", "#/"); r = rota();
+    }
     if (!r.mod) {
       app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil");
-      document.title = "Portal Dom Bosco | Equipe";
-      document.querySelectorAll(".perfil").forEach(function (a) { a.classList.toggle("atual", a.dataset.perfil == perfil); });
-      montarMenu(); scrollTo({ top: 0, behavior: "instant" }); return;
+      document.title = "Entrar | Portal Dom Bosco | Equipe";
+      if (TELAS.loginBox) document.getElementById("login-box").innerHTML = TELAS.loginBox();
+      montarMenu(); atualizarAcoes(); scrollTo({ top: 0, behavior: "instant" });
+      var dd = depois; depois = []; dd.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
+      return;
     }
     if (r.mod == "chegou" && TELAS.chegou) {  // ponte: pedido que chegou do Portal do Aluno e da Família
       var dest = TELAS.chegou(r);
@@ -146,7 +180,7 @@ var P = (function () {
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
     if (r.q.lead && mod == "matriculas" && !pode("matriculas")) setPerfil("secretaria"); // pedido vindo do site abre sempre na secretaria
     ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil");
-    montarMenu();
+    montarMenu(); atualizarAcoes();
     var html;
     if (!MOD[mod] || !TELAS[r.mod]) html = TELAS.naoachei(r);
     else if (!pode(mod)) html = TELAS.semacesso(mod);
@@ -195,7 +229,7 @@ var P = (function () {
   function montarMenu() {
     var r = rota(), cur = r.mod + (r.seg[0] ? "/" + r.seg[0] : ""), box = document.getElementById("menu-itens"), h = "";
     if (!perfil) {
-      h = '<p class="mt">Entrar como</p><ul>' + ORDEM.map(function (k) { return '<li><a href="#/' + PERFIS[k].home + '" data-perfil="' + k + '">' + ic(MENUS[k][0][2]) + PERFIS[k].nome + "</a></li>"; }).join("") + "</ul>";
+      h = '<p class="mt">Portal da Equipe</p><ul><li><a href="#/">' + ic("trava") + "<span>Entrar</span></a></li></ul>";
     } else {
       var L = MENUS[perfil], ativo = null;
       L.forEach(function (it) { if (cur == it[0] || (!ativo && r.mod == it[0].split("/")[0])) ativo = it[0]; });
@@ -203,13 +237,14 @@ var P = (function () {
       h = '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
         var n = contagem(it[0]);
         return '<li><a href="#/' + it[0] + '"' + (ativo == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-      }).join("") + '<li><a href="#/">' + ic("voltar") + "<span>Trocar de perfil</span></a></li></ul>";
+      }).join("") + '<li><a href="#/" data-acao="sair">' + ic("saida") + "<span>Sair</span></a></li></ul>";
     }
     box.innerHTML = h;
     document.querySelectorAll("[data-perfil-sel]").forEach(function (s) {
-      s.innerHTML = (perfil ? "" : '<option value="">Escolha</option>') + ORDEM.map(function (k) { return '<option value="' + k + '"' + (k == perfil ? " selected" : "") + ">" + PERFIS[k].nome + "</option>"; }).join("");
+      s.innerHTML = (conta ? "" : '<option value="">Escolha</option>') + contas().filter(contaAtiva).map(function (c) { return '<option value="' + c.id + '"' + (conta && c.id == conta.id ? " selected" : "") + ">" + esc(c.nome.split(" ")[0] + " (" + PERFIS[c.papel].nome + ")") + "</option>"; }).join("");
     });
   }
+  function atualizarAcoes() { if (TELAS.atualizarAcoes) TELAS.atualizarAcoes(); }
   var setMenu = function () { };
   function fecharMenu() { setMenu(false); }
   function iniciarMenu() {
@@ -274,7 +309,7 @@ var P = (function () {
     });
     document.addEventListener("change", function (e) {
       var s = e.target.closest("[data-perfil-sel]");
-      if (s && s.value) { setPerfil(s.value); toast("Agora você vê o portal como " + PERFIS[s.value].nome + "."); ir("#/" + PERFIS[s.value].home); return; }
+      if (s && s.value) { if (setConta(s.value)) { log("Entrou no portal"); salvar(); toast("Agora você está na conta de " + conta.nome + " (" + PERFIS[conta.papel].nome + ")."); ir("#/" + PERFIS[conta.papel].home); } return; }
       var c = e.target.closest("[data-muda]"); if (c && ACOES[c.dataset.muda]) ACOES[c.dataset.muda](c, e);
     });
     document.addEventListener("input", function (e) { var c = e.target.closest("[data-digita]"); if (c && ACOES[c.dataset.digita]) ACOES[c.dataset.digita](c, e); });
@@ -284,6 +319,7 @@ var P = (function () {
     });
     window.addEventListener("hashchange", render);
     ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
+    ACOES.sair = function () { if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
     marcarTema(); corBarra();
     ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: os dados fictícios voltaram ao começo."); if (rota().mod) rerender(false); else montarMenu(); };
     ACOES.wa = function () { toast(PREVIA_WA); log("Preparou uma mensagem para a família no WhatsApp"); salvar(); };
@@ -295,9 +331,10 @@ var P = (function () {
   }
 
   return {
-    B: B, S: S, HOJE: HOJE, PERFIS: PERFIS, MODS: MODS, MOD: MOD, ORDEM: ORDEM, perfil: perfil, TELAS: TELAS, ACOES: ACOES, FORMS: FORMS,
+    B: B, S: S, HOJE: HOJE, PERFIS: PERFIS, MENUS: MENUS, MODS: MODS, MOD: MOD, ORDEM: ORDEM, perfil: perfil, TELAS: TELAS, ACOES: ACOES, FORMS: FORMS,
+    contas: contas, contaPor: contaPor, contaAtiva: contaAtiva, situacao: situacao, setConta: setConta, aplicarConta: aplicarConta, contaAtual: function () { return conta; }, sairConta: sairConta,
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
-    aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
+    vinculoEnc: vinculoEnc, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
     aoRender: function (f) { depois.push(f); }, reduz: reduz, get: function () { return S; }
   };

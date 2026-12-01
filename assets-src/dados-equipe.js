@@ -7,7 +7,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 4, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 5, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -162,6 +162,39 @@ var DADOS_EQUIPE = (function () {
     var hmA = agoraHM().split(":").map(Number), mm = hmA[0] * 60 + hmA[1], dia = HOJE;
     if (mm < 7 * 60 + 20) { dia = subUteis(HOJE, 1); mm = 17 * 60 + 40; }
     for (i = 0; i < 22; i++) { var ac = pick(ACOES); mm -= ri(4, 26); if (mm < 7 * 60) { dia = subUteis(dia, 1); mm = 17 * 60 + ri(0, 40); } S.log.push({ em: dia + " " + pad(Math.floor(mm / 60)) + ":" + pad(mm % 60), perfil: ac[0], acao: ac[1] }); }
+    // ocorrências: quem acompanha (pode ser transferido quando uma conta é encerrada)
+    S.ocorrencias.forEach(function (o) { o.resp = o.por; });
+
+    // contas: uma por pessoa; o setor é o papel da conta (duas coordenadoras = duas contas)
+    function achar(f) { return F.filter(f)[0]; }
+    function login(n) { return n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(" ").filter(function (x, i, l) { return i == 0 || i == l.length - 1; }).join(".") + "@dombosco.exemplo"; }
+    var tInf = T.filter(function (t) { return t.seg == "infantil" && t.per == "Tarde" && S.aulas.some(function (a) { return a.turma == t.id; }); })[0] || T.filter(function (t) { return t.seg == "infantil" && t.per == "Tarde"; })[0];
+    var C = [
+      ["k1", F[0], "direcao", ["Notebook da direção", "Celular (iPhone)"], HOJE + " 07:05"],
+      ["k2", achar(function (f) { return /^Secretári/.test(f.cargo); }), "secretaria", ["Computador da secretaria", "Celular (Android)"], HOJE + " 07:41"],
+      ["k3", achar(function (f) { return f.cargo == "Auxiliar de secretaria" && f.turno == "Tarde"; }), "secretaria", ["Computador da secretaria 2"], subUteis(HOJE, 1) + " 17:52"],
+      ["k4", achar(function (f) { return /Fundamental II e Médio/.test(f.cargo); }), "coordenacao", ["Notebook da coordenação", "Celular (Android)"], HOJE + " 07:12"],
+      ["k5", achar(function (f) { return /Coordenador(a)? do Fundamental I$/.test(f.cargo); }), "coordenacao", ["Celular (iPhone)"], HOJE + " 06:58"],
+      ["k6", achar(function (f) { return /^Porteir/.test(f.cargo); }), "portaria", ["Celular da portaria (Android)"], HOJE + " 06:45"],
+      ["k7", achar(function (f) { return f.disc == "Língua Portuguesa"; }), "professor", ["Celular (Android)"], HOJE + " 06:52"],
+      ["k8", achar(function (f) { return f.cargo == "Auxiliar de classe" && f.turno == "Tarde"; }), "professor", ["Celular (Android)"], subUteis(HOJE, 1) + " 12:40"]
+    ];
+    S.contas = C.map(function (c) { return { id: c[0], func: c[1].id, nome: c[1].nome, papel: c[2], login: login(c[1].nome), status: "Ativa", aparelhos: c[3], ultimo: c[4], sessoes: c[3].length }; });
+    var tmp = S.contas[7]; tmp.status = "Temporária"; tmp.ate = addDias(HOJE, 9); tmp.cargo = HOMENS.indexOf(tmp.nome.split(" ")[0]) > -1 ? "Professor substituto" : "Professora substituta"; tmp.motivo = "Cobre a turma " + tInf.serie + " da tarde enquanto a professora está afastada"; tmp.turmas = [tInf.id];
+    S.contas[6].turmas = T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }).map(function (t) { return t.id; });
+
+    // vínculos encerrados e ex-alunos (os mesmos do Portal do Aluno e da Família, dados-familia.js)
+    S.vinculosEnc = { a361: [{ resp: "Renata Batista Campos", em: "2026-11-18", motivo: "decisão judicial anexada ao cadastro pela secretaria" }] };
+    S.exAlunos = [{ nome: "Rafael Moreira Lopes", mat: "230412", saida: "Concluiu a 3ª série do Ensino Médio em 2025", ate: "2027-01-31" }];
+
+    // regras de acesso por perfil, aparelhos cadastrados e avisos de segurança (simulados)
+    S.regrasAcesso = { direcao: "qualquer2", secretaria: "qualquer2", coordenacao: "qualquer2", portaria: "aparelho", professor: "qualquer" };
+    S.aparelhos = [{ id: "ap1", nome: "Celular da portaria (Android)", local: "Portão principal", desde: subUteis(HOJE, 42) }, { id: "ap2", nome: "Tablet da entrada da Educação Infantil", local: "Portão da Educação Infantil", desde: subUteis(HOJE, 18) }];
+    S.avisosSeg = [
+      { em: HOJE + " 07:41", tipo: "al", txt: "Novo aparelho entrou na conta de " + S.contas[1].nome + ": celular Android." },
+      { em: subUteis(HOJE, 1) + " 22:10", tipo: "pe", txt: "3 tentativas de senha erradas na conta de " + S.contas[5].nome + ", fora do horário. A conta foi protegida e ninguém entrou." },
+      { em: subUteis(HOJE, 2) + " 18:30", tipo: "in", txt: "Acesso temporário criado para " + tmp.nome + " (" + tmp.cargo.toLowerCase() + ", até " + tmp.ate.slice(8) + "/" + tmp.ate.slice(5, 7) + ")." }
+    ];
     return S;
   }
 

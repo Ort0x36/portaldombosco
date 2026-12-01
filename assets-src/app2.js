@@ -41,7 +41,7 @@
   function b64urlLer(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), by = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) by[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(by)); }
   U.ponte = function (o) { o.v = 1; return '<p class="pportal"><a href="' + PORTAL_FAMILIA + "#/chegou?d=" + b64url(o) + '" target="_blank" rel="noopener">' + ic("externo", "ii") + " Prévia: ver como isso chega no Portal da Família</a></p>"; };
   U.b64urlLer = b64urlLer;
-  U.turmasProf = function () { return B.T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }); };
+  U.turmasProf = function () { var c = P.contaAtual(); return c && c.papel == "professor" && c.turmas ? c.turmas.map(P.turma) : B.T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }); };
 
   // barras: a classe pre zera a escala; o animar() do núcleo tira a classe e a barra cresce até o valor
   var cssBar = document.createElement("style");
@@ -102,8 +102,9 @@
       '<div class="pilha" role="img" aria-label="Rematrícula: ' + rc["Confirmada"] + " confirmadas, " + rc["Pendente"] + " pendentes, " + rc["Não volta"] + ' não voltam"><i style="width:' + (rc["Confirmada"] / rt * 100) + '%;background:#239394"></i><i style="width:' + (rc["Pendente"] / rt * 100) + '%;background:#FFB21C"></i><i style="width:' + (rc["Não volta"] / rt * 100) + '%;background:var(--marinho)"></i></div>' +
       '<div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + rc["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + rc["Pendente"] + '</b></span><span><i style="background:var(--marinho)"></i>Não voltam: <b>' + rc["Não volta"] + "</b></span></div>" +
       '<p class="nota" style="margin-top:12px">' + Math.round(rc["Confirmada"] / rt * 100) + "% dos " + rt + " alunos que seguem em 2027 já confirmaram. Os concluintes do médio e do pré-vestibular ficam de fora da conta.</p></section>" +
-      '<section class="cx"><h2>Precisa de atenção</h2><ul class="lista">' + atencao() + "</ul></section></div>";
-    h += '<section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>";
+      '<section class="cx"><h2>Precisa de você hoje</h2><ul class="lista">' + atencao() + "</ul></section></div>";
+    h += '<div class="grade g2"><section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>" +
+      '<section class="cx"><div class="cx-h"><h2>Avisos de segurança</h2><a href="#/config/regras-acesso">Regras de acesso</a></div><ul class="lista">' + U.avisosSeg(4) + "</ul></section></div>";
     return h;
   };
   function atencao() {
@@ -182,6 +183,7 @@
     var cont = ETAPAS.map(function (e) { return L.filter(function (l) { return l.etapa == e; }).length; });
     var visit = L.filter(function (l) { return ETAPAS.indexOf(l.etapa) >= 2; }).length, mat = cont[6];
     var h = ph("Secretaria · captação", "Matrículas 2027", "", pode ? '<a class="bt lj" href="#/matriculas/novo">' + ic("mais") + "Novo interessado</a>" : "");
+    if (P.perfil == "secretaria") h += U.blocoHoje();
     h += abasMat("matriculas");
     h += '<section class="fbar-w" aria-label="Funil de matrículas"><div class="fbar" role="group" aria-label="Filtrar por etapa">' + ETAPAS.map(function (e, i) {
       return '<button type="button" class="e' + i + '" data-acao="fEtapa" data-i="' + i + '" aria-pressed="' + (V.etapaF === i) + '" style="flex-grow:' + Math.max(cont[i], 2) + '"><b>' + cont[i] + "</b><span>" + CURTO[i] + "</span></button>";
@@ -416,6 +418,7 @@
   function atencaoAluno(a) {
     var s = S(), L = [];
     if (a.saude.alergias.length) L.push(["pe", "Alergia: " + a.saude.alergias.join(", ")]);
+    a.resp.forEach(function (r) { var ve = P.vinculoEnc(a, r.nome); if (ve) L.push(["pe", r.nome.split(" ")[0] + ": vínculo encerrado em " + fd(ve.em) + " (decisão judicial). Não pode buscar nem ver dados."]); });
     P.auts(a).filter(P.autVencida).forEach(function (u) { L.push(["al", "Autorização de " + u.nome.split(" ")[0] + " (" + u.par.toLowerCase() + ") venceu em " + fdc(u.val)]); });
     if (a.faltas >= LIM_FALTAS) L.push(["pe", "Faltas acima de 30% do permitido: " + String(a.faltas).replace(".", ",") + "% das aulas"]);
     if (a.faltasSeg) L.push(["pe", "Faltou os últimos " + a.faltasSeg + " dias de aula seguidos"]);
@@ -438,7 +441,7 @@
     h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"], ["financeiro", "Financeiro"]].map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {
       h += '<div class="grade g2"><section class="cx"><h2>Atenção</h2>' + (at.length ? '<ul class="lista">' + at.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic("alerta") + '</span><div><div class="t">' + esc(x[1]) + "</div></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nada pendente com ' + U.art(a) + " " + esc(P.primeiro(a.nome)) + ".</p>") + "</section>";
-      h += '<section class="cx"><h2>Responsáveis</h2><div class="aut">' + a.resp.map(function (r) { return '<div class="p">' + av(r.nome) + "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · " + esc(r.tel) + "</small><small>Login próprio no Portal da Família</small></div>" + (r.fin ? st("Financeiro", "in") : "") + (r.ped ? st("Pedagógico", "ok") : "") + "</div>"; }).join("") + '</div><p class="nota" style="margin-top:12px">Pai e mãe têm acesso ao Portal do Aluno e da Família, cada um com o seu login, e veem só os dados dos próprios filhos.</p></section></div>';
+      h += '<section class="cx"><h2>Responsáveis</h2><div class="aut">' + a.resp.map(function (r) { return '<div class="p">' + av(r.nome) + (function () { var ve = P.vinculoEnc(a, r.nome); return ve ? "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · vínculo com " + esc(P.primeiro(a.nome)) + " encerrado em " + fd(ve.em) + " (" + esc(ve.motivo) + ")</small><small>Não vê mais os dados de " + esc(P.primeiro(a.nome)) + " no Portal da Família e saiu da lista de quem pode buscar.</small></div>" + st("Vínculo encerrado", "pe") + "</div>" : "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · " + esc(r.tel) + "</small><small>Login próprio no Portal da Família</small></div>" + (r.fin ? st("Financeiro", "in") : "") + (r.ped ? st("Pedagógico", "ok") : "") + "</div>"; })(); }).join("") + '</div><p class="nota" style="margin-top:12px">Pai e mãe têm acesso ao Portal do Aluno e da Família, cada um com o seu login, e veem só os dados dos próprios filhos.</p></section></div>';
       h += '<section class="cx"><div class="cx-h"><h2>Autorizados de busca</h2>' + (pode ? '<button class="bt dc" type="button" data-acao="autForm">' + ic("mais") + "Incluir autorizado</button>" : "") + '</div><div class="aut">' + P.auts(a).map(function (u) { return autCard(u); }).join("") + "</div>" +
         (V.autForm == a.id ? '<form class="form" data-form="autIncluir" data-id="' + a.id + '" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--linha)"><div class="linha2"><div class="campo"><label for="ai-n">Nome completo</label><input type="text" id="ai-n" name="nome" required></div><div class="campo"><label for="ai-p">Parentesco</label>' + sel("par", ["Avó", "Avô", "Tia", "Tio", "Madrinha", "Padrinho", "Irmã maior de idade", "Irmão maior de idade", "Transporte escolar", "Outro"], "Avó", "ai-p") + '</div></div><div class="linha2"><div class="campo"><label for="ai-d">Três últimos números do documento</label><input type="text" id="ai-d" name="doc" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" required></div><div class="campo"><label for="ai-v">Vale até</label><input type="date" id="ai-v" name="val" value="2027-12-31"></div></div><div class="linha2"><div class="campo"><label for="ai-r">Forma de retirada</label>' + sel("ret", ["A pé", "Carro", "Moto", "Van escolar"], "A pé", "ai-r") + '</div><div class="campo"><label for="ai-c">Veículo (modelo, cor e placa)</label><input type="text" id="ai-c" name="veic" placeholder="Opcional"></div></div><div class="campo"><label for="ai-o">Observação</label><input type="text" id="ai-o" name="obs" placeholder="Ex.: busca às terças"></div><p class="erro" role="alert"></p><div class="acoes"><button class="bt" type="submit">Salvar autorizado</button><button class="bt dc" type="button" data-acao="autForm">Cancelar</button></div></form>' : "") +
         '<p class="nota" style="margin-top:12px">A portaria consulta esta lista na hora da saída e confere o documento.</p></section>';

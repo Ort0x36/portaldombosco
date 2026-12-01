@@ -173,7 +173,7 @@ main{min-width:0;padding:24px 16px 40px;outline:none}
 .campo{display:grid;gap:6px;min-width:0}
 .campo>label,.campo>.rot,fieldset>legend{font-weight:700;font-size:15px;color:var(--tinta)}
 .campo .aj{font-size:15px;color:var(--suave)}
-input[type=text],input[type=search],input[type=time],input[type=date],input[type=tel],input[type=number],select.in,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--campo);border-radius:12px;background:var(--surface);font-size:16px;min-width:0;-webkit-appearance:none;appearance:none}
+input[type=text],input[type=password],input[type=email],input[type=search],input[type=time],input[type=date],input[type=tel],input[type=number],select.in,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--campo);border-radius:12px;background:var(--surface);font-size:16px;min-width:0;-webkit-appearance:none;appearance:none}
 select.in{padding-right:40px;background:var(--surface) var(--seta) no-repeat right 12px center/18px}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
 input:focus,select:focus,textarea:focus{border-color:var(--marinho);outline:3px solid var(--foco);outline-offset:1px}
@@ -486,6 +486,74 @@ svg [fill="#0B1F49"]{fill:var(--ico-traco)}
 .aparencia p{font-weight:700}
 .temas button{min-width:0}
 @media (max-width:340px){.temas{width:100%}.temas button svg{display:none}.temas button{padding:0 6px}}
+/* ---------- contas, login, busca e "+ Registrar" ---------- */
+@media (min-width:1100px){.perfis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.perfil.off{border-style:dashed;background:var(--nuvem);box-shadow:none}
+.perfil.off .vai{color:var(--pe-t)}
+.cx.login{max-width:640px}
+.bus-bt,.reg-bt{display:none}
+html.com-acoes .bus-bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--surface);color:var(--marinho);font-weight:700;font-size:15px;cursor:pointer;flex:none}
+.bus-bt svg{width:20px;height:20px;flex:none}
+.bus-bt kbd{font:600 13px var(--f-tx);border:1px solid var(--linha);border-radius:6px;padding:2px 6px;color:var(--suave);background:var(--gelo)}
+@media (max-width:980px){html.com-acoes .bus-bt{padding:0;width:46px;height:46px;border-width:2px;border-color:currentColor}.bus-bt span,.bus-bt kbd{display:none}}
+@media (max-width:340px){html.com-acoes .bus-bt{display:none}}
+@media (min-width:981px){html.com-acoes .reg-bt{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--laranja);color:var(--on-cta);font-weight:700;font-size:16px;cursor:pointer;flex:none}.reg-bt svg{width:18px;height:18px}}
+@media (min-width:981px) and (max-width:1279px){.temas-topo button span{display:none}.temas-topo button{padding:0 10px}.quem label{display:none}.bus-bt span{display:none}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--laranja);color:var(--on-cta);font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(11,31,73,.45);transition:opacity .2s,transform .2s,visibility .2s}
+.fab svg{width:22px;height:22px}
+.fab.some{opacity:0;visibility:hidden;transform:translateY(16px)}
+@media (min-width:981px){.fab{display:none}}
+body.menu-on .fab,html.gaveta-on .fab,html.camada-on .fab{display:none}
+@media (max-width:980px){html.com-acoes main{padding-bottom:104px}}
+.veu2{position:fixed;inset:0;z-index:50;background:rgba(11,31,73,.45)}
+.acoes-g{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--surface);color:var(--tinta);border-radius:20px 20px 0 0;border:1px solid var(--linha);padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow-y:auto;overscroll-behavior:contain}
+@media (min-width:981px){.acoes-g{left:auto;right:16px;bottom:auto;top:calc(var(--th,98px) + 8px);width:400px;border-radius:16px}}
+.acoes-top,.bg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.acoes-top h2{font-size:28px}
+.acoes-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.acoes-l>li>a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--linha);text-decoration:none;color:var(--marinho);font-weight:700;font-size:16px;background:var(--surface)}
+.acoes-l>li>a:hover{border-color:var(--marinho)}
+.acoes-l>li>a svg{width:22px;height:22px;flex:none}
+.acoes-l>li>a svg:last-child{margin-left:auto;width:18px;height:18px}
+.acoes-l>li>a.prim{background:var(--laranja);border-color:var(--laranja);color:var(--on-cta)}
+.busca-g{position:fixed;inset:0;z-index:51;background:var(--surface);color:var(--tinta);padding:16px;overflow-y:auto;overscroll-behavior:contain}
+@media (min-width:981px){.busca-g{inset:auto;top:10vh;left:50%;transform:translateX(-50%);width:min(660px,92vw);max-height:76vh;border-radius:18px;border:1px solid var(--linha);padding:18px}}
+.bg-top .busca{flex:1;min-width:0}
+.bg-g{font:700 14px/1.3 var(--f-tx);letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin:16px 0 8px}
+.bg-res .vazio{margin-top:16px}
+.bg-al{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.bg-n{flex:1;min-width:140px;display:grid}
+.bg-n small{font-size:15px;color:var(--suave)}
+.bg-b{display:flex;gap:8px;flex-wrap:wrap}
+.bg-b .bt{min-height:44px;padding:8px 14px;font-size:15px}
+.ao-salvar{background:var(--nuvem);border-left:4px solid var(--teal);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45}
+.ao-salvar ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.passos>li{border:1px solid var(--linha);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.passos>li>b{font:700 21px/1.15 var(--f-tt);color:var(--marinho)}
+.pend{margin:4px 0 0;padding-left:20px;display:grid;gap:4px;font-size:16px}
+/* ---------- entrada = login; contas de demonstração na faixa da prévia ---------- */
+.faixa{flex-wrap:wrap;padding:2px 16px;gap:6px 12px}
+.fx-c{display:none}
+@media (max-width:430px){.fx-l{display:none}.fx-c{display:inline}}
+.demo-bt{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid #8FA6CF;background:transparent;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer;letter-spacing:.01em}
+.demo-bt:hover{background:#16306A}
+.entrada .hero{align-items:start}
+@media (min-width:980px){.entrada .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding-top:12px}}
+.entrada .hero .tx{align-content:start}
+.entrada .cena{margin-top:10px;max-width:400px;justify-self:start}
+.login-box{width:100%;max-width:480px;justify-self:center;padding:26px 24px;display:grid;gap:4px}
+.login-box h2{font-size:34px}
+.login-box .form .lk{justify-self:start}
+.login-box .alerta h3{font-size:21px}
+.login-rod{text-align:left}
+.demo-g{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--surface);color:var(--tinta);border-radius:20px 20px 0 0;border:1px solid var(--linha);padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto;overscroll-behavior:contain}
+@media (min-width:700px){.demo-g{left:50%;right:auto;bottom:auto;top:8vh;transform:translateX(-50%);width:min(620px,92vw);max-height:84vh;border-radius:18px}}
+.demo-l{list-style:none;margin:0;padding:0;display:grid}
+.demo-l>li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.demo-n{flex:1;min-width:160px;display:grid;gap:2px}
+.demo-n small{font-size:15px;color:var(--suave)}
+.demo-l .bt{min-height:44px;padding:8px 14px;font-size:15px}
 
 /* abertura com a marca (modelo abertura-marca.html): crachá com o visto do monograma */
 :root{--in-fundo:#0B1F49;--in-cor:#fff;--in-destaque:#FF891C}
@@ -527,24 +595,23 @@ svg [fill="#0B1F49"]{fill:var(--ico-traco)}
 </div></div>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="topo">
- <div class="faixa" role="note">Prévia com dados fictícios</div>
+ <div class="faixa" role="note"><span class="fx-l">Prévia com dados fictícios</span><span class="fx-c">Prévia</span><button class="demo-bt" type="button" data-acao="abrirDemo" aria-haspopup="dialog" aria-controls="demo">Contas de demonstração</button></div>
  <header id="hd"><div class="hd">
   <a class="logo" href="#/" aria-label="Portal Dom Bosco, Equipe: tela de entrada"><svg class="mono" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbh1d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E5C78"/><stop offset="1" stop-color="#239394"/></linearGradient><linearGradient id="dbh1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbh1b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbh1d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><span class="lt"><b>Portal Dom Bosco</b><small>Equipe</small></span></a>
-  <div class="quem"><label for="perfil-topo">Ver como</label><select class="sel" id="perfil-topo" data-perfil-sel></select></div>
   <div class="temas temas-topo" role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div>
+  <button class="bus-bt" type="button" data-acao="abrirBusca" aria-label="O que você quer fazer? Buscar ações, alunos e telas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+  <button class="reg-bt" type="button" data-acao="abrirAcoes" aria-haspopup="dialog" aria-controls="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
   <button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
  </div></header>
 </div>
 <div class="casca">
  <nav class="menu" id="menu" aria-label="Menu do portal">
-  <div class="mperfil"><label for="perfil-menu">Ver o portal como</label><select class="sel" id="perfil-menu" data-perfil-sel></select></div>
   <div id="menu-itens"><ul>
    <li><a href="#/painel">Direção</a></li><li><a href="#/matriculas">Secretaria</a></li><li><a href="#/ocorrencias">Coordenação</a></li><li><a href="#/portaria">Portaria</a></li><li><a href="#/professor">Professor</a></li>
   </ul></div>
   <div class="mpe">
    <div class="temas " role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div>
-   <p>Prévia com dados fictícios. As ações ficam guardadas só neste aparelho.</p>
-   <button class="bt dc" type="button" data-acao="restaurar">Restaurar a prévia</button>
+   <button class="bt dc" type="button" data-acao="abrirDemo">Prévia: contas de demonstração</button>
    <p class="cred">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
   </div>
  </nav>
@@ -554,38 +621,17 @@ svg [fill="#0B1F49"]{fill:var(--ico-traco)}
    <section class="hero" aria-labelledby="t-entrada">
     <div class="tx">
      <span class="eb" id="saud">Colégio Dom Bosco Vila Matilde</span>
-     <h1 id="t-entrada"><span class="w">A</span> <span class="w">rotina</span> <span class="w">da</span> <span class="w">escola</span> <span class="w"><em>num</em></span> <span class="w"><em>lugar só</em></span></h1>
-     <p class="lead">Portaria, matrículas 2027, ocorrências, pedidos das famílias e equipe no mesmo portal, no computador da secretaria e no celular da portaria. Escolha abaixo como quer entrar: cada pessoa vê só o que precisa.</p>
-    </div>
-    <div class="cena so-desk" aria-hidden="true"><svg class="esc" viewBox="0 0 360 300" aria-hidden="true"><g stroke="#0B1F49" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="300" cy="62" r="26" fill="#FFB21C"/><path d="M8 268c-4-26 4-46 18-54 12 12 14 34 6 54z" fill="#2FA86B"/><rect x="56" y="70" width="248" height="200" rx="6" fill="#2F6BD0"/><path d="M48 70h264l-14-26H62z" fill="#12306B"/><rect x="98" y="38" width="164" height="22" rx="4" fill="#fff" stroke-width="2.2"/><text x="180" y="54.5" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" letter-spacing="1.5" fill="#12306B" stroke="none">COLÉGIO DOM BOSCO</text><rect x="76" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M93 88v30M76 103h34" fill="none" stroke-width="2"/><rect x="124" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M141 88v30M124 103h34" fill="none" stroke-width="2"/><rect x="202" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 88v30M202 103h34" fill="none" stroke-width="2"/><rect x="250" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M267 88v30M250 103h34" fill="none" stroke-width="2"/><rect x="76" y="142" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M93 142v30M76 157h34" fill="none" stroke-width="2"/><rect x="124" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M141 142v30M124 157h34" fill="none" stroke-width="2"/><rect x="202" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 142v30M202 157h34" fill="none" stroke-width="2"/><rect x="250" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M267 142v30M250 157h34" fill="none" stroke-width="2"/><rect x="164" y="96" width="32" height="70" rx="3" fill="#12306B"/><svg x="166" y="112" width="28" height="20" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbe3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CC9C6"/><stop offset="1" stop-color="#9BE6E3"/></linearGradient><linearGradient id="dbe3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbe3b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbe3d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><path d="M172 146h16M174 154h12" fill="none" stroke="#FFB21C" stroke-width="2.4"/><rect x="66" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="95" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="124" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><rect x="153" y="214" width="25" height="18" rx="2" fill="#E2483A" stroke-width="2"/><rect x="182" y="214" width="25" height="18" rx="2" fill="#2F6BD0" stroke-width="2"/><rect x="211" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="240" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="269" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><path d="M148 270v-28a32 20 0 0 1 64 0v28z" fill="#FF891C"/><path d="M180 222v48" fill="none"/><path d="M10 270h340" fill="none" stroke-width="3"/><path d="M318 268c-6-24 2-44 14-50 10 10 12 30 4 50z" fill="#2FA86B"/></g></svg>
+     <h1 id="t-entrada"><span class="w">Portal</span> <span class="w">da</span> <span class="w"><em>Equipe</em></span></h1>
+     <p class="lead">Portaria, matrículas, ocorrências, pedidos das famílias e equipe num lugar só. Acesso só para quem trabalha no colégio, cada pessoa com a sua conta.</p>
+     <div class="cena so-desk" aria-hidden="true"><svg class="esc" viewBox="0 0 360 300" aria-hidden="true"><g stroke="#0B1F49" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="300" cy="62" r="26" fill="#FFB21C"/><path d="M8 268c-4-26 4-46 18-54 12 12 14 34 6 54z" fill="#2FA86B"/><rect x="56" y="70" width="248" height="200" rx="6" fill="#2F6BD0"/><path d="M48 70h264l-14-26H62z" fill="#12306B"/><rect x="98" y="38" width="164" height="22" rx="4" fill="#fff" stroke-width="2.2"/><text x="180" y="54.5" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" letter-spacing="1.5" fill="#12306B" stroke="none">COLÉGIO DOM BOSCO</text><rect x="76" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M93 88v30M76 103h34" fill="none" stroke-width="2"/><rect x="124" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M141 88v30M124 103h34" fill="none" stroke-width="2"/><rect x="202" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 88v30M202 103h34" fill="none" stroke-width="2"/><rect x="250" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M267 88v30M250 103h34" fill="none" stroke-width="2"/><rect x="76" y="142" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M93 142v30M76 157h34" fill="none" stroke-width="2"/><rect x="124" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M141 142v30M124 157h34" fill="none" stroke-width="2"/><rect x="202" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 142v30M202 157h34" fill="none" stroke-width="2"/><rect x="250" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M267 142v30M250 157h34" fill="none" stroke-width="2"/><rect x="164" y="96" width="32" height="70" rx="3" fill="#12306B"/><svg x="166" y="112" width="28" height="20" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbe3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CC9C6"/><stop offset="1" stop-color="#9BE6E3"/></linearGradient><linearGradient id="dbe3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbe3b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbe3d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><path d="M172 146h16M174 154h12" fill="none" stroke="#FFB21C" stroke-width="2.4"/><rect x="66" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="95" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="124" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><rect x="153" y="214" width="25" height="18" rx="2" fill="#E2483A" stroke-width="2"/><rect x="182" y="214" width="25" height="18" rx="2" fill="#2F6BD0" stroke-width="2"/><rect x="211" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="240" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="269" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><path d="M148 270v-28a32 20 0 0 1 64 0v28z" fill="#FF891C"/><path d="M180 222v48" fill="none"/><path d="M10 270h340" fill="none" stroke-width="3"/><path d="M318 268c-6-24 2-44 14-50 10 10 12 30 4 50z" fill="#2FA86B"/></g></svg>
      <div class="bolha b1"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="34" r="22" fill="#fff"/><path d="M32 20v14l10 6" fill="none"/><path d="M14 12l-6 6M50 12l6 6" fill="none"/><path d="M32 12v-4" fill="none"/><circle cx="32" cy="34" r="3" fill="#FF891C"/></g></svg><span><b>07:42 Atraso registrado</b>Mensagem pronta para a mãe</span></div>
      <div class="bolha b2"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="12" width="48" height="44" rx="4" fill="#fff"/><path d="M8 16a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v8H8z" fill="#FF891C"/><path d="M20 6v10M44 6v10" fill="none"/><rect x="16" y="32" width="8" height="7" rx="1.5" fill="#239394" stroke-width="2"/><rect x="28" y="32" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="40" y="32" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="16" y="43" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="28" y="43" width="8" height="7" rx="1.5" fill="#FFB21C" stroke-width="2"/></g></svg><span><b>Visita pedida pelo site</b>Já está no funil da secretaria</span></div>
     </div>
-   </section>
-   <section aria-labelledby="t-perfis" class="ph">
-    <h2 id="t-perfis">Entrar como</h2>
-    <p class="sub">Na prévia não tem senha. No portal de verdade, cada pessoa da equipe tem o seu login. Alunos e famílias usam outro portal, só com os próprios dados.</p>
-   </section>
-   <div class="perfis">
-    <a class="perfil" href="#/painel" data-perfil="direcao"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="30" cy="34" r="22" fill="#fff"/><circle cx="30" cy="34" r="14" fill="#FF891C"/><circle cx="30" cy="34" r="6" fill="#fff"/><path d="M30 34L54 10" fill="none"/><path d="M48 6l6 4 4 6-6-1z" fill="#FFB21C"/></g></svg><b>Direção</b><span>O dia da escola em números, matrículas, rematrícula e equipe.</span><span class="vai">Entrar</span></a>
-    <a class="perfil" href="#/matriculas" data-perfil="secretaria"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6h26l12 12v40H14z" fill="#fff"/><path d="M40 6v12h12" fill="#E4EEF6"/><path d="M22 28h22M22 36h22M22 44h14" fill="none" stroke-width="2.4"/><circle cx="46" cy="48" r="9" fill="#239394"/><path d="M42 48l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4"/></g></svg><b>Secretaria</b><span>Funil de matrículas, pedidos das famílias e fichas dos alunos.</span><span class="vai">Entrar</span></a>
-    <a class="perfil" href="#/ocorrencias" data-perfil="coordenacao"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6c-11 0-19 8-19 18 0 7 4 11 7 14 2 2 3 4 3 7h18c0-3 1-5 3-7 3-3 7-7 7-14 0-10-8-18-19-18z" fill="#FFB21C"/><path d="M23 45h18v5H23zM25 50h14v5c0 2-2 3-4 3h-6c-2 0-4-1-4-3z" fill="#E4EEF6"/><path d="M27 30l5-6 5 6" fill="none" stroke-width="2.4"/></g></svg><b>Coordenação</b><span>Ocorrências, alunos e aulas sem professor.</span><span class="vai">Entrar</span></a>
-    <a class="perfil" href="#/portaria" data-perfil="portaria"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6l22 8v14c0 15-9.5 25-22 30C19.5 53 10 43 10 28V14z" fill="#239394"/><path d="M22 31l7 7 13-14" fill="none" stroke="#fff" stroke-width="3.6"/></g></svg><b>Portaria</b><span>Atrasos, saídas antecipadas e visitantes, no celular.</span><span class="vai">Entrar</span></a>
-    <a class="perfil" href="#/professor" data-perfil="professor"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="10" width="52" height="34" rx="3" fill="#239394"/><path d="M14 22l6 6 10-10M36 20h14M36 28h10" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M22 44l-6 12M42 44l6 12M32 44v6" fill="none"/></g></svg><b>Professor</b><span>Só as suas turmas, a chamada e as ocorrências que abriu.</span><span class="vai">Entrar</span></a>
-   </div>
-    <div class="cena so-cel" aria-hidden="true"><svg class="esc" viewBox="0 0 360 300" aria-hidden="true"><g stroke="#0B1F49" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="300" cy="62" r="26" fill="#FFB21C"/><path d="M8 268c-4-26 4-46 18-54 12 12 14 34 6 54z" fill="#2FA86B"/><rect x="56" y="70" width="248" height="200" rx="6" fill="#2F6BD0"/><path d="M48 70h264l-14-26H62z" fill="#12306B"/><rect x="98" y="38" width="164" height="22" rx="4" fill="#fff" stroke-width="2.2"/><text x="180" y="54.5" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" letter-spacing="1.5" fill="#12306B" stroke="none">COLÉGIO DOM BOSCO</text><rect x="76" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M93 88v30M76 103h34" fill="none" stroke-width="2"/><rect x="124" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M141 88v30M124 103h34" fill="none" stroke-width="2"/><rect x="202" y="88" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 88v30M202 103h34" fill="none" stroke-width="2"/><rect x="250" y="88" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M267 88v30M250 103h34" fill="none" stroke-width="2"/><rect x="76" y="142" width="34" height="30" rx="3" fill="#FFE7B8"/><path d="M93 142v30M76 157h34" fill="none" stroke-width="2"/><rect x="124" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M141 142v30M124 157h34" fill="none" stroke-width="2"/><rect x="202" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M219 142v30M202 157h34" fill="none" stroke-width="2"/><rect x="250" y="142" width="34" height="30" rx="3" fill="#CFE7FF"/><path d="M267 142v30M250 157h34" fill="none" stroke-width="2"/><rect x="164" y="96" width="32" height="70" rx="3" fill="#12306B"/><svg x="166" y="112" width="28" height="20" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbf3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CC9C6"/><stop offset="1" stop-color="#9BE6E3"/></linearGradient><linearGradient id="dbf3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbf3b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbf3d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><path d="M172 146h16M174 154h12" fill="none" stroke="#FFB21C" stroke-width="2.4"/><rect x="66" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="95" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="124" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><rect x="153" y="214" width="25" height="18" rx="2" fill="#E2483A" stroke-width="2"/><rect x="182" y="214" width="25" height="18" rx="2" fill="#2F6BD0" stroke-width="2"/><rect x="211" y="214" width="25" height="18" rx="2" fill="#FFB21C" stroke-width="2"/><rect x="240" y="214" width="25" height="18" rx="2" fill="#FF891C" stroke-width="2"/><rect x="269" y="214" width="25" height="18" rx="2" fill="#239394" stroke-width="2"/><path d="M148 270v-28a32 20 0 0 1 64 0v28z" fill="#FF891C"/><path d="M180 222v48" fill="none"/><path d="M10 270h340" fill="none" stroke-width="3"/><path d="M318 268c-6-24 2-44 14-50 10 10 12 30 4 50z" fill="#2FA86B"/></g></svg>
-     <div class="bolha b1"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="34" r="22" fill="#fff"/><path d="M32 20v14l10 6" fill="none"/><path d="M14 12l-6 6M50 12l6 6" fill="none"/><path d="M32 12v-4" fill="none"/><circle cx="32" cy="34" r="3" fill="#FF891C"/></g></svg><span><b>07:42 Atraso registrado</b>Mensagem pronta para a mãe</span></div>
-     <div class="bolha b2"><svg  viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0B1F49" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="12" width="48" height="44" rx="4" fill="#fff"/><path d="M8 16a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v8H8z" fill="#FF891C"/><path d="M20 6v10M44 6v10" fill="none"/><rect x="16" y="32" width="8" height="7" rx="1.5" fill="#239394" stroke-width="2"/><rect x="28" y="32" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="40" y="32" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="16" y="43" width="8" height="7" rx="1.5" fill="#E4EEF6" stroke-width="2"/><rect x="28" y="43" width="8" height="7" rx="1.5" fill="#FFB21C" stroke-width="2"/></g></svg><span><b>Visita pedida pelo site</b>Já está no funil da secretaria</span></div>
     </div>
-   <section class="liga" aria-labelledby="t-liga">
-    <h2 id="t-liga">Ligado ao site de matrículas</h2>
-    <p>Quando uma família pede visita no site da escola, o pedido entra aqui como "Interessado, origem: site", com os filhos, a série de 2027 e o período. Teste: preencha o formulário de visita em <a href="https://dombosco-eta.vercel.app/#visita" target="_blank" rel="noopener">dombosco-eta.vercel.app</a> e toque no link da prévia que aparece depois do envio.</p>
+    <div class="cx login-box" id="login-box"><h2>Entrar</h2><p class="muted">Carregando o formulário de acesso.</p></div>
    </section>
-   <div class="aparencia"><p>Aparência</p><div class="temas " role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div></div>
-   <div class="aviso-p">
-    <p>Todos os nomes, telefones e registros desta prévia foram gerados por computador. Nada aqui é de aluno, família ou funcionário real. O que você fizer fica guardado só neste aparelho.</p>
-    <button class="bt ln" type="button" data-acao="restaurar">Restaurar a prévia</button>
-   </div>
+<div class="aparencia"><p>Aparência</p><div class="temas " role="group" aria-label="Aparência do portal"><button type="button" data-acao="tema" data-tema-bt="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Claro</span></button><button type="button" data-acao="tema" data-tema-bt="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Escuro</span></button><button type="button" data-acao="tema" data-tema-bt="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sistema</span></button></div></div>
+   <p class="nota login-rod">Famílias e alunos entram pelo Portal do Aluno e da Família, no site da escola.</p>
   </div>
   <div id="app" hidden></div>
  </main>
@@ -597,6 +643,11 @@ svg [fill="#0B1F49"]{fill:var(--ico-traco)}
   <p class="credito">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
  </div>
 </div></footer>
+<button class="fab" type="button" data-acao="abrirAcoes" aria-haspopup="dialog" aria-controls="acoes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
+<div class="veu2" id="veu2" data-acao="fecharCamadas" hidden></div>
+<div class="demo-g" id="demo" role="dialog" aria-modal="true" aria-labelledby="demo-t" hidden></div>
+<div class="acoes-g" id="acoes" role="dialog" aria-modal="true" aria-labelledby="acoes-t" hidden></div>
+<div class="busca-g" id="busca-g" role="dialog" aria-modal="true" aria-label="O que você quer fazer?" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 // Colégio Dom Bosco Vila Matilde: desenhos da marca (fonte única). Usado por build_index.js e make_og.py.
@@ -810,6 +861,14 @@ var DADOS = (function () {
       else t.prof = profF2[(t.idade * 3 + (t.per == "Tarde" ? 1 : 0)) % profF2.length].id;
     });
 
+    // pessoas fixas da demonstração (usadas nas contas do Portal da Equipe, no roteiro e na proposta).
+    // Só troca o nome e o gênero do cargo: nenhum sorteio, ID ou ordem muda.
+    function fixa(f, nome, fem) { f.nome = nome; f.cargo = generoCargo(f.cargo, fem); }
+    fixa(F[0], "Helena Duarte", true);                                                                       // diretora geral
+    fixa(F.filter(function (f) { return /^Secretári/.test(f.cargo); })[0], "Rosana Lima", true);            // secretária escolar
+    fixa(F.filter(function (f) { return /Fundamental II e Médio/.test(f.cargo); })[0], "Patrícia Moura", true); // coordenadora do fund. II e médio
+    fixa(F.filter(function (f) { return /^Porteir/.test(f.cargo); })[0], "Antônio Ferreira", false);        // porteiro da manhã
+
     // documentos com validade: ASO, antecedentes criminais (ECA, art. 59-A) e primeiros socorros (Lei Lucas)
     F.forEach(function (f, k) {
       f.docs = [];
@@ -920,7 +979,7 @@ var DADOS_EQUIPE = (function () {
   var R, ri, pick, chance, tel, docRG;
   function estadoInicial(B) {
     var g = DADOS.sorteio(DADOS.SEMENTE * 7 + 11); ri = g.ri; pick = g.pick; chance = g.chance; tel = g.tel; docRG = g.docRG; R = g.R;
-    var S = { ver: 4, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
+    var S = { ver: 5, dia: HOJE, atrasos: [], saidas: [], visitantes: [], ocorrencias: [], pedidos: [], leads: [], rematr: {}, comunicados: [], ausencias: [], aulas: [], log: [], autExtra: {}, atrasosMes: {}, seq: 500, lidosCom: {} };
     var A = B.A, T = B.T, F = B.F;
     function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
     function alunoDe(f) { var L = A.filter(f); return L[Math.floor(R() * L.length)]; }
@@ -1075,6 +1134,39 @@ var DADOS_EQUIPE = (function () {
     var hmA = agoraHM().split(":").map(Number), mm = hmA[0] * 60 + hmA[1], dia = HOJE;
     if (mm < 7 * 60 + 20) { dia = subUteis(HOJE, 1); mm = 17 * 60 + 40; }
     for (i = 0; i < 22; i++) { var ac = pick(ACOES); mm -= ri(4, 26); if (mm < 7 * 60) { dia = subUteis(dia, 1); mm = 17 * 60 + ri(0, 40); } S.log.push({ em: dia + " " + pad(Math.floor(mm / 60)) + ":" + pad(mm % 60), perfil: ac[0], acao: ac[1] }); }
+    // ocorrências: quem acompanha (pode ser transferido quando uma conta é encerrada)
+    S.ocorrencias.forEach(function (o) { o.resp = o.por; });
+
+    // contas: uma por pessoa; o setor é o papel da conta (duas coordenadoras = duas contas)
+    function achar(f) { return F.filter(f)[0]; }
+    function login(n) { return n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(" ").filter(function (x, i, l) { return i == 0 || i == l.length - 1; }).join(".") + "@dombosco.exemplo"; }
+    var tInf = T.filter(function (t) { return t.seg == "infantil" && t.per == "Tarde" && S.aulas.some(function (a) { return a.turma == t.id; }); })[0] || T.filter(function (t) { return t.seg == "infantil" && t.per == "Tarde"; })[0];
+    var C = [
+      ["k1", F[0], "direcao", ["Notebook da direção", "Celular (iPhone)"], HOJE + " 07:05"],
+      ["k2", achar(function (f) { return /^Secretári/.test(f.cargo); }), "secretaria", ["Computador da secretaria", "Celular (Android)"], HOJE + " 07:41"],
+      ["k3", achar(function (f) { return f.cargo == "Auxiliar de secretaria" && f.turno == "Tarde"; }), "secretaria", ["Computador da secretaria 2"], subUteis(HOJE, 1) + " 17:52"],
+      ["k4", achar(function (f) { return /Fundamental II e Médio/.test(f.cargo); }), "coordenacao", ["Notebook da coordenação", "Celular (Android)"], HOJE + " 07:12"],
+      ["k5", achar(function (f) { return /Coordenador(a)? do Fundamental I$/.test(f.cargo); }), "coordenacao", ["Celular (iPhone)"], HOJE + " 06:58"],
+      ["k6", achar(function (f) { return /^Porteir/.test(f.cargo); }), "portaria", ["Celular da portaria (Android)"], HOJE + " 06:45"],
+      ["k7", achar(function (f) { return f.disc == "Língua Portuguesa"; }), "professor", ["Celular (Android)"], HOJE + " 06:52"],
+      ["k8", achar(function (f) { return f.cargo == "Auxiliar de classe" && f.turno == "Tarde"; }), "professor", ["Celular (Android)"], subUteis(HOJE, 1) + " 12:40"]
+    ];
+    S.contas = C.map(function (c) { return { id: c[0], func: c[1].id, nome: c[1].nome, papel: c[2], login: login(c[1].nome), status: "Ativa", aparelhos: c[3], ultimo: c[4], sessoes: c[3].length }; });
+    var tmp = S.contas[7]; tmp.status = "Temporária"; tmp.ate = addDias(HOJE, 9); tmp.cargo = HOMENS.indexOf(tmp.nome.split(" ")[0]) > -1 ? "Professor substituto" : "Professora substituta"; tmp.motivo = "Cobre a turma " + tInf.serie + " da tarde enquanto a professora está afastada"; tmp.turmas = [tInf.id];
+    S.contas[6].turmas = T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }).map(function (t) { return t.id; });
+
+    // vínculos encerrados e ex-alunos (os mesmos do Portal do Aluno e da Família, dados-familia.js)
+    S.vinculosEnc = { a361: [{ resp: "Renata Batista Campos", em: "2026-11-18", motivo: "decisão judicial anexada ao cadastro pela secretaria" }] };
+    S.exAlunos = [{ nome: "Rafael Moreira Lopes", mat: "230412", saida: "Concluiu a 3ª série do Ensino Médio em 2025", ate: "2027-01-31" }];
+
+    // regras de acesso por perfil, aparelhos cadastrados e avisos de segurança (simulados)
+    S.regrasAcesso = { direcao: "qualquer2", secretaria: "qualquer2", coordenacao: "qualquer2", portaria: "aparelho", professor: "qualquer" };
+    S.aparelhos = [{ id: "ap1", nome: "Celular da portaria (Android)", local: "Portão principal", desde: subUteis(HOJE, 42) }, { id: "ap2", nome: "Tablet da entrada da Educação Infantil", local: "Portão da Educação Infantil", desde: subUteis(HOJE, 18) }];
+    S.avisosSeg = [
+      { em: HOJE + " 07:41", tipo: "al", txt: "Novo aparelho entrou na conta de " + S.contas[1].nome + ": celular Android." },
+      { em: subUteis(HOJE, 1) + " 22:10", tipo: "pe", txt: "3 tentativas de senha erradas na conta de " + S.contas[5].nome + ", fora do horário. A conta foi protegida e ninguém entrou." },
+      { em: subUteis(HOJE, 2) + " 18:30", tipo: "in", txt: "Acesso temporário criado para " + tmp.nome + " (" + tmp.cargo.toLowerCase() + ", até " + tmp.ate.slice(8) + "/" + tmp.ate.slice(5, 7) + ")." }
+    ];
     return S;
   }
 
@@ -1097,11 +1189,11 @@ var P = (function () {
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
   (function () {
-    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 4 && s.dia == HOJE) S = s; } catch (e) { }
+    try { var s = JSON.parse(lerLS(K)); if (s && s.ver == 5 && s.dia == HOJE) S = s; } catch (e) { }
     if (!S) S = DADOS_EQUIPE.estadoInicial(B);
   })();
   function salvar() { gravarLS(K, JSON.stringify(S)); }
-  function restaurar() { S = DADOS_EQUIPE.estadoInicial(B); P.S = S; salvar(); }
+  function restaurar() { S = DADOS_EQUIPE.estadoInicial(B); P.S = S; salvar(); aplicarConta(conta ? contaPor(conta.id) : null); }
 
   // ---------- perfis e permissões ----------
   var PERFIS = {
@@ -1125,7 +1217,24 @@ var P = (function () {
     { id: "config", nome: "Configurações e LGPD", perm: { direcao: "Total" } }
   ];
   var MOD = {}; MODS.forEach(function (m) { MOD[m.id] = m; });
-  var perfil = lerLS(KP); if (!PERFIS[perfil]) perfil = null;
+  // ---------- contas: uma por pessoa; o papel (setor) vem da conta ----------
+  var KC = "pdb-conta", perfil = null, conta = null;
+  function contas() { return S.contas || []; }
+  function contaPor(id) { return contas().filter(function (c) { return c.id == id; })[0] || null; }
+  function contaAtiva(c) { return !!c && (c.status == "Ativa" || (c.status == "Temporária" && c.ate >= HOJE)); }
+  function situacao(c) { return c.status == "Desligada" ? "Desligada em " + fd(c.desligada.em) : c.status == "Temporária" ? (c.ate >= HOJE ? "Temporária até " + fd(c.ate) : "Encerrada em " + fd(DADOS.addDias(c.ate, 1))) : "Ativa"; }
+  function aplicarConta(c) {
+    conta = c || null; perfil = c ? c.papel : null;
+    if (c) { var f = FU[c.func]; PERFIS[c.papel].pessoa = c.nome; PERFIS[c.papel].papel = c.cargo || (f && f.cargo) || PERFIS[c.papel].nome; }
+    if (typeof P != "undefined") { P.perfil = perfil; }
+  }
+  function sairConta() { gravarLS(KC, null); gravarLS(KP, null); aplicarConta(null); }
+  function setConta(id) { var c = contaPor(id); if (!contaAtiva(c)) return false; gravarLS(KC, id); gravarLS(KP, c.papel); aplicarConta(c); c.ultimo = HOJE + " " + DADOS.agoraHM(); salvar(); return true; }
+  (function () {
+    var c = contaPor(lerLS(KC));
+    if (!contaAtiva(c)) { var kp = lerLS(KP); c = PERFIS[kp] ? contas().filter(function (x) { return x.papel == kp && contaAtiva(x); })[0] : null; }
+    aplicarConta(c);
+  })();
   function pode(mod) { return perfil && MOD[mod] ? MOD[mod].perm[perfil] || null : null; }
   function total(mod) { var p = pode(mod); return p && p != "Consulta"; }
   function restritoOk() { return perfil == "direcao" || perfil == "coordenacao"; }
@@ -1182,12 +1291,13 @@ var P = (function () {
   function turmaDe(a) { return TU[a.turma]; }
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
-  function auts(a) { return a.aut.concat(S.autExtra[a.id] || []); }
+  function vinculoEnc(a, nome) { return ((S.vinculosEnc || {})[a.id] || []).filter(function (x) { return x.resp == nome; })[0] || null; }
+  function auts(a) { return a.aut.concat(S.autExtra[a.id] || []).filter(function (u) { return !vinculoEnc(a, u.nome); }); }
   function autVencida(u) { return u.val && u.val < HOJE; }
   function seq() { S.seq = (S.seq || 500) + 1; return S.seq; }
-  function log(acao) { S.log.unshift({ em: HOJE + " " + agora(), perfil: nomePerfil() || "Prévia", acao: acao }); if (S.log.length > 200) S.log.length = 200; }
+  function log(acao) { S.log.unshift({ em: HOJE + " " + agora(), perfil: nomePerfil() || "Prévia", quem: conta ? conta.nome : "", acao: acao }); if (S.log.length > 200) S.log.length = 200; }
   function plural(n, s, p) { return n + " " + (n == 1 ? s : p); }
-  function respPrincipal(a) { return a.resp.filter(function (r) { return r.ped; })[0] || a.resp[0]; }
+  function respPrincipal(a) { var L = a.resp.filter(function (r) { return !vinculoEnc(a, r.nome); }); return L.filter(function (r) { return r.ped; })[0] || L[0] || a.resp[0]; }
 
   // ---------- aviso (toast) ----------
   var tT;
@@ -1207,18 +1317,34 @@ var P = (function () {
   }
   function ir(h) { if (location.hash == h) render(); else location.hash = h; }
   var PADRAO = { painel: "direcao", matriculas: "secretaria", alunos: "secretaria", turmas: "secretaria", portaria: "portaria", ocorrencias: "coordenacao", pedidos: "secretaria", funcionarios: "direcao", comunicados: "direcao", professor: "professor", config: "direcao" };
-  function setPerfil(p) { perfil = p; gravarLS(KP, p); P.perfil = p; }
+  function setPerfil(p) {  // atalho da prévia: entra na primeira conta ativa daquele papel
+    if (conta && conta.papel == p && contaAtiva(conta)) return;
+    var c = contas().filter(function (x) { return x.papel == p && contaAtiva(x); })[0];
+    if (c) setConta(c.id); else { perfil = p; gravarLS(KP, p); P.perfil = p; }
+  }
 
   var TELAS = {}, depois = [];
   function render() {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
     document.documentElement.classList.remove("gaveta-on");
     fecharMenu();
+    if (r.mod == "entrar") {  // endereço antigo de uma conta: vira o login com a conta de demonstração escolhida
+      if (TELAS.demoPreencher) TELAS.demoPreencher(r.seg[0]);
+      history.replaceState(null, "", "#/"); r = rota();
+    }
+    if (!r.mod && conta && contaAtiva(conta)) { history.replaceState(null, "", "#/" + PERFIS[conta.papel].home); r = rota(); }
+    // sem conta: só o pedido vindo do site e a ponte do Portal da Família abrem direto (prévia); o resto pede login
+    if (r.mod && !conta && !(r.mod == "chegou" || (r.mod == "matriculas" && r.q.lead))) {
+      if (TELAS.pedirLogin) TELAS.pedirLogin(location.hash);
+      history.replaceState(null, "", "#/"); r = rota();
+    }
     if (!r.mod) {
       app.hidden = true; ent.hidden = false; body.classList.remove("com-perfil"); body.classList.add("sem-perfil");
-      document.title = "Portal Dom Bosco | Equipe";
-      document.querySelectorAll(".perfil").forEach(function (a) { a.classList.toggle("atual", a.dataset.perfil == perfil); });
-      montarMenu(); scrollTo({ top: 0, behavior: "instant" }); return;
+      document.title = "Entrar | Portal Dom Bosco | Equipe";
+      if (TELAS.loginBox) document.getElementById("login-box").innerHTML = TELAS.loginBox();
+      montarMenu(); atualizarAcoes(); scrollTo({ top: 0, behavior: "instant" });
+      var dd = depois; depois = []; dd.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
+      return;
     }
     if (r.mod == "chegou" && TELAS.chegou) {  // ponte: pedido que chegou do Portal do Aluno e da Família
       var dest = TELAS.chegou(r);
@@ -1229,7 +1355,7 @@ var P = (function () {
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
     if (r.q.lead && mod == "matriculas" && !pode("matriculas")) setPerfil("secretaria"); // pedido vindo do site abre sempre na secretaria
     ent.hidden = true; app.hidden = false; body.classList.add("com-perfil"); body.classList.remove("sem-perfil");
-    montarMenu();
+    montarMenu(); atualizarAcoes();
     var html;
     if (!MOD[mod] || !TELAS[r.mod]) html = TELAS.naoachei(r);
     else if (!pode(mod)) html = TELAS.semacesso(mod);
@@ -1278,7 +1404,7 @@ var P = (function () {
   function montarMenu() {
     var r = rota(), cur = r.mod + (r.seg[0] ? "/" + r.seg[0] : ""), box = document.getElementById("menu-itens"), h = "";
     if (!perfil) {
-      h = '<p class="mt">Entrar como</p><ul>' + ORDEM.map(function (k) { return '<li><a href="#/' + PERFIS[k].home + '" data-perfil="' + k + '">' + ic(MENUS[k][0][2]) + PERFIS[k].nome + "</a></li>"; }).join("") + "</ul>";
+      h = '<p class="mt">Portal da Equipe</p><ul><li><a href="#/">' + ic("trava") + "<span>Entrar</span></a></li></ul>";
     } else {
       var L = MENUS[perfil], ativo = null;
       L.forEach(function (it) { if (cur == it[0] || (!ativo && r.mod == it[0].split("/")[0])) ativo = it[0]; });
@@ -1286,13 +1412,14 @@ var P = (function () {
       h = '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
         var n = contagem(it[0]);
         return '<li><a href="#/' + it[0] + '"' + (ativo == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-      }).join("") + '<li><a href="#/">' + ic("voltar") + "<span>Trocar de perfil</span></a></li></ul>";
+      }).join("") + '<li><a href="#/" data-acao="sair">' + ic("saida") + "<span>Sair</span></a></li></ul>";
     }
     box.innerHTML = h;
     document.querySelectorAll("[data-perfil-sel]").forEach(function (s) {
-      s.innerHTML = (perfil ? "" : '<option value="">Escolha</option>') + ORDEM.map(function (k) { return '<option value="' + k + '"' + (k == perfil ? " selected" : "") + ">" + PERFIS[k].nome + "</option>"; }).join("");
+      s.innerHTML = (conta ? "" : '<option value="">Escolha</option>') + contas().filter(contaAtiva).map(function (c) { return '<option value="' + c.id + '"' + (conta && c.id == conta.id ? " selected" : "") + ">" + esc(c.nome.split(" ")[0] + " (" + PERFIS[c.papel].nome + ")") + "</option>"; }).join("");
     });
   }
+  function atualizarAcoes() { if (TELAS.atualizarAcoes) TELAS.atualizarAcoes(); }
   var setMenu = function () { };
   function fecharMenu() { setMenu(false); }
   function iniciarMenu() {
@@ -1357,7 +1484,7 @@ var P = (function () {
     });
     document.addEventListener("change", function (e) {
       var s = e.target.closest("[data-perfil-sel]");
-      if (s && s.value) { setPerfil(s.value); toast("Agora você vê o portal como " + PERFIS[s.value].nome + "."); ir("#/" + PERFIS[s.value].home); return; }
+      if (s && s.value) { if (setConta(s.value)) { log("Entrou no portal"); salvar(); toast("Agora você está na conta de " + conta.nome + " (" + PERFIS[conta.papel].nome + ")."); ir("#/" + PERFIS[conta.papel].home); } return; }
       var c = e.target.closest("[data-muda]"); if (c && ACOES[c.dataset.muda]) ACOES[c.dataset.muda](c, e);
     });
     document.addEventListener("input", function (e) { var c = e.target.closest("[data-digita]"); if (c && ACOES[c.dataset.digita]) ACOES[c.dataset.digita](c, e); });
@@ -1367,6 +1494,7 @@ var P = (function () {
     });
     window.addEventListener("hashchange", render);
     ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
+    ACOES.sair = function () { if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
     marcarTema(); corBarra();
     ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: os dados fictícios voltaram ao começo."); if (rota().mod) rerender(false); else montarMenu(); };
     ACOES.wa = function () { toast(PREVIA_WA); log("Preparou uma mensagem para a família no WhatsApp"); salvar(); };
@@ -1378,9 +1506,10 @@ var P = (function () {
   }
 
   return {
-    B: B, S: S, HOJE: HOJE, PERFIS: PERFIS, MODS: MODS, MOD: MOD, ORDEM: ORDEM, perfil: perfil, TELAS: TELAS, ACOES: ACOES, FORMS: FORMS,
+    B: B, S: S, HOJE: HOJE, PERFIS: PERFIS, MENUS: MENUS, MODS: MODS, MOD: MOD, ORDEM: ORDEM, perfil: perfil, TELAS: TELAS, ACOES: ACOES, FORMS: FORMS,
+    contas: contas, contaPor: contaPor, contaAtiva: contaAtiva, situacao: situacao, setConta: setConta, aplicarConta: aplicarConta, contaAtual: function () { return conta; }, sairConta: sairConta,
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
-    aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
+    vinculoEnc: vinculoEnc, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
     aoRender: function (f) { depois.push(f); }, reduz: reduz, get: function () { return S; }
   };
@@ -1429,7 +1558,7 @@ var P = (function () {
   function b64urlLer(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), by = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) by[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(by)); }
   U.ponte = function (o) { o.v = 1; return '<p class="pportal"><a href="' + PORTAL_FAMILIA + "#/chegou?d=" + b64url(o) + '" target="_blank" rel="noopener">' + ic("externo", "ii") + " Prévia: ver como isso chega no Portal da Família</a></p>"; };
   U.b64urlLer = b64urlLer;
-  U.turmasProf = function () { return B.T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }); };
+  U.turmasProf = function () { var c = P.contaAtual(); return c && c.papel == "professor" && c.turmas ? c.turmas.map(P.turma) : B.T.filter(function (t) { return t.seg == "fund2" && t.per == "Manhã"; }); };
 
   // barras: a classe pre zera a escala; o animar() do núcleo tira a classe e a barra cresce até o valor
   var cssBar = document.createElement("style");
@@ -1490,8 +1619,9 @@ var P = (function () {
       '<div class="pilha" role="img" aria-label="Rematrícula: ' + rc["Confirmada"] + " confirmadas, " + rc["Pendente"] + " pendentes, " + rc["Não volta"] + ' não voltam"><i style="width:' + (rc["Confirmada"] / rt * 100) + '%;background:#239394"></i><i style="width:' + (rc["Pendente"] / rt * 100) + '%;background:#FFB21C"></i><i style="width:' + (rc["Não volta"] / rt * 100) + '%;background:var(--marinho)"></i></div>' +
       '<div class="leg"><span><i style="background:#239394"></i>Confirmadas: <b>' + rc["Confirmada"] + '</b></span><span><i style="background:#FFB21C"></i>Pendentes: <b>' + rc["Pendente"] + '</b></span><span><i style="background:var(--marinho)"></i>Não voltam: <b>' + rc["Não volta"] + "</b></span></div>" +
       '<p class="nota" style="margin-top:12px">' + Math.round(rc["Confirmada"] / rt * 100) + "% dos " + rt + " alunos que seguem em 2027 já confirmaram. Os concluintes do médio e do pré-vestibular ficam de fora da conta.</p></section>" +
-      '<section class="cx"><h2>Precisa de atenção</h2><ul class="lista">' + atencao() + "</ul></section></div>";
-    h += '<section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>";
+      '<section class="cx"><h2>Precisa de você hoje</h2><ul class="lista">' + atencao() + "</ul></section></div>";
+    h += '<div class="grade g2"><section class="cx"><div class="cx-h"><h2>Agora na escola</h2><a href="#/portaria/hoje">Registros de hoje</a></div><ul class="lista">' + feed(7) + "</ul></section>" +
+      '<section class="cx"><div class="cx-h"><h2>Avisos de segurança</h2><a href="#/config/regras-acesso">Regras de acesso</a></div><ul class="lista">' + U.avisosSeg(4) + "</ul></section></div>";
     return h;
   };
   function atencao() {
@@ -1570,6 +1700,7 @@ var P = (function () {
     var cont = ETAPAS.map(function (e) { return L.filter(function (l) { return l.etapa == e; }).length; });
     var visit = L.filter(function (l) { return ETAPAS.indexOf(l.etapa) >= 2; }).length, mat = cont[6];
     var h = ph("Secretaria · captação", "Matrículas 2027", "", pode ? '<a class="bt lj" href="#/matriculas/novo">' + ic("mais") + "Novo interessado</a>" : "");
+    if (P.perfil == "secretaria") h += U.blocoHoje();
     h += abasMat("matriculas");
     h += '<section class="fbar-w" aria-label="Funil de matrículas"><div class="fbar" role="group" aria-label="Filtrar por etapa">' + ETAPAS.map(function (e, i) {
       return '<button type="button" class="e' + i + '" data-acao="fEtapa" data-i="' + i + '" aria-pressed="' + (V.etapaF === i) + '" style="flex-grow:' + Math.max(cont[i], 2) + '"><b>' + cont[i] + "</b><span>" + CURTO[i] + "</span></button>";
@@ -1804,6 +1935,7 @@ var P = (function () {
   function atencaoAluno(a) {
     var s = S(), L = [];
     if (a.saude.alergias.length) L.push(["pe", "Alergia: " + a.saude.alergias.join(", ")]);
+    a.resp.forEach(function (r) { var ve = P.vinculoEnc(a, r.nome); if (ve) L.push(["pe", r.nome.split(" ")[0] + ": vínculo encerrado em " + fd(ve.em) + " (decisão judicial). Não pode buscar nem ver dados."]); });
     P.auts(a).filter(P.autVencida).forEach(function (u) { L.push(["al", "Autorização de " + u.nome.split(" ")[0] + " (" + u.par.toLowerCase() + ") venceu em " + fdc(u.val)]); });
     if (a.faltas >= LIM_FALTAS) L.push(["pe", "Faltas acima de 30% do permitido: " + String(a.faltas).replace(".", ",") + "% das aulas"]);
     if (a.faltasSeg) L.push(["pe", "Faltou os últimos " + a.faltasSeg + " dias de aula seguidos"]);
@@ -1826,7 +1958,7 @@ var P = (function () {
     h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"], ["financeiro", "Financeiro"]].map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {
       h += '<div class="grade g2"><section class="cx"><h2>Atenção</h2>' + (at.length ? '<ul class="lista">' + at.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic("alerta") + '</span><div><div class="t">' + esc(x[1]) + "</div></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nada pendente com ' + U.art(a) + " " + esc(P.primeiro(a.nome)) + ".</p>") + "</section>";
-      h += '<section class="cx"><h2>Responsáveis</h2><div class="aut">' + a.resp.map(function (r) { return '<div class="p">' + av(r.nome) + "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · " + esc(r.tel) + "</small><small>Login próprio no Portal da Família</small></div>" + (r.fin ? st("Financeiro", "in") : "") + (r.ped ? st("Pedagógico", "ok") : "") + "</div>"; }).join("") + '</div><p class="nota" style="margin-top:12px">Pai e mãe têm acesso ao Portal do Aluno e da Família, cada um com o seu login, e veem só os dados dos próprios filhos.</p></section></div>';
+      h += '<section class="cx"><h2>Responsáveis</h2><div class="aut">' + a.resp.map(function (r) { return '<div class="p">' + av(r.nome) + (function () { var ve = P.vinculoEnc(a, r.nome); return ve ? "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · vínculo com " + esc(P.primeiro(a.nome)) + " encerrado em " + fd(ve.em) + " (" + esc(ve.motivo) + ")</small><small>Não vê mais os dados de " + esc(P.primeiro(a.nome)) + " no Portal da Família e saiu da lista de quem pode buscar.</small></div>" + st("Vínculo encerrado", "pe") + "</div>" : "<div><b>" + esc(r.nome) + "</b><small>" + esc(r.par) + " · " + esc(r.tel) + "</small><small>Login próprio no Portal da Família</small></div>" + (r.fin ? st("Financeiro", "in") : "") + (r.ped ? st("Pedagógico", "ok") : "") + "</div>"; })(); }).join("") + '</div><p class="nota" style="margin-top:12px">Pai e mãe têm acesso ao Portal do Aluno e da Família, cada um com o seu login, e veem só os dados dos próprios filhos.</p></section></div>';
       h += '<section class="cx"><div class="cx-h"><h2>Autorizados de busca</h2>' + (pode ? '<button class="bt dc" type="button" data-acao="autForm">' + ic("mais") + "Incluir autorizado</button>" : "") + '</div><div class="aut">' + P.auts(a).map(function (u) { return autCard(u); }).join("") + "</div>" +
         (V.autForm == a.id ? '<form class="form" data-form="autIncluir" data-id="' + a.id + '" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--linha)"><div class="linha2"><div class="campo"><label for="ai-n">Nome completo</label><input type="text" id="ai-n" name="nome" required></div><div class="campo"><label for="ai-p">Parentesco</label>' + sel("par", ["Avó", "Avô", "Tia", "Tio", "Madrinha", "Padrinho", "Irmã maior de idade", "Irmão maior de idade", "Transporte escolar", "Outro"], "Avó", "ai-p") + '</div></div><div class="linha2"><div class="campo"><label for="ai-d">Três últimos números do documento</label><input type="text" id="ai-d" name="doc" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" required></div><div class="campo"><label for="ai-v">Vale até</label><input type="date" id="ai-v" name="val" value="2027-12-31"></div></div><div class="linha2"><div class="campo"><label for="ai-r">Forma de retirada</label>' + sel("ret", ["A pé", "Carro", "Moto", "Van escolar"], "A pé", "ai-r") + '</div><div class="campo"><label for="ai-c">Veículo (modelo, cor e placa)</label><input type="text" id="ai-c" name="veic" placeholder="Opcional"></div></div><div class="campo"><label for="ai-o">Observação</label><input type="text" id="ai-o" name="obs" placeholder="Ex.: busca às terças"></div><p class="erro" role="alert"></p><div class="acoes"><button class="bt" type="submit">Salvar autorizado</button><button class="bt dc" type="button" data-acao="autForm">Cancelar</button></div></form>' : "") +
         '<p class="nota" style="margin-top:12px">A portaria consulta esta lista na hora da saída e confere o documento.</p></section>';
@@ -1938,6 +2070,7 @@ var P = (function () {
     var h = ph("Portaria · " + P.fdl(HOJE) + " · " + P.agora(), "Quem está chegando ou saindo?", "Busque o aluno pelo nome ou pela turma.");
     if (!P.total("portaria")) h += so("os registros são feitos pela portaria");
     h += campoBusca("home", "Buscar aluno");
+    if (P.perfil == "portaria") h += U.blocoHoje();
     h += '<div class="atalhos">' +
       '<a class="atalho" href="#/portaria/atraso">' + DB.ico("relogio") + "Registrar atraso<small>" + P.plural(s.atrasos.length, "atraso hoje", "atrasos hoje") + "</small></a>" +
       '<a class="atalho" href="#/portaria/saida">' + DB.ico("escudo") + "Saída antecipada<small>confere os autorizados</small></a>" +
@@ -1951,7 +2084,7 @@ var P = (function () {
     P.aoRender(function () { var i = document.getElementById("bq"); if (i && innerWidth > 700) i.focus(); });
     return '<a class="lk" href="#/portaria">Voltar para a portaria</a>' + ph("Portaria", modo == "atraso" ? "Registrar atraso" : "Saída antecipada", modo == "atraso" ? "Busque o aluno que chegou atrasado. A hora entra sozinha." : "Busque o aluno. Em seguida, o portal mostra quem pode buscar.") + campoBusca(modo, "Buscar aluno");
   }
-  function semPerm() { return '<a class="lk" href="#/portaria/hoje">Ver os registros de hoje</a>' + ph("Portaria", "Só a portaria registra", "Seu perfil (" + P.nomePerfil() + ") consulta os registros da portaria, mas não registra atraso nem saída.") + '<p><a class="bt" href="#/portaria" data-perfil="portaria">Entrar como Portaria</a></p>'; }
+  function semPerm() { return '<a class="lk" href="#/portaria/hoje">Ver os registros de hoje</a>' + ph("Portaria", "Só a portaria registra", "Seu perfil (" + P.nomePerfil() + ") consulta os registros da portaria, mas não registra atraso nem saída.") ; }
 
   // ----- atraso -----
   function msgAtraso(a, x) {
@@ -1983,6 +2116,7 @@ var P = (function () {
       '<fieldset><legend>Motivo</legend>' + opcs("motivo", ["Trânsito", "Consulta médica", "Perdeu a hora", "Transporte escolar atrasou", "Outro"], "") + "</fieldset>" +
       '<fieldset><legend>Quem trouxe</legend>' + opcs("trouxe", L, "") + "</fieldset>" +
       '<div class="campo"><label for="at-o">Observação ou nome de quem trouxe (opcional)</label><input type="text" id="at-o" name="obs" autocomplete="off"></div>' +
+      U.aoSalvar(["a família de " + esc(P.primeiro(a.nome)) + " (" + U.paisTxt(a) + ") recebe no Portal do Aluno e da Família", "a mensagem para " + esc(P.primeiro(P.respPrincipal(a).nome)) + " fica pronta para o WhatsApp"].concat((s.atrasosMes[a.id] || 0) + 1 >= +(s.regras.atrasosAviso || 3) ? ["vai ser o " + ((s.atrasosMes[a.id] || 0) + 1) + "º atraso no mês: a coordenação é avisada"] : [])) +
       '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">' + ic("check") + "Registrar atraso</button></form>";
     return h;
   }
@@ -2040,13 +2174,14 @@ var P = (function () {
         '<fieldset><legend>Motivo</legend>' + opcs("motivo", ["Consulta médica", "Mal-estar", "Compromisso da família", "Outro"], "") + "</fieldset>" +
         '<div class="campo"><label for="sd-h">Hora da saída</label><input type="time" id="sd-h" name="hora" value="' + P.agora() + '" style="max-width:200px"></div>' +
         (P.autVencida(u) ? '<label class="campo" style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="conf" style="width:24px;height:24px;flex:none">O responsável confirmou por telefone</label>' : "") +
+        U.aoSalvar([esc(resp.nome.split(" ")[0]) + " (" + esc(resp.par.toLowerCase()) + ") recebe o aviso de saída no Portal da Família e a mensagem pronta para o WhatsApp", "a saída fica em Registros de hoje, com quem buscou"]) +
         '<p class="erro" role="alert"></p><div class="acoes"><button class="bt ok gr" type="submit">' + ic("check") + 'Liberar saída</button><button class="bt dc gr" type="button" data-acao="saidaVolta">Escolher outra pessoa</button></div></form>';
       return h;
     }
     if (vs.passo == 3) {
       h += '<div class="alerta pe" role="alert"><h3>Não autorizado: não libere ' + U.art(a) + " aluno" + (a.fem ? "a" : "") + "</h3><p>Essa pessoa não está na lista de autorizados de " + esc(P.primeiro(a.nome)) + ".</p><ol style=\"margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px\"><li>Peça para a pessoa aguardar na recepção.</li><li>Ligue para " + esc(resp.nome) + " (" + esc(resp.par.toLowerCase()) + ").</li><li>Registre a tentativa: a coordenação recebe o alerta.</li></ol>" +
         '<div class="acoes"><button class="bt pe" type="button" data-acao="ligarResp" data-id="' + a.id + '">' + ic("tel") + "Ligar para " + esc(resp.nome.split(" ")[0]) + "</button></div></div>";
-      h += '<form class="cx form" data-form="saidaBloqueio" data-id="' + a.id + '"><h2>Quem tentou buscar</h2><div class="linha2"><div class="campo"><label for="nb-n">Nome</label><input type="text" id="nb-n" name="nome" required autocomplete="off"></div><div class="campo"><label for="nb-p">Diz ser</label><input type="text" id="nb-p" name="par" placeholder="Ex.: tio, vizinha" autocomplete="off"></div></div><div class="campo"><label for="nb-d">Documento apresentado</label><input type="text" id="nb-d" name="doc" autocomplete="off"></div><p class="erro" role="alert"></p><div class="acoes"><button class="bt gr" type="submit">Registrar tentativa e avisar a coordenação</button><button class="bt dc gr" type="button" data-acao="saidaVolta">Voltar para a lista</button></div></form>';
+      h += '<form class="cx form" data-form="saidaBloqueio" data-id="' + a.id + '"><h2>Quem tentou buscar</h2><div class="linha2"><div class="campo"><label for="nb-n">Nome</label><input type="text" id="nb-n" name="nome" required autocomplete="off"></div><div class="campo"><label for="nb-p">Diz ser</label><input type="text" id="nb-p" name="par" placeholder="Ex.: tio, vizinha" autocomplete="off"></div></div><div class="campo"><label for="nb-d">Documento apresentado</label><input type="text" id="nb-d" name="doc" autocomplete="off"></div>' + U.aoSalvar(["a coordenação e a secretaria recebem o alerta, com o nome e o documento de quem tentou", esc(P.primeiro(a.nome)) + " continua na escola", "o alerta fica em Registros de hoje"]) + '<p class="erro" role="alert"></p><div class="acoes"><button class="bt gr" type="submit">Registrar tentativa e avisar a coordenação</button><button class="bt dc gr" type="button" data-acao="saidaVolta">Voltar para a lista</button></div></form>';
       return h;
     }
     return h;
@@ -2114,7 +2249,7 @@ var P = (function () {
       (o.ct ? "<p><b>Comunicado ao Conselho Tutelar em " + fdc(o.ct.em) + "</b>, registrado por " + esc(o.ct.por) + ".</p>" : (P.total("ocorrencias") ? '<div class="acoes"><button class="bt" type="button" data-acao="ocCT" data-id="' + o.id + '">Registrar a comunicação feita</button></div>' : "")) + "</div>";
   }
   T.ocorrencias = function (r) {
-    if (r.seg[0] == "nova" && P.total("ocorrencias")) return telaNovaOc();
+    if (r.seg[0] == "nova" && P.total("ocorrencias")) return telaNovaOc(r);
     if (r.seg[0] == "celular") return telaCelular();
     if (r.seg[0] && oc(r.seg[0])) return telaOc(oc(r.seg[0]));
     var s = S(), prof = P.perfil == "professor"; V.ocF = V.ocF || (prof ? "todas" : "abertas");
@@ -2125,7 +2260,7 @@ var P = (function () {
       return { href: "#/ocorrencias/" + o.id, cells: ['<a href="#/ocorrencias/' + o.id + '">' + o.id + "</a>", fdc(o.data), esc(al), (RESTRITO[o.tipo] ? '<span class="trava">' + ic("trava") + "</span> " : "") + esc(o.tipo), st(o.grav, o.grav == "Grave" ? "pe" : o.grav == "Média" ? "al" : "sem"), stOc(o.status), o.ciencia ? st("Ciente " + fd(o.ciencia.em), "ok") : o.status == "Família comunicada" ? st("Aguardando", "al") : '<span class="nota">Ainda não comunicada</span>'] };
     });
     var ab = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }).length, ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length;
-    return ph("Coordenação", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") +
+    return ph("Coordenação", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") + (P.perfil == "coordenacao" ? U.blocoHoje() : "") +
       abas([["ocorrencias", "Ocorrências"], ["ocorrencias/celular", "Guarda de celular", s.celulares.filter(function (c) { return c.status == "Guardado"; }).length]], "ocorrencias") +
       filtros([["abertas", "Em aberto", ab], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
       '<div class="campo" style="max-width:360px"><label for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div>" +
@@ -2144,7 +2279,7 @@ var P = (function () {
     h += '<div class="fluxo" aria-label="Situação">' + FLUXO.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '"' + (k == i ? ' aria-current="step"' : "") + ">" + e + "</span>"; }).join("") + "</div>";
     if (V.ocNova == o.id) h += '<div class="alerta ok"><h3>Ocorrência registrada</h3><p>A coordenação acompanha a partir daqui. A família recebe no Portal do Aluno e da Família (pai e mãe, cada um com o seu login).</p>' + U.ponte({ tipo: "ocorrencia", id: o.id, alunoId: o.alunos[0], alunos: o.alunos, data: o.data, hora: o.hora, categoria: o.tipo, relato: o.relato.slice(0, 280), providencia: o.prov.slice(0, 200), quemRegistrou: P.perfil == "professor" ? P.PERFIS.professor.papel : P.PERFIS[P.perfil].nome }) + "</div>";
     h += alertaCT(o);
-    h += '<div class="grade g2"><section class="cx"><h2>Registro</h2><dl class="dl"><div><dt>Aluno(s)</dt><dd>' + o.alunos.map(function (id) { var x = P.aluno(id); return '<a href="#/alunos/' + id + '" style="color:var(--marinho);font-weight:700">' + esc(x.nome) + "</a> · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Gravidade</dt><dd>" + esc(o.grav) + "</dd></div><div><dt>Relato</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>Providência</dt><dd>" + esc(o.prov) + "</dd></div>" + (o.medida && o.medida != "Nenhuma por enquanto" ? "<div><dt>Medida</dt><dd>" + esc(o.medida) + (o.imped ? ". Impedido de frequentar até " + fdc(DADOS.addDias(o.imped, -1)) + ", liberação em " + fdc(o.imped) : "") + "</dd></div>" : "") + "<div><dt>Anexos</dt><dd>" + (o.anexos ? esc(o.anexos) : "Nenhum") + "</dd></div><div><dt>Ciência da família</dt><dd>" + (o.ciencia ? "Ciente em " + fdc(o.ciencia.em) + " · " + esc(o.ciencia.por) : o.status == "Família comunicada" ? "Aguardando a confirmação no portal da família" : "A família ainda não foi comunicada") + "</dd></div></dl></section>";
+    h += '<div class="grade g2"><section class="cx"><h2>Registro</h2><dl class="dl"><div><dt>Aluno(s)</dt><dd>' + o.alunos.map(function (id) { var x = P.aluno(id); return '<a href="#/alunos/' + id + '" style="color:var(--marinho);font-weight:700">' + esc(x.nome) + "</a> · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Acompanha</dt><dd>" + esc(o.resp || o.por) + "</dd></div><div><dt>Gravidade</dt><dd>" + esc(o.grav) + "</dd></div><div><dt>Relato</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>Providência</dt><dd>" + esc(o.prov) + "</dd></div>" + (o.medida && o.medida != "Nenhuma por enquanto" ? "<div><dt>Medida</dt><dd>" + esc(o.medida) + (o.imped ? ". Impedido de frequentar até " + fdc(DADOS.addDias(o.imped, -1)) + ", liberação em " + fdc(o.imped) : "") + "</dd></div>" : "") + "<div><dt>Anexos</dt><dd>" + (o.anexos ? esc(o.anexos) : "Nenhum") + "</dd></div><div><dt>Ciência da família</dt><dd>" + (o.ciencia ? "Ciente em " + fdc(o.ciencia.em) + " · " + esc(o.ciencia.por) : o.status == "Família comunicada" ? "Aguardando a confirmação no portal da família" : "A família ainda não foi comunicada") + "</dd></div></dl></section>";
     h += '<section class="cx"><h2>Andamento</h2>' + (pode && i < 3 ? '<div class="acoes" style="margin-bottom:14px">' + FLUXO.slice(i + 1).map(function (e) { return '<button class="bt ' + (e == "Encerrada" ? "dc" : "") + '" type="button" data-acao="ocMover" data-id="' + o.id + '" data-v="' + e + '">' + (e == "Família comunicada" ? "Comunicar a família" : e == "Encerrada" ? "Encerrar" : "Passar para " + e.toLowerCase()) + "</button>"; }).join("") + "</div>" : pode ? "" : so()) +
       '<ul class="lista">' + o.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.st) + '</div><div class="d">' + fdc(x.em) + (x.por ? " · " + esc(x.por) : "") + "</div></div></li>"; }).join("") + "</ul></section></div>";
     if (o.status == "Família comunicada" || o.status == "Em acompanhamento") h += msgBloco(P.respPrincipal(a).nome + " (" + P.respPrincipal(a).par.toLowerCase() + ")", msgOc(o, a));
@@ -2157,10 +2292,16 @@ var P = (function () {
     P.toast(o.status == "Família comunicada" ? "Família comunicada. Prévia: no sistema real, o aviso vai para o portal e o WhatsApp do responsável." : "Ocorrência: " + o.status.toLowerCase() + "."); P.rerender(true);
   };
   A.ocCT = function (b) { var o = oc(b.dataset.id); o.ct = { em: HOJE, por: P.PERFIS[P.perfil].nome }; o.hist.push({ st: "Comunicação ao Conselho Tutelar registrada", em: HOJE, por: P.nomePerfil() }); P.log("Registrou comunicação ao Conselho Tutelar"); P.salvar(); P.toast("Comunicação ao Conselho Tutelar registrada."); P.rerender(true); };
-  function telaNovaOc() {
+  function telaNovaOc(r) {
     V.ocSel = V.ocSel || [];
+    if (r && r.q.aluno && P.aluno(r.q.aluno)) {  // veio da busca: o aluno já entra escolhido
+      var tp = P.perfil == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null;
+      if (!tp || tp.indexOf(P.aluno(r.q.aluno).turma) > -1) V.ocSel = [r.q.aluno];
+      history.replaceState(null, "", "#/ocorrencias/nova");
+    }
+    var quem = P.contaAtual() ? P.contaAtual().nome : P.PERFIS[P.perfil].pessoa;
     return '<a class="lk" href="#/ocorrencias">Voltar para as ocorrências</a>' + ph("Coordenação", "Nova ocorrência", "Registre o que aconteceu com fatos, sem julgamento. Bullying, violência, automutilação e saúde ficam com acesso restrito.") +
-      '<form class="cx form" data-form="novaOc" style="max-width:860px">' +
+      '<form class="cx form" data-form="novaOc" style="max-width:860px"><p class="nota">Registrado por <b>' + esc(quem) + "</b> · hoje às " + P.agora() + ". Comece pelo aluno: a turma aparece sozinha.</p>" +
       '<div class="campo"><span class="rot" id="oc-al-r">Aluno ou alunos</span><div id="oc-sel" style="display:flex;flex-wrap:wrap;gap:8px">' + chipsOc() + '</div><div class="busca"><label class="sr" for="oc-q">Buscar aluno para incluir</label>' + ic("busca") + '<input type="search" id="oc-q" data-digita="ocBusca" placeholder="Buscar aluno pelo nome" autocomplete="off"></div><div class="res" id="oc-res"></div></div>' +
       '<fieldset><legend>Tipo</legend>' + opcs("tipo", TIPOS, "", ' data-muda="ocTipoNovo"') + "</fieldset><div id=\"oc-ct\"></div>" +
       '<fieldset><legend>Gravidade</legend>' + opcs("grav", ["Leve", "Média", "Grave"], "Leve") + "</fieldset>" +
@@ -2169,14 +2310,23 @@ var P = (function () {
       '<div class="campo"><label for="oc-p">Providência</label><textarea id="oc-p" name="prov" placeholder="O que a escola já fez e o que vai fazer." style="min-height:80px"></textarea></div>' +
       '<div class="linha2"><div class="campo"><label for="oc-m">Medida do regimento</label>' + sel("medida", ["Nenhuma por enquanto", "Advertência verbal", "Advertência escrita", "Suspensão"], "Nenhuma por enquanto", "oc-m") + '</div><div class="campo"><label for="oc-i">Impedimento: liberação em (só para suspensão)</label><input type="date" id="oc-i" name="imped"></div></div>' +
       '<div class="campo"><span class="rot">Anexos</span><p><button class="bt dc" type="button" data-acao="anexo">' + ic("mais") + 'Anexar foto ou PDF</button></p></div>' +
-      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="comunicar" style="width:24px;height:24px;flex:none">Comunicar a família agora</label>' +
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="comunicar" data-muda="ocResumo"' + (P.perfil == "professor" ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Comunicar a família agora</label>' + resumoOc(P.perfil == "professor", "") +
       '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Registrar ocorrência</button></form>';
   }
+  function resumoOc(com, tipo) {
+    if (!V.ocSel.length) return U.aoSalvar(["escolha o aluno para ver quem será avisado"], "oc-resumo");
+    var L = ["a coordenação acompanha a ocorrência a partir daqui"];
+    V.ocSel.forEach(function (id) { var a = P.aluno(id); L.push(com ? "a família de " + esc(P.primeiro(a.nome)) + " (" + U.paisTxt(a) + ") recebe no Portal do Aluno e da Família, cada um no seu login" : "a família de " + esc(P.primeiro(a.nome)) + " (" + U.paisTxt(a) + ") só recebe quando a coordenação comunicar"); });
+    if (RESTRITO[tipo]) L.push("só a coordenação e a direção veem os detalhes");
+    if (CT[tipo]) L.push("a direção avalia a comunicação ao Conselho Tutelar");
+    return U.aoSalvar(L, "oc-resumo");
+  }
+  A.ocResumo = function () { var f = document.querySelector("form[data-form=novaOc]"), el = document.getElementById("oc-resumo"); if (f && el) el.outerHTML = resumoOc(f.comunicar.checked, radio(f, "tipo")); };
   function chipsOc() { return V.ocSel.length ? V.ocSel.map(function (id) { var a = P.aluno(id); return '<span class="st in sem" style="min-height:44px;padding:4px 6px 4px 12px">' + esc(a.nome) + ' <button type="button" class="bt dc" style="min-height:40px;padding:4px 10px" data-acao="ocRem" data-id="' + id + '" aria-label="Tirar ' + esc(a.nome) + '">' + ic("x") + "</button></span>"; }).join("") : '<span class="nota">Nenhum aluno escolhido ainda.</span>'; }
   A.ocBusca = function (i) { var tp = P.perfil == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null; document.getElementById("oc-res").innerHTML = buscar(i.value, tp ? 400 : 5).filter(function (a) { return V.ocSel.indexOf(a.id) < 0 && (!tp || tp.indexOf(a.turma) > -1); }).slice(0, 5).map(function (a) { return '<button type="button" class="ra" data-acao="ocAdd" data-id="' + a.id + '">' + av(a.nome) + "<div><b>" + esc(a.nome) + "</b><small>" + esc(nomeT(a.turma)) + "</small></div>" + ic("mais") + "</button>"; }).join(""); };
-  A.ocAdd = function (b) { V.ocSel.push(b.dataset.id); document.getElementById("oc-sel").innerHTML = chipsOc(); document.getElementById("oc-res").innerHTML = ""; var q = document.getElementById("oc-q"); q.value = ""; q.focus(); };
-  A.ocRem = function (b) { V.ocSel = V.ocSel.filter(function (x) { return x != b.dataset.id; }); document.getElementById("oc-sel").innerHTML = chipsOc(); };
-  A.ocTipoNovo = function (c) { document.getElementById("oc-ct").innerHTML = CT[c.value] ? alertaCT({ tipo: c.value, ct: { em: "", por: "" } }).replace(/<p><b>Comunicado[\s\S]*?<\/p>/, "<p>Depois de registrar, a direção marca aqui se fez a comunicação.</p>") : RESTRITO[c.value] ? '<p class="trava" style="margin-top:4px">' + ic("trava") + " Este tipo fica com acesso restrito à coordenação e à direção.</p>" : ""; };
+  A.ocAdd = function (b) { V.ocSel.push(b.dataset.id); document.getElementById("oc-sel").innerHTML = chipsOc(); A.ocResumo(); document.getElementById("oc-res").innerHTML = ""; var q = document.getElementById("oc-q"); q.value = ""; q.focus(); };
+  A.ocRem = function (b) { V.ocSel = V.ocSel.filter(function (x) { return x != b.dataset.id; }); document.getElementById("oc-sel").innerHTML = chipsOc(); A.ocResumo(); };
+  A.ocTipoNovo = function (c) { setTimeout(A.ocResumo, 0); document.getElementById("oc-ct").innerHTML = CT[c.value] ? alertaCT({ tipo: c.value, ct: { em: "", por: "" } }).replace(/<p><b>Comunicado[\s\S]*?<\/p>/, "<p>Depois de registrar, a direção marca aqui se fez a comunicação.</p>") : RESTRITO[c.value] ? '<p class="trava" style="margin-top:4px">' + ic("trava") + " Este tipo fica com acesso restrito à coordenação e à direção.</p>" : ""; };
   F.novaOc = function (f) {
     var e = f.querySelector(".erro"), tipo = radio(f, "tipo");
     if (!V.ocSel.length) { e.textContent = "Inclua pelo menos um aluno."; document.getElementById("oc-q").focus(); return; }
@@ -2184,7 +2334,7 @@ var P = (function () {
     if (!f.relato.value.trim()) { e.textContent = "Escreva o relato."; f.relato.focus(); return; }
     var com = f.comunicar.checked, id = "OC-" + P.seq(), hist = [{ st: "Aberta", em: HOJE, por: P.nomePerfil() }];
     if (com) hist.push({ st: "Família comunicada", em: HOJE, por: P.nomePerfil() });
-    S().ocorrencias.unshift({ id: id, alunos: V.ocSel.slice(), tipo: tipo, grav: radio(f, "grav") || "Leve", relato: corta(f.relato.value, 600), prov: corta(f.prov.value, 400) || "Em definição pela coordenação.", status: com ? "Família comunicada" : "Aberta", data: HOJE, hora: f.hora.value || P.agora(), por: P.PERFIS[P.perfil].pessoa, local: f.local.value, ciencia: null, hist: hist, ct: null, medida: f.medida.value, imped: f.medida.value == "Suspensão" && f.imped.value > HOJE ? f.imped.value : "" });
+    S().ocorrencias.unshift({ id: id, alunos: V.ocSel.slice(), tipo: tipo, grav: radio(f, "grav") || "Leve", relato: corta(f.relato.value, 600), prov: corta(f.prov.value, 400) || "Em definição pela coordenação.", status: com ? "Família comunicada" : "Aberta", data: HOJE, hora: f.hora.value || P.agora(), por: P.PERFIS[P.perfil].pessoa, resp: P.perfil == "coordenacao" ? P.PERFIS.coordenacao.pessoa : (P.contas().filter(function (c) { return c.papel == "coordenacao" && P.contaAtiva(c); })[0] || {}).nome || P.PERFIS[P.perfil].pessoa, local: f.local.value, ciencia: null, hist: hist, ct: null, medida: f.medida.value, imped: f.medida.value == "Suspensão" && f.imped.value > HOJE ? f.imped.value : "" });
     V.ocSel = []; P.log("Registrou uma ocorrência" + (RESTRITO[tipo] ? " de acesso restrito" : "")); P.salvar(); V.ocNova = id; P.toast("Ocorrência " + id + " registrada."); P.ir("#/ocorrencias/" + id);
   };
   // guarda de celular
@@ -2248,7 +2398,7 @@ var P = (function () {
       (aut && p.dados ? "<div><dt>Pessoa</dt><dd>" + esc(p.dados.nome) + " · " + esc(p.dados.par) + "<br>Documento final " + esc(p.dados.doc) + " · vale até " + fdc(p.dados.val) + (p.dados.ret ? "<br>Retira: " + esc(p.dados.ret.toLowerCase()) + (p.dados.veic ? ", " + esc(p.dados.veic) : "") : "") + (p.dados.obs ? "<br>" + esc(p.dados.obs) : "") + "</dd></div>" : "") + "</dl></section>";
     h += '<section class="cx"><h2>Andamento</h2>';
     if (!pode) h += so();
-    else if (aut && p.status == "Aguardando aprovação") h += '<div class="form"><p>Confira os dados com a família antes de aprovar. Depois de aprovado, a pessoa aparece na lista da portaria.</p><div class="acoes"><button class="bt ok gr" type="button" data-acao="autAprovar" data-id="' + p.id + '">' + ic("check") + 'Aprovar e incluir na ficha</button><button class="bt dc gr" type="button" data-acao="autRecusar" data-id="' + p.id + '">Recusar</button></div></div>';
+    else if (aut && p.status == "Aguardando aprovação") h += '<div class="form"><p>Confira os dados com a família antes de aprovar.</p>' + U.aoSalvar([esc(p.dados.nome) + " passa a aparecer na lista de quem pode buscar " + (p.alunos || [p.aluno]).map(function (id) { return esc(P.primeiro(P.aluno(id).nome)); }).join(" e "), esc(p.solicitante.split(" ")[0]) + " recebe a confirmação no Portal do Aluno e da Família"]) + '<div class="acoes"><button class="bt ok gr" type="button" data-acao="autAprovar" data-id="' + p.id + '">' + ic("check") + 'Aprovar e incluir na ficha</button><button class="bt dc gr" type="button" data-acao="autRecusar" data-id="' + p.id + '">Recusar</button></div></div>';
     else if (!aut && i < 3) h += '<div class="acoes">' + FLUXO_P.slice(i + 1, i + 2).map(function (e) { return '<button class="bt" type="button" data-acao="pMover" data-id="' + p.id + '" data-v="' + e + '">Marcar como ' + e.toLowerCase() + "</button>"; }).join("") + (p.tipo == "Segunda via de boleto" ? '<a class="bt ln" href="https://minhasfaturas.educbank.com.br/" target="_blank" rel="noopener">' + ic("externo") + "Abrir a educbank</a>" : "") + "</div>" +
       '<div class="campo" style="margin-top:14px"><label for="p-resp">Responsável interno</label>' + sel("resp", B.F.filter(function (f) { return f.setor == "Secretaria" || f.setor == "Coordenação"; }).map(function (f) { return f.nome; }), p.resp, "p-resp", ' data-muda="pResp" data-id="' + p.id + '"') + "</div>";
     h += '<ul class="lista" style="margin-top:12px">' + p.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.st) + '</div><div class="d">' + fdc(x.em) + (x.por ? " · " + esc(x.por) : "") + "</div></div></li>"; }).join("") + "</ul></section></div>";
@@ -2269,7 +2419,7 @@ var P = (function () {
       '<form class="cx form" data-form="novoP" style="max-width:760px"><div class="busca"><label class="sr" for="np-q">Aluno</label>' + ic("busca") + '<input type="search" id="np-q" data-digita="npBusca" placeholder="Buscar aluno pelo nome" autocomplete="off"></div><div class="res" id="np-res"></div><input type="hidden" name="aluno" id="np-al">' +
       '<fieldset><legend>Tipo</legend>' + opcs("tipo", TIPOS_P.map(function (t) { return t[0]; }), "", ' data-muda="npTipo"') + '</fieldset><p class="nota" id="np-nota"></p>' +
       '<fieldset><legend>Chegou por</legend>' + opcs("canal", ["Balcão", "Telefone", "WhatsApp", "E-mail"], "Balcão") + "</fieldset>" +
-      '<div class="campo"><label for="np-o">Observação (opcional)</label><input type="text" id="np-o" name="obs" autocomplete="off"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Abrir protocolo</button></form>';
+      '<div class="campo"><label for="np-o">Observação (opcional)</label><input type="text" id="np-o" name="obs" autocomplete="off"></div>' + U.aoSalvar(["a família recebe o protocolo e o prazo no Portal do Aluno e da Família", "o pedido entra na fila da secretaria, com uma pessoa responsável"]) + '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Abrir protocolo</button></form>';
   }
   A.npBusca = function (i) { document.getElementById("np-res").innerHTML = buscar(i.value, 5).map(function (a) { return '<button type="button" class="ra" data-acao="npEsc" data-id="' + a.id + '">' + av(a.nome) + "<div><b>" + esc(a.nome) + "</b><small>" + esc(nomeT(a.turma)) + " · " + esc(P.respPrincipal(a).nome) + "</small></div>" + ic("check") + "</button>"; }).join(""); };
   A.npEsc = function (b) { var a = P.aluno(b.dataset.id); document.getElementById("np-al").value = a.id; document.getElementById("np-q").value = a.nome; document.getElementById("np-res").innerHTML = '<p class="nota">Pedido de ' + esc(P.respPrincipal(a).nome) + " para " + esc(a.nome) + ".</p>"; };
@@ -2347,7 +2497,14 @@ var P = (function () {
     return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + '<section class="cx"><div class="ficha-top">' + av(f.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">' + esc(f.setor) + "</span><h1>" + esc(f.nome) + '</h1><p class="sub">' + esc(f.cargo) + " · " + esc(f.turno) + " · na escola desde " + f.desde + "</p></div></div></section>" +
       '<div class="grade g2"><section class="cx"><h2>Contato e turno</h2><dl class="dl"><div><dt>Telefone</dt><dd>' + esc(f.tel) + "</dd></div><div><dt>Turno</dt><dd>" + esc(f.turno) + "</dd></div><div><dt>Vínculo</dt><dd>" + esc(f.vinculo) + "</dd></div><div><dt>Carga horária</dt><dd>" + esc(f.carga) + "</dd></div><div><dt>Cargo e setor</dt><dd>" + esc(f.cargo) + " · " + esc(f.setor) + "</dd></div>" + (f.disc ? "<div><dt>Disciplina</dt><dd>" + esc(f.disc) + "</dd></div>" : "") + "</dl></section>" +
       '<section class="cx"><h2>Documentos com validade</h2><ul class="lista">' + f.docs.map(function (d) { var x = P.difDias(d.val); return '<li><span class="ic ' + (x < 0 ? "pe" : x <= 30 ? "al" : "ok") + '">' + ic(x < 0 ? "alerta" : "check") + '</span><div><div class="t">' + esc(d.nome) + '</div><div class="d">' + (x < 0 ? "Venceu em " : "Vale até ") + fdc(d.val) + "</div></div></li>"; }).join("") + (f.docs.some(function (d) { return /socorros/.test(d.nome); }) ? "" : '<li><span class="ic al">' + ic("alerta") + '</span><div><div class="t">Primeiros socorros (Lei Lucas)</div><div class="d">Ainda sem o curso</div></div></li>') + "</ul></section></div>" +
+      acessoPortal(f) +
       '<section class="cx"><h2>Ausências e afastamentos</h2><ul class="lista">' + (aus.length ? aus.map(function (a) { return '<li><span class="ic">' + ic("relogio") + '</span><div><div class="t">' + esc(a.tipo) + '</div><div class="d">' + fdc(a.data) + (a.ate != a.data ? " a " + fdc(a.ate) : "") + "</div></div></li>"; }).join("") : '<li><div class="d">Nenhuma ausência registrada.</div></li>') + "</ul></section>";
+  }
+  function acessoPortal(f) {
+    var c = P.contas().filter(function (x) { return x.func == f.id; })[0];
+    if (!c) return '<section class="cx"><h2>Acesso ao portal</h2><p class="muted">' + esc(f.nome.split(" ")[0]) + " não tem conta no Portal da Equipe.</p></section>";
+    var ok = P.contaAtiva(c);
+    return '<section class="cx"><div class="cx-h"><h2>Acesso ao portal</h2>' + (P.perfil == "direcao" && c.papel != "direcao" ? (ok ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "")) : "") + '</div><dl class="dl"><div><dt>Conta</dt><dd>' + esc(c.login) + "</dd></div><div><dt>Papel</dt><dd>" + esc(P.PERFIS[c.papel].nome) + "</dd></div><div><dt>Situação</dt><dd>" + st(P.situacao(c), ok ? (c.status == "Temporária" ? "al" : "ok") : "pe") + "</dd></div><div><dt>Último acesso</dt><dd>" + (c.status == "Desligada" ? "Sessões encerradas" : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11))) + "</dd></div><div><dt>Aparelhos</dt><dd>" + (c.status == "Desligada" ? "Nenhum" : esc(c.aparelhos.join(", "))) + '</dd></div></dl><p class="nota" style="margin-top:10px">Encerrar o acesso de uma pessoa não muda as outras contas do mesmo setor.</p></section>';
   }
   function atestadoTxt(a) {
     if (!/Atestado/.test(a.tipo)) return '<span class="nota">Não se aplica</span>';
@@ -2359,8 +2516,10 @@ var P = (function () {
     var cols = [{ t: "Funcionário", c: "prim" }, { t: "Tipo" }, { t: "Período" }, { t: "Atestado (48 h)" }, { t: "Observação" }];
     var row = function (a) { var f = P.func(a.func); return { cells: [pes(f.nome, esc(f.cargo)), esc(a.tipo), fd(a.data) + (a.ate != a.data ? " a " + fd(a.ate) : ""), atestadoTxt(a), esc(a.obs || "")] }; };
     var h = ph("Direção · RH", "Funcionários", "Ausências e atestados. Pela convenção dos professores, o atestado é abonado se entregue em até 48 horas.") + abasFunc("funcionarios/ausencias") + NAO_SUBST;
+    var pd = V.perguntaDesl && P.contaPor(V.perguntaDesl);
+    if (pd && P.contaAtiva(pd)) h += '<div class="alerta al" role="alert"><h3>Encerrar o acesso de ' + esc(pd.nome) + ' agora?</h3><p>' + esc(pd.nome.split(" ")[0]) + ' foi registrada como desligada, mas a conta dela no portal continua ativa. Encerrar agora bloqueia a entrada e passa as pendências para outra pessoa.</p><div class="acoes"><a class="bt pe" href="#/config/contas/' + pd.id + '/encerrar">Encerrar o acesso agora</a><button class="bt dc" type="button" data-acao="deslDepois">Depois</button></div></div>';
     h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Hoje (' + hoje.length + ")</h2>" + tabela(cols, hoje.map(row), "Ninguém ausente hoje.") + "</section>";
-    if (pode) h += '<form class="cx form" data-form="ausencia" style="max-width:860px"><h2>Registrar ausência</h2><div class="campo"><label for="au-f">Funcionário</label>' + sel("func", B.F.map(function (f) { return [f.id, f.nome + " · " + f.cargo]; }), "", "au-f") + '</div><fieldset><legend>Tipo</legend>' + opcs("tipo", ["Atestado médico", "Consulta médica", "Falta justificada", "Falta sem justificativa", "Luto ou casamento"], "Atestado médico") + '</fieldset><div class="linha2"><div class="campo"><label for="au-d">De</label><input type="date" id="au-d" name="de" value="' + HOJE + '"></div><div class="campo"><label for="au-a">Até</label><input type="date" id="au-a" name="ate" value="' + HOJE + '"></div></div><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="entregue" style="width:24px;height:24px;flex:none">Atestado já entregue</label><div class="campo"><label for="au-o">Observação (opcional)</label><input type="text" id="au-o" name="obs" autocomplete="off"></div><p class="nota">Se for professor, as aulas de hoje aparecem em Substituições para alguém cobrir.</p><button class="bt lj gr" type="submit">Registrar ausência</button></form>';
+    if (pode) h += '<form class="cx form" data-form="ausencia" style="max-width:860px"><h2>Registrar ausência</h2><div class="campo"><label for="au-f">Funcionário</label>' + sel("func", B.F.map(function (f) { return [f.id, f.nome + " · " + f.cargo]; }), "", "au-f") + '</div><fieldset><legend>Tipo</legend>' + opcs("tipo", ["Atestado médico", "Consulta médica", "Falta justificada", "Falta sem justificativa", "Luto ou casamento", "Desligamento"], "Atestado médico") + '</fieldset><div class="linha2"><div class="campo"><label for="au-d">De</label><input type="date" id="au-d" name="de" value="' + HOJE + '"></div><div class="campo"><label for="au-a">Até</label><input type="date" id="au-a" name="ate" value="' + HOJE + '"></div></div><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="entregue" style="width:24px;height:24px;flex:none">Atestado já entregue</label><div class="campo"><label for="au-o">Observação (opcional)</label><input type="text" id="au-o" name="obs" autocomplete="off"></div><p class="nota">Se for professor, as aulas de hoje aparecem em Substituições para alguém cobrir.</p><button class="bt lj gr" type="submit">Registrar ausência</button></form>';
     h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Antes de hoje</h2>' + tabela(cols, ant.map(row)) + "</section>";
     return h;
   }
@@ -2373,9 +2532,12 @@ var P = (function () {
       else { var M = ["07:00", "07:50", "08:40", "09:50", "10:40", "11:30"], tm = B.T.filter(function (x) { return (x.seg == "fund2" || x.seg == "medio") && x.per == "Manhã"; }); [1, 3, 4].forEach(function (k, j) { s.aulas.push({ id: "aula" + P.seq(), func: fu.id, turma: tm[(k + j * 2 + fu.id.length) % tm.length].id, inicio: M[k], ordem: (k + 1) + "ª aula", disc: fu.disc || "", cobre: null, modo: "" }); novas++; }); }
     }
     P.log("Registrou uma ausência de funcionário"); P.salvar();
+    var cd = P.contas().filter(function (c) { return c.func == fu.id && P.contaAtiva(c); })[0];
+    if (tipo == "Desligamento" && cd) { V.perguntaDesl = cd.id; P.toast("Desligamento registrado. Falta encerrar o acesso de " + fu.nome.split(" ")[0] + " ao portal."); P.rerender(false); return; }
     P.toast(novas ? P.plural(novas, "aula ficou", "aulas ficaram") + " sem professor. Veja em Substituições." : "Ausência registrada.");
     if (novas) P.ir("#/funcionarios/substituicoes"); else P.rerender(true);
   };
+  A.deslDepois = function () { V.perguntaDesl = null; P.rerender(true); };
   function candidatos(a) {
     var f = P.func(a.func), t = P.turma(a.turma), aus = S().ausencias.filter(function (x) { return x.data <= HOJE && x.ate >= HOJE; }).map(function (x) { return x.func; });
     var ocup = S().aulas.filter(function (x) { return x.inicio == a.inicio && x.cobre; }).map(function (x) { return x.cobre; });
@@ -2397,7 +2559,7 @@ var P = (function () {
         '<p class="muted" style="margin-bottom:10px">' + esc(a.disc) + " · " + esc(f.nome) + " (" + esc(S().ausencias.filter(function (z) { return z.func == f.id && z.data <= HOJE && z.ate >= HOJE; }).map(function (z) { return z.tipo.toLowerCase(); })[0] || "ausente") + ")</p>";
       if (c) x += '<p>' + st("Coberta", "ok") + " " + esc(c.nome) + " · " + esc(a.modo) + "</p>";
       else if (V.cobrir == a.id && pode) {
-        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:var(--marinho)">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset><div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
+        x += '<form class="form" data-form="cobrir" data-id="' + a.id + '"><fieldset><legend>Quem cobre</legend><div class="aut">' + candidatos(a).map(function (cd, k) { return '<label class="p" style="cursor:pointer"><input type="radio" name="quem" value="' + cd[0] + '|' + esc(cd[2]) + '"' + (k == 0 ? " checked" : "") + ' style="width:22px;height:22px;flex:none;accent-color:var(--marinho)">' + av(cd[1]) + "<div><b>" + esc(cd[1]) + "</b><small>" + esc(cd[2]) + "</small></div></label>"; }).join("") + '</div></fieldset>' + U.aoSalvar(["quem você escolher recebe o aviso da substituição (na versão real, no WhatsApp)", "a aula sai da lista de aulas sem professor e fica registrada para o pagamento"]) + '<div class="acoes"><button class="bt ok" type="submit">' + ic("check") + 'Confirmar substituição</button><button class="bt dc" type="button" data-acao="cobrirAbrir" data-id="">Cancelar</button></div></form>';
       } else x += "<p>" + st("Sem professor", "pe") + "</p>" + (pode ? '<p style="margin-top:10px"><button class="bt lj" type="button" data-acao="cobrirAbrir" data-id="' + a.id + '">Cobrir esta aula</button></p>' : "");
       return x + "</section>";
     }).join("") + "</div>";
@@ -2461,9 +2623,21 @@ var P = (function () {
     return '<a class="lk" href="#/comunicados">Voltar para os comunicados</a>' + ph("Comunicação", "Novo comunicado", "Escreva uma vez: o aviso aparece no portal da família e, se quiser, também no WhatsApp.") +
       '<form class="cx form" data-form="comunicado" style="max-width:760px"><div class="campo"><label for="c-t">Título</label><input type="text" id="c-t" name="titulo" maxlength="80" required></div><div class="campo"><label for="c-x">Texto</label><textarea id="c-x" name="texto" maxlength="600"></textarea></div>' +
       '<fieldset><legend>Para quem</legend>' + opcs("pub", [["escola", "Toda a escola"], ["segmento", "Um segmento"], ["turma", "Uma turma"]], "escola", ' data-muda="cPub"') + '</fieldset><div id="c-alvo"></div>' +
-      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="wa" checked style="width:24px;height:24px;flex:none">Também avisar no WhatsApp</label><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar comunicado</button></form>';
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="wa" checked data-muda="pubResumo" style="width:24px;height:24px;flex:none">Também avisar no WhatsApp</label>' + resumoPub("comunicado", "escola", "", true) + '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Enviar comunicado</button></form>';
   }
-  A.cPub = function (c) { var b = document.getElementById("c-alvo"); b.innerHTML = c.value == "segmento" ? '<div class="campo"><label for="c-s">Segmento</label>' + sel("seg", Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }), "fund1", "c-s") + "</div>" : c.value == "turma" ? '<div class="campo"><label for="c-u">Turma</label>' + sel("tur", B.T.map(function (t) { return [t.id, t.nome]; }), "", "c-u") + "</div>" : ""; };
+  function totPub(tp, v) { return B.A.filter(function (a) { var t = P.turmaDe(a); return tp == "escola" || (tp == "segmento" ? t.seg == v : t.id == v); }).length; }
+  function resumoPub(tipo, tp, v, extra) {
+    var n = totPub(tp, v), alvo = tp == "escola" ? "toda a escola" : tp == "segmento" ? B.SEG[v] : "a turma " + U.nomeT(v);
+    var L = tipo == "evento" ? ["o evento entra na agenda de " + n + " alunos (" + esc(alvo) + ") no Portal do Aluno e da Família", extra ? "pai e mãe podem responder Vou ou Não vou, e você vê as confirmações aqui" : "sem pedido de confirmação"] : ["as famílias de " + n + " alunos (" + esc(alvo) + ") recebem no Portal do Aluno e da Família", extra ? "também sai um aviso no WhatsApp de cada responsável" : "sem aviso no WhatsApp", "o portal conta quem já leu"];
+    return U.aoSalvar(L, "pub-resumo").replace('class="ao-salvar"', 'class="ao-salvar" data-tipo="' + tipo + '"');
+  }
+  A.pubResumo = function (c) {
+    var f = c.closest("form"), el = document.getElementById("pub-resumo"); if (!f || !el) return;
+    var tp = (f.querySelector("[name=pub]:checked") || {}).value || "escola", v = tp == "segmento" ? (f.seg ? f.seg.value : "fund1") : tp == "turma" ? (f.tur ? f.tur.value : B.T[0].id) : "";
+    var tipo = el.dataset.tipo, x = tipo == "evento" ? f.confirma.checked : f.wa.checked;
+    el.outerHTML = resumoPub(tipo, tp, v, x);
+  };
+  A.cPub = function (c) { var b = document.getElementById("c-alvo"); b.innerHTML = c.value == "segmento" ? '<div class="campo"><label for="c-s">Segmento</label>' + sel("seg", Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }), "fund1", "c-s", ' data-muda="pubResumo"') + "</div>" : c.value == "turma" ? '<div class="campo"><label for="c-u">Turma</label>' + sel("tur", B.T.map(function (t) { return [t.id, t.nome]; }), "", "c-u", ' data-muda="pubResumo"') + "</div>" : ""; A.pubResumo(c); };
   F.comunicado = function (f) {
     var e = f.querySelector(".erro"); if (!f.titulo.value.trim()) { e.textContent = "Coloque o título."; f.titulo.focus(); return; } if (!f.texto.value.trim()) { e.textContent = "Escreva o texto."; f.texto.focus(); return; }
     var tp = radio(f, "pub"), pub = { tipo: tp, valor: tp == "segmento" ? f.seg.value : tp == "turma" ? f.tur.value : "" };
@@ -2491,7 +2665,7 @@ var P = (function () {
       '<div class="linha2"><div class="campo"><label for="e-d">Data</label><input type="date" id="e-d" name="data" value="' + DADOS.addUteis(HOJE, 3) + '" min="' + HOJE + '"></div><div class="campo"><label for="e-h">Hora</label><input type="time" id="e-h" name="hora" value="08:00"></div></div>' +
       '<div class="campo"><label for="e-l">Local</label><input type="text" id="e-l" name="local" maxlength="60" placeholder="Ex.: Quadra coberta"></div>' +
       '<fieldset><legend>Para quem</legend>' + opcs("pub", [["escola", "Toda a escola"], ["segmento", "Um segmento"], ["turma", "Uma turma"]], "escola", ' data-muda="cPub"') + '</fieldset><div id="c-alvo"></div>' +
-      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="confirma" checked style="width:24px;height:24px;flex:none">Pedir confirmação de presença</label><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Publicar evento</button></form>';
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="confirma" checked data-muda="pubResumo" style="width:24px;height:24px;flex:none">Pedir confirmação de presença</label>' + resumoPub("evento", "escola", "", true) + '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Publicar evento</button></form>';
   }
   F.evento = function (f) {
     var e = f.querySelector(".erro"); if (!f.titulo.value.trim()) { e.textContent = "Coloque o nome do evento."; f.titulo.focus(); return; } if (!f.data.value || f.data.value < HOJE) { e.textContent = "Escolha uma data de hoje em diante."; return; }
@@ -2508,12 +2682,14 @@ var P = (function () {
     var L = minhasTurmas(), s = S(); s.chamadas = s.chamadas || {};
     if (r.seg[0] == "chamada") return telaChamada(P.turma(r.seg[1]) && L.some(function (t) { return t.id == r.seg[1]; }) ? P.turma(r.seg[1]) : L[0]);
     var pf = P.PERFIS.professor;
+    var conta = P.contaAtual(), temp = conta && conta.status == "Temporária", disc = temp ? "Polivalente" : "Língua Portuguesa";
     return ph("Professor · " + P.fdl(HOJE), "Minhas turmas", "Olá, " + esc(pf.pessoa.split(" ")[0]) + ". Você vê só as suas turmas, faz a chamada e registra ocorrências. Ficha completa, saúde e dados da família ficam com a secretaria e a coordenação.") +
+      (temp ? '<p class="nota">' + ic("info", "ii") + " Acesso temporário até " + P.fdc(conta.ate) + ". " + esc(conta.motivo || "") + ".</p>" : "") + U.blocoHoje() +
       '<div class="grade g2">' + L.map(function (t, k) {
         var n = B.A.filter(function (a) { return a.turma == t.id; }).length, ch = s.chamadas[t.id + HOJE];
-        return '<section class="cx"><div class="cx-h"><h2>' + esc(t.nome) + '</h2><span class="muted" style="font-weight:700">' + (k + 1) + "ª aula · " + AULAS_P[k] + '</span></div><p class="muted" style="margin-bottom:12px">' + n + " alunos · " + esc(t.sala) + " · Língua Portuguesa</p><p style=\"margin-bottom:12px\">" + (ch ? st("Chamada feita: " + ch.faltas.length + (ch.faltas.length == 1 ? " falta" : " faltas"), "ok") : st("Chamada de hoje pendente", "al")) + '</p><div class="acoes"><a class="bt" href="#/professor/chamada/' + t.id + '">' + (ch ? "Ver chamada" : "Fazer a chamada") + '</a><a class="bt dc" href="#/ocorrencias/nova">Registrar ocorrência</a></div></section>';
+        return '<section class="cx"><div class="cx-h"><h2>' + esc(t.nome) + '</h2><span class="muted" style="font-weight:700">' + (temp ? "Período todo · " + (t.per == "Tarde" ? "13:00" : "07:00") : (k + 1) + "ª aula · " + AULAS_P[k]) + '</span></div><p class="muted" style="margin-bottom:12px">' + n + " alunos · " + esc(t.sala) + " · " + disc + "</p><p style=\"margin-bottom:12px\">" + (ch ? st("Chamada feita: " + ch.faltas.length + (ch.faltas.length == 1 ? " falta" : " faltas"), "ok") : st("Chamada de hoje pendente", "al")) + '</p><div class="acoes"><a class="bt" href="#/professor/chamada/' + t.id + '">' + (ch ? "Ver chamada" : "Fazer a chamada") + '</a><a class="bt dc" href="#/ocorrencias/nova">Registrar ocorrência</a></div></section>';
       }).join("") + "</div>" +
-      '<section class="cx"><h2>Horário de hoje</h2><ul class="lista">' + [["07:00", "1ª aula", L[0]], ["07:50", "2ª aula", L[1]], ["08:40", "3ª aula", L[2]], ["09:30", "Intervalo", null], ["09:50", "4ª aula", L[3]], ["10:40", "5ª aula", "Planejamento (hora-atividade)"], ["11:30", "6ª aula", L[0]]].map(function (x) { return '<li><span class="h">' + x[0] + '</span><div><div class="t">' + x[1] + '</div><div class="d">' + (x[2] && x[2].nome ? esc(x[2].nome) + " · Língua Portuguesa · " + esc(x[2].sala) : esc(x[2] || "Pátio")) + "</div></div></li>"; }).join("") + "</ul></section>";
+      (temp ? "" : '<section class="cx"><h2>Horário de hoje</h2><ul class="lista">' + [["07:00", "1ª aula", L[0]], ["07:50", "2ª aula", L[1]], ["08:40", "3ª aula", L[2]], ["09:30", "Intervalo", null], ["09:50", "4ª aula", L[3]], ["10:40", "5ª aula", "Planejamento (hora-atividade)"], ["11:30", "6ª aula", L[0]]].map(function (x) { return '<li><span class="h">' + x[0] + '</span><div><div class="t">' + x[1] + '</div><div class="d">' + (x[2] && x[2].nome ? esc(x[2].nome) + " · Língua Portuguesa · " + esc(x[2].sala) : esc(x[2] || "Pátio")) + "</div></div></li>"; }).join("") + "</ul></section>");
   };
   function telaChamada(t) {
     var s = S(), ch = s.chamadas[t.id + HOJE], L = B.A.filter(function (a) { return a.turma == t.id; });
@@ -2537,8 +2713,11 @@ var P = (function () {
   // ================= CONFIGURAÇÕES E LGPD (Direção) =================
   T.config = function (r) {
     var sub = r.seg[0] || "";
-    var ab = abas([["config", "Perfis e permissões"], ["config/regras", "Regras do regimento"], ["config/acessos", "Registro de acessos"], ["config/dados", "Dados e LGPD"]], "config" + (sub ? "/" + sub : ""));
-    var h = ph("Direção", "Configurações e LGPD", "Quem vê o quê, as regras da escola, quem acessou e onde ficam os dados.") + ab;
+    if (sub == "contas" && r.seg[1] && r.seg[2] == "encerrar") return T.cfgEncerrar(P.contaPor(r.seg[1]));
+    var ab = abas([["config", "Perfis e permissões"], ["config/contas", "Contas e acessos"], ["config/regras-acesso", "Regras de acesso"], ["config/regras", "Regras do regimento"], ["config/acessos", "Registro de acessos"], ["config/dados", "Dados e LGPD"]], "config" + (sub ? "/" + sub : ""));
+    var h = ph("Direção", "Configurações e LGPD", "Quem vê o quê, quem entra de onde, as regras da escola, quem acessou e onde ficam os dados.") + ab;
+    if (sub == "contas") return h + T.cfgContas();
+    if (sub == "regras-acesso") return h + T.cfgRegrasAcesso();
     if (sub == "regras") return h + telaRegras();
     if (sub == "acessos") return h + telaAcessos();
     if (sub == "dados") return h + telaDados();
@@ -2559,8 +2738,8 @@ var P = (function () {
     V.lgF = V.lgF || "";
     var L = S().log.filter(function (x) { return !V.lgF || x.perfil == V.lgF; }).slice(0, 60);
     return filtros([["", "Todos"]].concat(P.ORDEM.map(function (k) { return [P.PERFIS[k].nome, P.PERFIS[k].nome]; })), V.lgF, "lgFiltro", "Perfil") +
-      '<p class="nota">Cada ação no portal fica registrada com data, hora e perfil. Na prévia, as suas ações também entram aqui.</p>' +
-      '<section class="cx tbx">' + tabela([{ t: "Quando", c: "prim" }, { t: "Perfil" }, { t: "O que fez" }], L.map(function (x) { return { cells: ["<b>" + fd(x.em) + " " + x.em.slice(11) + "</b>", esc(x.perfil), esc(x.acao)] }; }), "Nenhum registro.") + "</section>";
+      '<p class="nota">Cada ação no portal fica registrada com data, hora, a pessoa e o papel dela. Na prévia, as suas ações também entram aqui.</p>' +
+      '<section class="cx tbx">' + tabela([{ t: "Quando", c: "prim" }, { t: "Quem" }, { t: "O que fez" }], L.map(function (x) { return { cells: ["<b>" + fd(x.em) + " " + x.em.slice(11) + "</b>", esc((x.quem ? x.quem + ", " : "") + x.perfil), esc(x.acao)] }; }), "Nenhum registro.") + "</section>";
   }
   A.lgFiltro = function (b) { V.lgF = b.dataset.v; P.rerender(true); };
   function telaDados() {
@@ -2575,11 +2754,290 @@ var P = (function () {
 
   // ================= SEM ACESSO / NÃO ACHEI =================
   T.semacesso = function (mod) {
-    var m = P.MOD[mod], quem = P.ORDEM.filter(function (k) { return m.perm[k]; });
-    return ph("Permissões", "Esta tela não é do seu perfil", "Como " + P.nomePerfil() + ", você não vê " + esc(m.nome) + ". Cada perfil vê só o que precisa: é assim que o portal protege os dados dos alunos.") +
-      '<div class="acoes">' + quem.map(function (k) { return '<a class="bt ln" href="#/' + (mod == "turmas" ? "alunos" : mod) + '" data-perfil="' + k + '">Ver como ' + P.PERFIS[k].nome + "</a>"; }).join("") + '<a class="bt dc" href="#/' + P.PERFIS[P.perfil].home + '">Voltar para o início do perfil</a></div>';
+    var m = P.MOD[mod], quem = P.ORDEM.filter(function (k) { return m.perm[k]; }).map(function (k) { return P.PERFIS[k].nome; });
+    return ph("Permissões", "Esta tela não é do seu perfil", "Como " + P.nomePerfil() + ", você não vê " + esc(m.nome) + ". Quem vê: " + esc(quem.join(", ")) + ". Cada perfil vê só o que precisa: é assim que o portal protege os dados dos alunos.") +
+      '<div class="acoes"><a class="bt dc" href="#/' + P.PERFIS[P.perfil].home + '">Voltar para o início</a></div>';
   };
-  T.naoachei = function () { return ph("Portal Dom Bosco", "Página não encontrada", "O endereço não existe nesta prévia.") + '<p><a class="bt" href="#/">Ir para a entrada</a></p>'; };
+  T.naoachei = function () { return ph("Portal Dom Bosco", "Página não encontrada", "O endereço não existe nesta prévia.") + '<p><a class="bt" href="#/">Ir para o início</a></p>'; };
+})();
+
+// Portal Dom Bosco | Equipe: contas por pessoa, login simulado, encerrar acesso, regras de acesso,
+// botão "+ Registrar", busca "O que você quer fazer?", resumo "Ao salvar" e "Precisa de você hoje".
+(function () {
+  "use strict";
+  var T = P.TELAS, A = P.ACOES, F = P.FORMS, B = P.B, HOJE = P.HOJE, V = P.V, U = P.U;
+  var ic = P.ic, esc = P.esc, st = P.st, av = P.av, fd = P.fd, fdc = P.fdc;
+  function S() { return P.S; }
+  function primeiro(n) { return String(n).split(" ")[0]; }
+  var ICO_PAPEL = { direcao: "alvo", secretaria: "doc", coordenacao: "lampada", portaria: "escudo", professor: "lousa" };
+  var REGRAS = { qualquer2: "De qualquer lugar, com verificação em duas etapas", escola: "Só da rede da escola, com verificação em duas etapas", aparelho: "Só em aparelhos cadastrados da escola", qualquer: "De qualquer lugar" };
+  var OPC_REGRAS = { direcao: ["qualquer2"], secretaria: ["qualquer2", "escola"], coordenacao: ["qualquer2", "escola"], portaria: ["aparelho"], professor: ["qualquer", "qualquer2"] };
+  function cargo(c) { var f = P.func(c.func); return c.cargo || (f ? f.cargo : ""); }
+  function papelNome(c) { return P.PERFIS[c.papel].nome; }
+
+  // ---------- "Ao salvar": quem será avisado e onde, antes de confirmar ----------
+  U.aoSalvar = function (linhas, id) {
+    return '<div class="ao-salvar"' + (id ? ' id="' + id + '"' : "") + ' aria-live="polite"><p><b>Ao salvar:</b></p><ul>' + linhas.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul></div>";
+  };
+  U.paisTxt = function (a) { return a.resp.map(function (r) { return esc(primeiro(r.nome)) + " (" + esc(r.par.toLowerCase()) + ")"; }).join(" e "); };
+
+  // ---------- entrada: a tela de login de verdade (o papel vem da conta, ninguém escolhe setor) ----------
+  V.lg = V.lg || { passo: 1 };
+  function contaPorLogin(u) { u = String(u || "").trim().toLowerCase(); return P.contas().filter(function (c) { return c.login == u; })[0] || null; }
+  T.pedirLogin = function (h) { V.voltar = h; V.lg = { passo: 1 }; };
+  T.demoPreencher = function (id) { var c = P.contaPor(id); if (c) { V.lg = { passo: 1, u: c.login, s: "previa-dombosco" }; } };
+  T.loginBox = function () {
+    var g = V.lg, c = g.conta ? P.contaPor(g.conta) : null;
+    if (g.passo == 2 && c) return '<h2>Código de verificação</h2><p class="muted" style="margin:6px 0 14px">Olá, ' + esc(primeiro(c.nome)) + ". Enviamos um código de 6 números para o seu celular terminado em 0000.</p>" +
+      '<form class="form" data-form="lgCodigo" novalidate><div class="campo"><label for="lg-c">Código</label><input type="text" id="lg-c" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="' + esc(g.cod || "") + '" style="font-size:24px;letter-spacing:.2em;max-width:240px"></div><p class="erro" role="alert"></p><button class="bt gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="lgVolta">Usar outra conta</button></form>';
+    if (g.passo == "bloq" && c) return '<h2>Entrar</h2><div class="alerta pe" role="alert" style="margin-top:12px"><h3>Este acesso foi encerrado pela direção em ' + fdc(c.desligada ? c.desligada.em : DADOS.addDias(c.ate, 1)) + '.</h3><p>A conta ' + esc(c.login) + ' não entra mais, de nenhum aparelho. Se for um engano, fale com a direção da escola.</p></div><p style="margin-top:14px"><button class="bt ln" type="button" data-acao="lgVolta">Voltar</button></p>';
+    if (g.passo == "esqueci") return '<h2>Esqueci a senha</h2>' + (g.enviado ? '<div class="alerta ok" role="status" style="margin-top:12px"><h3>Confira o seu e-mail</h3><p>Se o endereço estiver cadastrado, o link para criar uma senha nova já foi enviado. Ele vale por 30 minutos. Olhe também a caixa de spam.</p></div><p style="margin-top:14px"><button class="bt ln" type="button" data-acao="lgVolta">Voltar para o login</button></p>' :
+      '<p class="muted" style="margin:6px 0 14px">Digite o seu e-mail institucional. Você recebe um link para criar uma senha nova.</p><form class="form" data-form="lgEsqueci" novalidate><div class="campo"><label for="lg-e">E-mail institucional</label><input type="text" id="lg-e" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><p class="erro" role="alert"></p><button class="bt gr" type="submit">Enviar o link</button><button class="lk" type="button" data-acao="lgVolta">Voltar para o login</button></form>');
+    return '<h2>Entrar</h2><p class="muted" style="margin:6px 0 14px">Use o seu e-mail institucional (ou CPF) e a sua senha.</p>' +
+      (V.voltar ? U.aoSalvar(["entre para abrir a página que você pediu"]).replace("<b>Ao salvar:</b>", "<b>Falta entrar:</b>") : "") +
+      '<form class="form" data-form="lgEntrar" novalidate><div class="campo"><label for="lg-u">E-mail institucional ou CPF</label><input type="text" id="lg-u" name="u" inputmode="email" autocomplete="username" value="' + esc(g.u || "") + '"></div><div class="campo"><label for="lg-s">Senha</label><input type="password" id="lg-s" name="s" autocomplete="current-password" value="' + esc(g.s || "") + '"></div><p class="erro" role="alert">' + esc(g.erro || "") + '</p><button class="bt gr" type="submit">Continuar</button><button class="lk" type="button" data-acao="lgEsqueci">Esqueci a senha</button></form>' +
+      '<p class="nota" style="margin-top:12px">Por segurança, depois da senha o portal pode pedir um código enviado para o seu celular.</p>';
+  };
+  function caixa() { var b = document.getElementById("login-box"); if (b) b.innerHTML = T.loginBox(); }
+  function entrar(c) {
+    if (!P.setConta(c.id)) { V.lg = { passo: "bloq", conta: c.id }; caixa(); return; }
+    var volta = V.voltar; V.voltar = null; V.lg = { passo: 1 };
+    P.log("Entrou no portal"); P.salvar();
+    P.toast("Olá, " + primeiro(c.nome) + ". Você entrou como " + P.PERFIS[c.papel].nome + ".");
+    var m = volta ? volta.replace(/^#\/?/, "").split(/[/?]/)[0] : "";
+    P.ir(m && P.pode(m == "turmas" ? "alunos" : m) ? volta : "#/" + P.PERFIS[c.papel].home);
+  }
+  F.lgEntrar = function (f) {
+    var u = f.u.value.trim(), c = contaPorLogin(u), e = f.querySelector(".erro");
+    V.lg.u = u; V.lg.s = f.s.value; V.lg.erro = "";
+    if (!u) { e.textContent = "Digite o seu e-mail institucional ou CPF."; f.u.focus(); return; }
+    if (!f.s.value) { e.textContent = "Digite a sua senha."; f.s.focus(); return; }
+    if (!c) { e.textContent = "Não encontramos uma conta com esse e-mail ou CPF."; f.u.focus(); return; }
+    if (!P.contaAtiva(c)) { V.lg = { passo: "bloq", conta: c.id }; P.log("Tentativa de entrar numa conta encerrada: " + c.nome); S().avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "pe", txt: "Tentativa de entrar na conta encerrada de " + c.nome + ". Ninguém entrou." }); P.salvar(); caixa(); return; }
+    var regra = S().regrasAcesso[c.papel];
+    if (regra == "qualquer") return entrar(c);
+    if (regra == "aparelho") { P.toast("Aparelho cadastrado da escola reconhecido."); return entrar(c); }
+    V.lg = { passo: 2, conta: c.id, cod: V.lg.demo ? "" : "" }; caixa(); var i = document.getElementById("lg-c"); if (i) i.focus();
+  };
+  F.lgCodigo = function (f) {
+    var c = P.contaPor(V.lg.conta), e = f.querySelector(".erro");
+    if (!/^\d{6}$/.test(f.cod.value.trim())) { e.textContent = "O código tem 6 números."; f.cod.focus(); return; }
+    entrar(c);
+  };
+  F.lgEsqueci = function (f) { if (!f.u.value.trim()) { f.querySelector(".erro").textContent = "Digite o seu e-mail institucional."; return; } V.lg = { passo: "esqueci", enviado: true }; caixa(); };
+  A.lgEsqueci = function () { V.lg = { passo: "esqueci", u: (document.getElementById("lg-u") || {}).value || "" }; caixa(); var i = document.getElementById("lg-e"); if (i) i.focus(); };
+  A.lgVolta = function () { V.lg = { passo: 1 }; caixa(); var i = document.getElementById("lg-u"); if (i) i.focus(); };
+
+  // ---------- contas de demonstração: ferramenta da prévia, fora da interface do produto ----------
+  A.abrirDemo = function (b) {
+    ultimoFoco = b; var el = document.getElementById("demo"), eu = P.contaAtual();
+    el.innerHTML = '<div class="acoes-top"><h2 id="demo-t">Contas de demonstração</h2><button class="bt dc g-x" type="button" data-acao="fecharCamadas" aria-label="Fechar">' + ic("x") + '</button></div>' +
+      '<p class="muted" style="margin-bottom:12px">Só existe na prévia. "Usar esta conta" preenche o login e mostra o acesso acontecendo, com o papel que vem da conta.</p><ul class="demo-l">' +
+      P.contas().map(function (c) { var ok = P.contaAtiva(c); return "<li>" + av(c.nome) + '<div class="demo-n"><b>' + esc(c.nome) + "</b><small>" + esc(papelNome(c) + " · " + cargo(c)) + "</small><small>" + chipSit(c) + (eu && eu.id == c.id ? " " + st("Em uso agora", "in") : "") + '</small></div><button class="bt dc" type="button" data-acao="usarConta" data-id="' + c.id + '">Usar esta conta</button></li>'; }).join("") +
+      '</ul><div class="acoes" style="margin-top:14px">' + (eu ? '<button class="bt ln" type="button" data-acao="sairDemo">Sair da conta de ' + esc(primeiro(eu.nome)) + "</button>" : "") + '<button class="bt dc" type="button" data-acao="restaurarDemo">Restaurar a prévia</button></div><p class="nota" style="margin-top:10px">Tudo aqui é fictício e fica só neste aparelho.</p>';
+    abrir(el); var x = el.querySelector("[data-acao=usarConta]"); if (x) x.focus();
+  };
+  A.sairDemo = function () { fecharCamadas(true); A.sair(); };
+  A.restaurarDemo = function () { fecharCamadas(true); A.restaurar(); };
+  function digitar(inp, txt, fim) {
+    if (!inp) return;
+    if (P.reduz) { inp.value = txt; return fim(); }
+    var i = 0; (function passo() { inp.value = txt.slice(0, ++i); if (i < txt.length) setTimeout(passo, 22); else fim(); })();
+  }
+  function enviar(f) { if (f.requestSubmit) f.requestSubmit(); else f.querySelector("[type=submit]").click(); }
+  A.usarConta = function (b) {
+    var c = P.contaPor(b.dataset.id); fecharCamadas(true);
+    if (P.contaAtual()) { P.log("Saiu do portal"); P.salvar(); }
+    P.sairConta(); V.voltar = null; V.lg = { passo: 1 }; P.ir("#/");
+    setTimeout(function () {
+      var f = document.querySelector("form[data-form=lgEntrar]"); if (!f) return;
+      f.scrollIntoView({ block: "center", behavior: P.reduz ? "auto" : "smooth" });
+      digitar(f.u, c.login, function () { digitar(f.s, "previa-dombosco", function () { setTimeout(function () {
+        enviar(f);
+        setTimeout(function () { var g = document.querySelector("form[data-form=lgCodigo]"); if (!g) return; digitar(g.cod, "482913", function () { setTimeout(function () { enviar(g); }, 450); }); }, 450);
+      }, 300); }); });
+    }, 350);
+  };
+
+  // ---------- contas e acessos (Configurações) ----------
+  function pendencias(c) {
+    var s = S(), L = [];
+    s.ocorrencias.forEach(function (o) { if (o.resp == c.nome && o.status != "Encerrada") L.push({ k: "oc", id: o.id, txt: "Ocorrência " + o.id + " (" + o.tipo.toLowerCase() + "), " + o.status.toLowerCase() }); });
+    s.pedidos.forEach(function (p) { if (p.resp == c.nome && U.pedidoAberto(p)) L.push({ k: "pe", id: p.id, txt: "Pedido " + p.id + " (" + p.tipo.toLowerCase() + "), prazo " + fd(p.prazo) }); });
+    s.aulas.forEach(function (a) { if (a.cobre == c.func) L.push({ k: "au", id: a.id, txt: "Substituição: " + U.nomeT(a.turma) + ", " + a.ordem + " às " + a.inicio }); });
+    return L;
+  }
+  P.pendencias = pendencias;
+  function chipSit(c) { var t = P.situacao(c); return st(t, c.status == "Desligada" || !P.contaAtiva(c) ? "pe" : c.status == "Temporária" ? "al" : "ok"); }
+  T.cfgContas = function () {
+    var s = S(), eu = P.contaAtual(), ok = s.contas.filter(function (c) { return c.id == V.encerrou; })[0];
+    var h = "";
+    if (ok) { var dest = ok.desligada && ok.desligada.para; h += '<div class="alerta ok"><h3>Acesso de ' + esc(ok.nome) + ' encerrado</h3><p>' + (dest ? esc(ok.desligada.n) + (ok.desligada.n == 1 ? " pendência passou" : " pendências passaram") + " para " + esc(dest) + ". " : "") + 'O histórico continua guardado. Teste: na entrada, a conta de ' + esc(primeiro(ok.nome)) + ' mostra "acesso encerrado", e as outras contas de ' + esc(papelNome(ok)) + " entram normalmente.</p></div>"; }
+    h += '<p class="nota">Cada pessoa tem a própria conta. O setor é o papel da conta: encerrar o acesso de uma pessoa não mexe nas outras contas do mesmo setor.</p>';
+    h += '<p class="nota">' + ic("info", "ii") + ' Onde a equipe entra: na versão real, pelo endereço próprio do Portal da Equipe ou pelo app instalado nos aparelhos da escola. O Portal da Equipe não aparece no site público da escola; lá fica só o link do Portal do Aluno e da Família.</p>';
+    h += '<section class="cx tbx">' + U.tabela([{ t: "Pessoa", c: "prim" }, { t: "Papel" }, { t: "Situação" }, { t: "Último acesso" }, { t: "Aparelhos" }, { t: "Ação" }], s.contas.map(function (c) {
+      var acao = c.papel == "direcao" ? '<span class="nota">A direção não encerra o próprio acesso</span>' : P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "");
+      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11)), c.status == "Desligada" ? "0" : esc(c.aparelhos.join(", ")), acao] };
+    })) + "</section>";
+    h += '<p class="nota">Conta temporária (professor substituto, estagiário): tem data de fim e se encerra sozinha no dia seguinte.</p>';
+    var ve = [], AL = s.vinculosEnc || {}; Object.keys(AL).forEach(function (id) { AL[id].forEach(function (x) { ve.push([P.aluno(id), x]); }); });
+    h += '<section class="cx"><h2>Famílias e alunos (Portal do Aluno e da Família)</h2><ul class="lista">' +
+      '<li><span class="ic">' + ic("trava") + '</span><div><div class="t">Responsável: CPF e código no WhatsApp, sem senha para esquecer</div><div class="d">Se alguém deixa de ser responsável (troca de guarda com decisão judicial), a secretaria encerra o vínculo com aquele aluno, não a conta inteira.</div></div></li>' +
+      ve.map(function (z) { return '<li><span class="ic pe">' + ic("alerta") + '</span><div><div class="t">' + esc(z[1].resp) + ": vínculo com " + esc(z[0].nome.split(" ")[0]) + " encerrado em " + fd(z[1].em) + '</div><div class="d">' + esc(z[1].motivo.charAt(0).toUpperCase() + z[1].motivo.slice(1)) + '. Saiu também da lista de quem pode buscar. <a href="#/alunos/' + z[0].id + '" style="color:var(--marinho);font-weight:700;display:inline-block;padding:10px 0">Ver a ficha</a></div></div></li>'; }).join("") +
+      '<li><span class="ic">' + ic("pedidos") + '</span><div><div class="t">Ex-alunos: somente documentos, por um prazo</div><div class="d">Quem sai da escola (transferência ou conclusão) entra só para baixar declarações e histórico até a data definida; depois o acesso se encerra.' + (s.exAlunos || []).map(function (x) { return " Ex.: " + esc(x.nome) + ", " + esc(x.saida.charAt(0).toLowerCase() + x.saida.slice(1)) + ", até " + fdc(x.ate) + "."; }).join("") + "</div></div></li></ul></section>";
+    return h;
+  };
+  A.reativar = function (b) { var c = P.contaPor(b.dataset.id); c.status = "Ativa"; c.reativada = HOJE; delete c.desligada; V.encerrou = null; P.log("Reativou o acesso de " + c.nome); S().avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "in", txt: "Acesso de " + c.nome + " reativado por " + P.contaAtual().nome + "." }); P.salvar(); P.toast("Acesso de " + c.nome + " reativado."); P.rerender(true); };
+  T.cfgEncerrar = function (c) {
+    if (!c || c.papel == "direcao") return '<p class="nota">Esta conta não pode ser encerrada por aqui.</p>';
+    if (!P.contaAtiva(c)) return '<div class="alerta pe"><h3>Este acesso já está encerrado</h3><p>' + esc(P.situacao(c)) + '.</p></div><p><a class="bt ln" href="#/config/contas">Voltar para as contas</a></p>';
+    var outros = P.contas().filter(function (x) { return x.id != c.id && x.papel == c.papel && P.contaAtiva(x); });
+    if (!outros.length) outros = P.contas().filter(function (x) { return x.papel == "direcao" && P.contaAtiva(x); });
+    var pend = pendencias(c), nm = esc(primeiro(c.nome));
+    var h = '<a class="lk" href="#/config/contas">Voltar para as contas</a>' + U.ph("Configurações · contas", "Encerrar o acesso de " + esc(c.nome), esc(papelNome(c) + " · " + cargo(c)) + ". A conta de " + nm + " deixa de entrar; as outras contas de " + esc(papelNome(c)) + " continuam como estão.");
+    h += '<form class="cx form" data-form="encerrar" data-id="' + c.id + '"><ol class="passos">' +
+      "<li><b>1. Bloquear agora</b><p>A senha e o código de verificação de " + nm + " deixam de funcionar na hora.</p></li>" +
+      "<li><b>2. Encerrar as sessões abertas</b><p>" + P.plural(c.sessoes || c.aparelhos.length, "aparelho com sessão aberta", "aparelhos com sessão aberta") + ": " + esc(c.aparelhos.join(", ")) + ". Saem do portal mesmo com a tela aberta.</p></li>" +
+      "<li><b>3. Passar as pendências</b>" + (pend.length ? "<p>" + P.plural(pend.length, "pendência em aberto", "pendências em aberto") + ' de ' + nm + ':</p><ul class="pend">' + pend.map(function (x) { return "<li>" + esc(x.txt) + "</li>"; }).join("") + '</ul><div class="campo" style="margin-top:10px"><label for="enc-p">Passar para</label>' + U.sel("para", outros.map(function (o) { return [o.id, o.nome + " (" + papelNome(o) + ")"]; }), outros[0] ? outros[0].id : "", "enc-p", ' data-muda="encResumo" data-id="' + c.id + '"') + "</div>" : "<p>Nenhuma pendência em aberto.</p>") + "</li>" +
+      "<li><b>4. Confirmar</b>" + resumoEnc(c, outros[0], pend.length) + "</li></ol>" +
+      '<button class="bt pe gr" type="submit">Encerrar o acesso de ' + nm + "</button></form>";
+    return h;
+  };
+  function resumoEnc(c, dest, n) {
+    var nm = esc(primeiro(c.nome));
+    return U.aoSalvar([nm + " não entra mais, de nenhum aparelho; a tela de entrada mostra que o acesso foi encerrado", n && dest ? P.plural(n, "pendência passa", "pendências passam") + " para " + esc(dest.nome) + ", que recebe o aviso" : "nenhuma pendência para passar", "o histórico do que " + nm + " fez continua guardado; a conta fica como Desligada e pode ser reativada", "o aviso entra nos avisos de segurança da direção"], "enc-resumo");
+  }
+  A.encResumo = function (s) { var c = P.contaPor(s.dataset.id), d = P.contaPor(s.value), el = document.getElementById("enc-resumo"); if (el) el.outerHTML = resumoEnc(c, d, pendencias(c).length); };
+  F.encerrar = function (f) {
+    var s = S(), c = P.contaPor(f.dataset.id), eu = P.contaAtual(), pend = pendencias(c), dest = f.para ? P.contaPor(f.para.value) : null;
+    pend.forEach(function (x) {
+      if (!dest) return;
+      if (x.k == "oc") { var o = s.ocorrencias.filter(function (y) { return y.id == x.id; })[0]; o.resp = dest.nome; o.hist.push({ st: "Acompanhamento passou para " + dest.nome, em: HOJE, por: eu.nome }); }
+      if (x.k == "pe") { var p = s.pedidos.filter(function (y) { return y.id == x.id; })[0]; p.resp = dest.nome; p.hist.push({ st: "Passou para " + dest.nome, em: HOJE, por: eu.nome }); }
+      if (x.k == "au") { var a = s.aulas.filter(function (y) { return y.id == x.id; })[0]; a.cobre = dest.func; }
+    });
+    c.status = "Desligada"; c.sessoes = 0; c.desligada = { em: HOJE, hora: P.agora(), por: eu.nome, para: dest && pend.length ? dest.nome : "", n: pend.length };
+    s.avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "in", txt: "Acesso de " + c.nome + " encerrado por " + eu.nome + (dest && pend.length ? ". " + P.plural(pend.length, "pendência passou", "pendências passaram") + " para " + dest.nome : "") + "." });
+    P.log("Encerrou o acesso de " + c.nome); V.encerrou = c.id; P.salvar();
+    P.toast("Acesso de " + c.nome + " encerrado. As sessões abertas foram derrubadas."); P.ir("#/config/contas");
+  };
+
+  // ---------- regras de acesso por perfil ----------
+  T.cfgRegrasAcesso = function () {
+    var s = S(), g = s.regrasAcesso;
+    var h = '<p class="nota">' + ic("info", "ii") + " Simulação: na versão real, \"só da escola\" usa o endereço de internet da escola ou o aparelho cadastrado. A direção liga e desliga cada regra.</p>";
+    h += '<form class="cx form" data-form="regrasAcesso" style="max-width:860px"><h2>Quem entra de onde</h2>' + P.ORDEM.map(function (k) {
+      var op = OPC_REGRAS[k];
+      return '<div class="campo"><label for="ra-' + k + '">' + esc(P.PERFIS[k].nome) + "</label>" + (op.length > 1 ? U.sel(k, op.map(function (o) { return [o, REGRAS[o]]; }), g[k], "ra-" + k) : '<p id="ra-' + k + '" style="font-weight:600">' + REGRAS[op[0]] + "</p>") + "</div>";
+    }).join("") + '<button class="bt gr" type="submit">Salvar regras de acesso</button></form>';
+    h += '<section class="cx"><div class="cx-h"><h2>Aparelhos cadastrados da portaria</h2><button class="bt dc" type="button" data-acao="novoAparelho">' + ic("mais") + 'Cadastrar aparelho</button></div><ul class="lista">' + s.aparelhos.map(function (a) { return '<li><span class="ic">' + ic("portaria") + '</span><div><div class="t">' + esc(a.nome) + '</div><div class="d">' + esc(a.local) + " · cadastrado em " + fdc(a.desde) + '</div></div><button class="bt dc fim" type="button" data-acao="tirarAparelho" data-id="' + a.id + '">Remover</button></li>'; }).join("") + '</ul><p class="nota" style="margin-top:10px">A conta da portaria só entra nestes aparelhos. Celular pessoal do porteiro não entra.</p></section>';
+    h += '<section class="cx"><h2>Avisos de segurança</h2><ul class="lista">' + avisosSeg(8) + "</ul></section>";
+    return h;
+  };
+  function avisosSeg(n) { var L = S().avisosSeg.slice(0, n); return L.length ? L.map(function (a) { return '<li><span class="ic ' + a.tipo + '">' + ic(a.tipo == "pe" ? "alerta" : "trava") + '</span><div><div class="t">' + esc(a.txt) + '</div><div class="d">' + fd(a.em) + " às " + a.em.slice(11) + "</div></div></li>"; }).join("") : '<li><div class="d">Nenhum aviso.</div></li>'; }
+  U.avisosSeg = avisosSeg;
+  F.regrasAcesso = function (f) { var g = S().regrasAcesso; P.ORDEM.forEach(function (k) { if (f[k] && f[k].value) g[k] = f[k].value; }); P.log("Alterou as regras de acesso"); P.salvar(); P.toast("Regras de acesso salvas. Valem no próximo login de cada pessoa."); P.rerender(true); };
+  A.novoAparelho = function () { P.toast("Prévia: no portal real, a direção abre o portal no aparelho novo e confirma com o código dela."); };
+  A.tirarAparelho = function (b) { var s = S(), a = s.aparelhos.filter(function (x) { return x.id == b.dataset.id; })[0]; s.aparelhos = s.aparelhos.filter(function (x) { return x !== a; }); s.avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "in", txt: "Aparelho removido da portaria: " + a.nome + "." }); P.log("Removeu um aparelho cadastrado"); P.salvar(); P.toast(a.nome + " removido. A portaria não entra mais por ele."); P.rerender(true); };
+
+  // ---------- "+ Registrar": as ações mais comuns de cada perfil, escritas como verbo ----------
+  var ACOES_PERFIL = {
+    professor: [["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "aluno briga celular bullying"], ["Fazer a chamada", "#/professor/chamada", "lista", "presença falta frequência"], ["Ver a agenda da escola", "#/comunicados/agenda", "comunicados", "reunião evento"]],
+    portaria: [["Registrar atraso", "#/portaria/atraso", "relogio", "atrasado chegou tarde"], ["Saída antecipada", "#/portaria/saida", "saida", "buscar sair cedo autorizado"], ["Registrar visitante", "#/portaria/visitantes", "visitante", "visita entrada fornecedor"]],
+    coordenacao: [["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying violência"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Guardar celular", "#/ocorrencias/celular", "lista", "celular guarda"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Procurar quem está faltando", "#/alunos/busca-ativa", "busca", "faltas busca ativa"]],
+    secretaria: [["Novo pedido", "#/pedidos/novo", "pedidos", "declaração histórico transferência requerimento boleto"], ["Nova família interessada", "#/matriculas/novo", "matriculas", "matrícula visita interessado"], ["Aprovar autorizados", "#/pedidos?f=autorizados", "alunos", "autorizado buscar"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"]],
+    direcao: [["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Registrar ausência de funcionário", "#/funcionarios/ausencias", "funcionarios", "atestado falta desligamento demissão"], ["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying"], ["Encerrar o acesso de alguém", "#/config/contas", "config", "demissão desligar senha conta acesso"]]
+  };
+  function abrir(el) { fecharCamadas(true); el.hidden = false; document.getElementById("veu2").hidden = false; document.documentElement.classList.add("camada-on"); }
+  function fecharCamadas(silencio) {
+    ["acoes", "busca-g", "demo", "veu2"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = true; });
+    document.documentElement.classList.remove("camada-on");
+    if (!silencio && ultimoFoco && document.body.contains(ultimoFoco)) ultimoFoco.focus({ preventScroll: true });
+  }
+  var ultimoFoco = null;
+  A.fecharCamadas = function () { fecharCamadas(); };
+  A.abrirAcoes = function (b) {
+    if (!P.perfil) return;
+    ultimoFoco = b; var el = document.getElementById("acoes"), L = ACOES_PERFIL[P.perfil] || [];
+    el.innerHTML = '<div class="acoes-top"><h2 id="acoes-t">Registrar</h2><button class="bt dc g-x" type="button" data-acao="fecharCamadas" aria-label="Fechar">' + ic("x") + '</button></div><p class="muted" style="margin-bottom:10px">O que você quer fazer agora?</p><ul class="acoes-l">' +
+      L.map(function (x, i) { return '<li><a href="' + x[1] + '" data-acao="irAcao" data-h="' + x[1] + '"' + (i == 0 ? ' class="prim"' : "") + ">" + ic(x[2]) + "<span>" + esc(x[0]) + "</span>" + ic("seta") + "</a></li>"; }).join("") +
+      '</ul><button class="bt ln" type="button" data-acao="abrirBusca" style="width:100%;margin-top:12px">' + ic("busca") + "Buscar uma ação, um aluno ou uma tela</button>";
+    abrir(el); var a = el.querySelector("a"); if (a) a.focus();
+  };
+  A.irAcao = function (a) { fecharCamadas(true); P.ir(a.dataset.h); };
+
+  // ---------- busca "O que você quer fazer?" ----------
+  function norm(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  A.abrirBusca = function (b) {
+    if (!P.perfil) return;
+    if (b && b.closest && !b.closest("#acoes")) ultimoFoco = b;
+    var el = document.getElementById("busca-g");
+    el.innerHTML = '<div class="bg-top"><div class="busca"><label class="sr" for="bg-q">O que você quer fazer?</label>' + ic("busca") + '<input type="search" id="bg-q" placeholder="O que você quer fazer?" autocomplete="off" data-digita="buscaG"></div><button class="bt dc g-x" type="button" data-acao="fecharCamadas" aria-label="Fechar">' + ic("x") + '</button></div><div id="bg-res" class="bg-res">' + resultados("") + "</div>";
+    abrir(el); document.getElementById("bg-q").focus();
+  };
+  function resultados(q) {
+    var n = norm(q).trim(), pf = P.perfil, h = "";
+    var acs = (ACOES_PERFIL[pf] || []).filter(function (x) { return !n || norm(x[0] + " " + x[3]).indexOf(n) > -1 || n.split(" ").every(function (w) { return norm(x[0] + " " + x[3]).indexOf(w) > -1; }); });
+    if (acs.length) h += '<p class="bg-g">' + (n ? "Ações" : "Sugestões para você") + '</p><ul class="acoes-l">' + acs.slice(0, 6).map(function (x) { return '<li><a href="' + x[1] + '" data-acao="irAcao" data-h="' + x[1] + '">' + ic(x[2]) + "<span>" + esc(x[0]) + "</span>" + ic("seta") + "</a></li>"; }).join("") + "</ul>";
+    if (n.length >= 2) {
+      var turmasProf = pf == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null;
+      var al = pf == "direcao" || pf == "secretaria" || pf == "coordenacao" || pf == "portaria" || pf == "professor" ? B.A.filter(function (a) { return (!turmasProf || turmasProf.indexOf(a.turma) > -1) && norm(a.nome).indexOf(n) > -1; }).slice(0, 6) : [];
+      if (al.length) h += '<p class="bg-g">Alunos</p><ul class="acoes-l">' + al.map(function (a) {
+        var dest = pf == "portaria" ? [["Atraso", "#/portaria/atraso/" + a.id], ["Saída", "#/portaria/saida/" + a.id]] : pf == "professor" ? [["Registrar ocorrência", "#/ocorrencias/nova?aluno=" + a.id]] : [["Ficha", "#/alunos/" + a.id]];
+        return '<li class="bg-al">' + av(a.nome) + '<span class="bg-n"><b>' + esc(a.nome) + "</b><small>" + esc(U.nomeT(a.turma)) + '</small></span><span class="bg-b">' + dest.map(function (d) { return '<a class="bt dc" href="' + d[1] + '" data-acao="irAcao" data-h="' + d[1] + '">' + d[0] + "</a>"; }).join("") + "</span></li>";
+      }).join("") + "</ul>";
+      var telas = []; (P.MENUS || {})[pf] && P.MENUS[pf].forEach(function (m) { if (norm(m[1]).indexOf(n) > -1) telas.push(m); });
+      if (telas.length) h += '<p class="bg-g">Telas</p><ul class="acoes-l">' + telas.slice(0, 5).map(function (m) { return '<li><a href="#/' + m[0] + '" data-acao="irAcao" data-h="#/' + m[0] + '">' + ic(m[2]) + "<span>" + esc(m[1]) + "</span>" + ic("seta") + "</a></li>"; }).join("") + "</ul>";
+    }
+    return h || '<p class="vazio">Nada encontrado para "' + esc(q) + '". Tente o nome de um aluno ou um verbo, como "registrar".</p>';
+  }
+  A.buscaG = function (i) { document.getElementById("bg-res").innerHTML = resultados(i.value); };
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key == "k" || e.key == "K") && P.perfil && P.rota().mod && P.rota().mod != "entrar") { e.preventDefault(); A.abrirBusca(document.activeElement); return; }
+    if (e.key == "Escape" && document.documentElement.classList.contains("camada-on")) { fecharCamadas(); return; }
+    if (e.key == "Enter" && e.target && e.target.id == "bg-q") { var a = document.querySelector("#bg-res a"); if (a) { e.preventDefault(); a.click(); } }
+  });
+
+  // mostra os botões só com uma conta dentro do portal; o botão do celular some perto do rodapé
+  T.atualizarAcoes = function () {
+    var r = P.rota(), dentro = !!P.perfil && !!r.mod && r.mod != "entrar";
+    document.documentElement.classList.toggle("com-acoes", dentro);
+    // em tela de formulário a ação principal é o botão do próprio formulário: o "+ Registrar" do celular sai do caminho
+    var form = /\/(nova|novo|encerrar)\b|\/(atraso|saida)\/|\/lead\/|\/chamada/.test(location.hash);
+    var fab = document.querySelector(".fab"); if (fab) fab.hidden = !dentro || form;
+    fecharCamadas(true);
+  };
+  if ("IntersectionObserver" in window) {
+    var rod = document.querySelector("body>footer"), fab = document.querySelector(".fab");
+    if (rod && fab) new IntersectionObserver(function (es) { fab.classList.toggle("some", es.some(function (x) { return x.isIntersecting; })); }, { rootMargin: "0px 0px 140px 0px" }).observe(rod);
+  }
+
+  // ---------- "Precisa de você hoje" ----------
+  U.precisaHoje = function () {
+    var s = S(), pf = P.perfil, L = [];
+    function add(n, cls, i, t, d, href) { if (n) L.push([cls, i, t, d, href]); }
+    if (pf == "secretaria") {
+      add(s.pedidos.filter(U.vencendo).length, "al", "pedidos", P.plural(s.pedidos.filter(U.vencendo).length, "pedido vencendo", "pedidos vencendo"), "Prazo até amanhã ou já vencido.", "#/pedidos?f=vencendo");
+      var au = s.pedidos.filter(function (p) { return p.tipo == "Inclusão de autorizado" && p.status == "Aguardando aprovação"; }).length; add(au, "al", "alunos", P.plural(au, "autorizado para aprovar", "autorizados para aprovar"), "Pedidos das famílias pelo Portal da Família.", "#/pedidos?f=autorizados");
+      var lp = s.leads.filter(function (l) { return l.etapa != "Matriculado" && l.data <= HOJE; }).length; add(lp, "", "matriculas", P.plural(lp, "família para responder hoje", "famílias para responder hoje"), "Em Matrículas 2027, Precisa de ação.", "#/matriculas");
+    } else if (pf == "coordenacao") {
+      var ab = s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length; add(ab, "pe", "ocorrencias", P.plural(ab, "ocorrência aberta", "ocorrências abertas"), "Ainda sem acompanhamento.", "#/ocorrencias");
+      var ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length; add(ci, "al", "ocorrencias", P.plural(ci, "família sem ciência", "famílias sem ciência"), "Ocorrências comunicadas e ainda não lidas.", "#/ocorrencias");
+      var de = s.aulas.filter(function (a) { return !a.cobre; }).length; add(de, "pe", "funcionarios", P.plural(de, "aula sem professor", "aulas sem professor"), "Escolha quem cobre.", "#/funcionarios/substituicoes");
+      var ba = B.A.filter(function (a) { return a.faltasSeg && !(s.buscaAtiva || {})[a.id]; }).length; add(ba, "al", "busca", P.plural(ba, "aluno faltando há dias", "alunos faltando há dias"), "Busca ativa: falar com a família.", "#/alunos/busca-ativa");
+    } else if (pf == "portaria") {
+      var vi = s.visitantes.filter(function (v) { return !v.saida; }).length; add(vi, "", "visitante", P.plural(vi, "visitante na escola agora", "visitantes na escola agora"), "Registre a saída quando sair.", "#/portaria/visitantes");
+      var bl = s.saidas.filter(function (x) { return !x.autorizado; }).length; add(bl, "pe", "alerta", P.plural(bl, "tentativa de saída não autorizada hoje", "tentativas de saída não autorizadas hoje"), "A coordenação foi avisada.", "#/portaria/hoje");
+    } else if (pf == "professor") {
+      var pend = U.turmasProf().filter(function (t) { return !(s.chamadas || {})[t.id + HOJE]; }).length; add(pend, "al", "lista", P.plural(pend, "chamada de hoje pendente", "chamadas de hoje pendentes"), "Toque em Fazer a chamada.", "#/professor/chamada");
+      var mi = s.ocorrencias.filter(function (o) { return o.por == P.PERFIS.professor.pessoa && o.status != "Encerrada"; }).length; add(mi, "", "ocorrencias", P.plural(mi, "ocorrência sua em acompanhamento", "ocorrências suas em acompanhamento"), "A coordenação acompanha.", "#/ocorrencias");
+    }
+    return L;
+  };
+  U.blocoHoje = function () {
+    var L = U.precisaHoje();
+    return '<section class="cx hoje"><h2>Precisa de você hoje</h2>' + (L.length ? '<ul class="lista">' + L.map(function (x) { return '<li><span class="ic ' + x[0] + '">' + ic(x[1]) + '</span><div><a class="t" href="' + x[4] + '" style="text-decoration:none;color:inherit">' + esc(x[2]) + '</a><div class="d">' + esc(x[3]) + "</div></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nada pendente agora.</p>') + "</section>";
+  };
 })();
 P.iniciar();
 

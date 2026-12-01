@@ -47,7 +47,7 @@ I = {
  "ESCOLA": pref(M["escola"], "dbe"),
  "ESCOLA2": pref(M["escola"], "dbf"),
  "CSS": TEMA + (HERE / "app.css").read_text(encoding="utf-8"),
- "JS": "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js"]),
+ "JS": "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "dados-escola.js", "dados-equipe.js", "app1.js", "app2.js", "app3.js", "app4.js", "app5.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")

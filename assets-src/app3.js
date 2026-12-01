@@ -40,6 +40,7 @@
     var h = ph("Portaria · " + P.fdl(HOJE) + " · " + P.agora(), "Quem está chegando ou saindo?", "Busque o aluno pelo nome ou pela turma.");
     if (!P.total("portaria")) h += so("os registros são feitos pela portaria");
     h += campoBusca("home", "Buscar aluno");
+    if (P.perfil == "portaria") h += U.blocoHoje();
     h += '<div class="atalhos">' +
       '<a class="atalho" href="#/portaria/atraso">' + DB.ico("relogio") + "Registrar atraso<small>" + P.plural(s.atrasos.length, "atraso hoje", "atrasos hoje") + "</small></a>" +
       '<a class="atalho" href="#/portaria/saida">' + DB.ico("escudo") + "Saída antecipada<small>confere os autorizados</small></a>" +
@@ -53,7 +54,7 @@
     P.aoRender(function () { var i = document.getElementById("bq"); if (i && innerWidth > 700) i.focus(); });
     return '<a class="lk" href="#/portaria">Voltar para a portaria</a>' + ph("Portaria", modo == "atraso" ? "Registrar atraso" : "Saída antecipada", modo == "atraso" ? "Busque o aluno que chegou atrasado. A hora entra sozinha." : "Busque o aluno. Em seguida, o portal mostra quem pode buscar.") + campoBusca(modo, "Buscar aluno");
   }
-  function semPerm() { return '<a class="lk" href="#/portaria/hoje">Ver os registros de hoje</a>' + ph("Portaria", "Só a portaria registra", "Seu perfil (" + P.nomePerfil() + ") consulta os registros da portaria, mas não registra atraso nem saída.") + '<p><a class="bt" href="#/portaria" data-perfil="portaria">Entrar como Portaria</a></p>'; }
+  function semPerm() { return '<a class="lk" href="#/portaria/hoje">Ver os registros de hoje</a>' + ph("Portaria", "Só a portaria registra", "Seu perfil (" + P.nomePerfil() + ") consulta os registros da portaria, mas não registra atraso nem saída.") ; }
 
   // ----- atraso -----
   function msgAtraso(a, x) {
@@ -85,6 +86,7 @@
       '<fieldset><legend>Motivo</legend>' + opcs("motivo", ["Trânsito", "Consulta médica", "Perdeu a hora", "Transporte escolar atrasou", "Outro"], "") + "</fieldset>" +
       '<fieldset><legend>Quem trouxe</legend>' + opcs("trouxe", L, "") + "</fieldset>" +
       '<div class="campo"><label for="at-o">Observação ou nome de quem trouxe (opcional)</label><input type="text" id="at-o" name="obs" autocomplete="off"></div>' +
+      U.aoSalvar(["a família de " + esc(P.primeiro(a.nome)) + " (" + U.paisTxt(a) + ") recebe no Portal do Aluno e da Família", "a mensagem para " + esc(P.primeiro(P.respPrincipal(a).nome)) + " fica pronta para o WhatsApp"].concat((s.atrasosMes[a.id] || 0) + 1 >= +(s.regras.atrasosAviso || 3) ? ["vai ser o " + ((s.atrasosMes[a.id] || 0) + 1) + "º atraso no mês: a coordenação é avisada"] : [])) +
       '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">' + ic("check") + "Registrar atraso</button></form>";
     return h;
   }
@@ -142,13 +144,14 @@
         '<fieldset><legend>Motivo</legend>' + opcs("motivo", ["Consulta médica", "Mal-estar", "Compromisso da família", "Outro"], "") + "</fieldset>" +
         '<div class="campo"><label for="sd-h">Hora da saída</label><input type="time" id="sd-h" name="hora" value="' + P.agora() + '" style="max-width:200px"></div>' +
         (P.autVencida(u) ? '<label class="campo" style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="conf" style="width:24px;height:24px;flex:none">O responsável confirmou por telefone</label>' : "") +
+        U.aoSalvar([esc(resp.nome.split(" ")[0]) + " (" + esc(resp.par.toLowerCase()) + ") recebe o aviso de saída no Portal da Família e a mensagem pronta para o WhatsApp", "a saída fica em Registros de hoje, com quem buscou"]) +
         '<p class="erro" role="alert"></p><div class="acoes"><button class="bt ok gr" type="submit">' + ic("check") + 'Liberar saída</button><button class="bt dc gr" type="button" data-acao="saidaVolta">Escolher outra pessoa</button></div></form>';
       return h;
     }
     if (vs.passo == 3) {
       h += '<div class="alerta pe" role="alert"><h3>Não autorizado: não libere ' + U.art(a) + " aluno" + (a.fem ? "a" : "") + "</h3><p>Essa pessoa não está na lista de autorizados de " + esc(P.primeiro(a.nome)) + ".</p><ol style=\"margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px\"><li>Peça para a pessoa aguardar na recepção.</li><li>Ligue para " + esc(resp.nome) + " (" + esc(resp.par.toLowerCase()) + ").</li><li>Registre a tentativa: a coordenação recebe o alerta.</li></ol>" +
         '<div class="acoes"><button class="bt pe" type="button" data-acao="ligarResp" data-id="' + a.id + '">' + ic("tel") + "Ligar para " + esc(resp.nome.split(" ")[0]) + "</button></div></div>";
-      h += '<form class="cx form" data-form="saidaBloqueio" data-id="' + a.id + '"><h2>Quem tentou buscar</h2><div class="linha2"><div class="campo"><label for="nb-n">Nome</label><input type="text" id="nb-n" name="nome" required autocomplete="off"></div><div class="campo"><label for="nb-p">Diz ser</label><input type="text" id="nb-p" name="par" placeholder="Ex.: tio, vizinha" autocomplete="off"></div></div><div class="campo"><label for="nb-d">Documento apresentado</label><input type="text" id="nb-d" name="doc" autocomplete="off"></div><p class="erro" role="alert"></p><div class="acoes"><button class="bt gr" type="submit">Registrar tentativa e avisar a coordenação</button><button class="bt dc gr" type="button" data-acao="saidaVolta">Voltar para a lista</button></div></form>';
+      h += '<form class="cx form" data-form="saidaBloqueio" data-id="' + a.id + '"><h2>Quem tentou buscar</h2><div class="linha2"><div class="campo"><label for="nb-n">Nome</label><input type="text" id="nb-n" name="nome" required autocomplete="off"></div><div class="campo"><label for="nb-p">Diz ser</label><input type="text" id="nb-p" name="par" placeholder="Ex.: tio, vizinha" autocomplete="off"></div></div><div class="campo"><label for="nb-d">Documento apresentado</label><input type="text" id="nb-d" name="doc" autocomplete="off"></div>' + U.aoSalvar(["a coordenação e a secretaria recebem o alerta, com o nome e o documento de quem tentou", esc(P.primeiro(a.nome)) + " continua na escola", "o alerta fica em Registros de hoje"]) + '<p class="erro" role="alert"></p><div class="acoes"><button class="bt gr" type="submit">Registrar tentativa e avisar a coordenação</button><button class="bt dc gr" type="button" data-acao="saidaVolta">Voltar para a lista</button></div></form>';
       return h;
     }
     return h;
@@ -216,7 +219,7 @@
       (o.ct ? "<p><b>Comunicado ao Conselho Tutelar em " + fdc(o.ct.em) + "</b>, registrado por " + esc(o.ct.por) + ".</p>" : (P.total("ocorrencias") ? '<div class="acoes"><button class="bt" type="button" data-acao="ocCT" data-id="' + o.id + '">Registrar a comunicação feita</button></div>' : "")) + "</div>";
   }
   T.ocorrencias = function (r) {
-    if (r.seg[0] == "nova" && P.total("ocorrencias")) return telaNovaOc();
+    if (r.seg[0] == "nova" && P.total("ocorrencias")) return telaNovaOc(r);
     if (r.seg[0] == "celular") return telaCelular();
     if (r.seg[0] && oc(r.seg[0])) return telaOc(oc(r.seg[0]));
     var s = S(), prof = P.perfil == "professor"; V.ocF = V.ocF || (prof ? "todas" : "abertas");
@@ -227,7 +230,7 @@
       return { href: "#/ocorrencias/" + o.id, cells: ['<a href="#/ocorrencias/' + o.id + '">' + o.id + "</a>", fdc(o.data), esc(al), (RESTRITO[o.tipo] ? '<span class="trava">' + ic("trava") + "</span> " : "") + esc(o.tipo), st(o.grav, o.grav == "Grave" ? "pe" : o.grav == "Média" ? "al" : "sem"), stOc(o.status), o.ciencia ? st("Ciente " + fd(o.ciencia.em), "ok") : o.status == "Família comunicada" ? st("Aguardando", "al") : '<span class="nota">Ainda não comunicada</span>'] };
     });
     var ab = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }).length, ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length;
-    return ph("Coordenação", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") +
+    return ph("Coordenação", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") + (P.perfil == "coordenacao" ? U.blocoHoje() : "") +
       abas([["ocorrencias", "Ocorrências"], ["ocorrencias/celular", "Guarda de celular", s.celulares.filter(function (c) { return c.status == "Guardado"; }).length]], "ocorrencias") +
       filtros([["abertas", "Em aberto", ab], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
       '<div class="campo" style="max-width:360px"><label for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div>" +
@@ -246,7 +249,7 @@
     h += '<div class="fluxo" aria-label="Situação">' + FLUXO.map(function (e, k) { return '<span class="' + (k < i ? "feito" : k == i ? "atual" : "") + '"' + (k == i ? ' aria-current="step"' : "") + ">" + e + "</span>"; }).join("") + "</div>";
     if (V.ocNova == o.id) h += '<div class="alerta ok"><h3>Ocorrência registrada</h3><p>A coordenação acompanha a partir daqui. A família recebe no Portal do Aluno e da Família (pai e mãe, cada um com o seu login).</p>' + U.ponte({ tipo: "ocorrencia", id: o.id, alunoId: o.alunos[0], alunos: o.alunos, data: o.data, hora: o.hora, categoria: o.tipo, relato: o.relato.slice(0, 280), providencia: o.prov.slice(0, 200), quemRegistrou: P.perfil == "professor" ? P.PERFIS.professor.papel : P.PERFIS[P.perfil].nome }) + "</div>";
     h += alertaCT(o);
-    h += '<div class="grade g2"><section class="cx"><h2>Registro</h2><dl class="dl"><div><dt>Aluno(s)</dt><dd>' + o.alunos.map(function (id) { var x = P.aluno(id); return '<a href="#/alunos/' + id + '" style="color:var(--marinho);font-weight:700">' + esc(x.nome) + "</a> · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Gravidade</dt><dd>" + esc(o.grav) + "</dd></div><div><dt>Relato</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>Providência</dt><dd>" + esc(o.prov) + "</dd></div>" + (o.medida && o.medida != "Nenhuma por enquanto" ? "<div><dt>Medida</dt><dd>" + esc(o.medida) + (o.imped ? ". Impedido de frequentar até " + fdc(DADOS.addDias(o.imped, -1)) + ", liberação em " + fdc(o.imped) : "") + "</dd></div>" : "") + "<div><dt>Anexos</dt><dd>" + (o.anexos ? esc(o.anexos) : "Nenhum") + "</dd></div><div><dt>Ciência da família</dt><dd>" + (o.ciencia ? "Ciente em " + fdc(o.ciencia.em) + " · " + esc(o.ciencia.por) : o.status == "Família comunicada" ? "Aguardando a confirmação no portal da família" : "A família ainda não foi comunicada") + "</dd></div></dl></section>";
+    h += '<div class="grade g2"><section class="cx"><h2>Registro</h2><dl class="dl"><div><dt>Aluno(s)</dt><dd>' + o.alunos.map(function (id) { var x = P.aluno(id); return '<a href="#/alunos/' + id + '" style="color:var(--marinho);font-weight:700">' + esc(x.nome) + "</a> · " + esc(nomeT(x.turma)); }).join("<br>") + "</dd></div><div><dt>Acompanha</dt><dd>" + esc(o.resp || o.por) + "</dd></div><div><dt>Gravidade</dt><dd>" + esc(o.grav) + "</dd></div><div><dt>Relato</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>Providência</dt><dd>" + esc(o.prov) + "</dd></div>" + (o.medida && o.medida != "Nenhuma por enquanto" ? "<div><dt>Medida</dt><dd>" + esc(o.medida) + (o.imped ? ". Impedido de frequentar até " + fdc(DADOS.addDias(o.imped, -1)) + ", liberação em " + fdc(o.imped) : "") + "</dd></div>" : "") + "<div><dt>Anexos</dt><dd>" + (o.anexos ? esc(o.anexos) : "Nenhum") + "</dd></div><div><dt>Ciência da família</dt><dd>" + (o.ciencia ? "Ciente em " + fdc(o.ciencia.em) + " · " + esc(o.ciencia.por) : o.status == "Família comunicada" ? "Aguardando a confirmação no portal da família" : "A família ainda não foi comunicada") + "</dd></div></dl></section>";
     h += '<section class="cx"><h2>Andamento</h2>' + (pode && i < 3 ? '<div class="acoes" style="margin-bottom:14px">' + FLUXO.slice(i + 1).map(function (e) { return '<button class="bt ' + (e == "Encerrada" ? "dc" : "") + '" type="button" data-acao="ocMover" data-id="' + o.id + '" data-v="' + e + '">' + (e == "Família comunicada" ? "Comunicar a família" : e == "Encerrada" ? "Encerrar" : "Passar para " + e.toLowerCase()) + "</button>"; }).join("") + "</div>" : pode ? "" : so()) +
       '<ul class="lista">' + o.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.st) + '</div><div class="d">' + fdc(x.em) + (x.por ? " · " + esc(x.por) : "") + "</div></div></li>"; }).join("") + "</ul></section></div>";
     if (o.status == "Família comunicada" || o.status == "Em acompanhamento") h += msgBloco(P.respPrincipal(a).nome + " (" + P.respPrincipal(a).par.toLowerCase() + ")", msgOc(o, a));
@@ -259,10 +262,16 @@
     P.toast(o.status == "Família comunicada" ? "Família comunicada. Prévia: no sistema real, o aviso vai para o portal e o WhatsApp do responsável." : "Ocorrência: " + o.status.toLowerCase() + "."); P.rerender(true);
   };
   A.ocCT = function (b) { var o = oc(b.dataset.id); o.ct = { em: HOJE, por: P.PERFIS[P.perfil].nome }; o.hist.push({ st: "Comunicação ao Conselho Tutelar registrada", em: HOJE, por: P.nomePerfil() }); P.log("Registrou comunicação ao Conselho Tutelar"); P.salvar(); P.toast("Comunicação ao Conselho Tutelar registrada."); P.rerender(true); };
-  function telaNovaOc() {
+  function telaNovaOc(r) {
     V.ocSel = V.ocSel || [];
+    if (r && r.q.aluno && P.aluno(r.q.aluno)) {  // veio da busca: o aluno já entra escolhido
+      var tp = P.perfil == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null;
+      if (!tp || tp.indexOf(P.aluno(r.q.aluno).turma) > -1) V.ocSel = [r.q.aluno];
+      history.replaceState(null, "", "#/ocorrencias/nova");
+    }
+    var quem = P.contaAtual() ? P.contaAtual().nome : P.PERFIS[P.perfil].pessoa;
     return '<a class="lk" href="#/ocorrencias">Voltar para as ocorrências</a>' + ph("Coordenação", "Nova ocorrência", "Registre o que aconteceu com fatos, sem julgamento. Bullying, violência, automutilação e saúde ficam com acesso restrito.") +
-      '<form class="cx form" data-form="novaOc" style="max-width:860px">' +
+      '<form class="cx form" data-form="novaOc" style="max-width:860px"><p class="nota">Registrado por <b>' + esc(quem) + "</b> · hoje às " + P.agora() + ". Comece pelo aluno: a turma aparece sozinha.</p>" +
       '<div class="campo"><span class="rot" id="oc-al-r">Aluno ou alunos</span><div id="oc-sel" style="display:flex;flex-wrap:wrap;gap:8px">' + chipsOc() + '</div><div class="busca"><label class="sr" for="oc-q">Buscar aluno para incluir</label>' + ic("busca") + '<input type="search" id="oc-q" data-digita="ocBusca" placeholder="Buscar aluno pelo nome" autocomplete="off"></div><div class="res" id="oc-res"></div></div>' +
       '<fieldset><legend>Tipo</legend>' + opcs("tipo", TIPOS, "", ' data-muda="ocTipoNovo"') + "</fieldset><div id=\"oc-ct\"></div>" +
       '<fieldset><legend>Gravidade</legend>' + opcs("grav", ["Leve", "Média", "Grave"], "Leve") + "</fieldset>" +
@@ -271,14 +280,23 @@
       '<div class="campo"><label for="oc-p">Providência</label><textarea id="oc-p" name="prov" placeholder="O que a escola já fez e o que vai fazer." style="min-height:80px"></textarea></div>' +
       '<div class="linha2"><div class="campo"><label for="oc-m">Medida do regimento</label>' + sel("medida", ["Nenhuma por enquanto", "Advertência verbal", "Advertência escrita", "Suspensão"], "Nenhuma por enquanto", "oc-m") + '</div><div class="campo"><label for="oc-i">Impedimento: liberação em (só para suspensão)</label><input type="date" id="oc-i" name="imped"></div></div>' +
       '<div class="campo"><span class="rot">Anexos</span><p><button class="bt dc" type="button" data-acao="anexo">' + ic("mais") + 'Anexar foto ou PDF</button></p></div>' +
-      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="comunicar" style="width:24px;height:24px;flex:none">Comunicar a família agora</label>' +
+      '<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="comunicar" data-muda="ocResumo"' + (P.perfil == "professor" ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Comunicar a família agora</label>' + resumoOc(P.perfil == "professor", "") +
       '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Registrar ocorrência</button></form>';
   }
+  function resumoOc(com, tipo) {
+    if (!V.ocSel.length) return U.aoSalvar(["escolha o aluno para ver quem será avisado"], "oc-resumo");
+    var L = ["a coordenação acompanha a ocorrência a partir daqui"];
+    V.ocSel.forEach(function (id) { var a = P.aluno(id); L.push(com ? "a família de " + esc(P.primeiro(a.nome)) + " (" + U.paisTxt(a) + ") recebe no Portal do Aluno e da Família, cada um no seu login" : "a família de " + esc(P.primeiro(a.nome)) + " (" + U.paisTxt(a) + ") só recebe quando a coordenação comunicar"); });
+    if (RESTRITO[tipo]) L.push("só a coordenação e a direção veem os detalhes");
+    if (CT[tipo]) L.push("a direção avalia a comunicação ao Conselho Tutelar");
+    return U.aoSalvar(L, "oc-resumo");
+  }
+  A.ocResumo = function () { var f = document.querySelector("form[data-form=novaOc]"), el = document.getElementById("oc-resumo"); if (f && el) el.outerHTML = resumoOc(f.comunicar.checked, radio(f, "tipo")); };
   function chipsOc() { return V.ocSel.length ? V.ocSel.map(function (id) { var a = P.aluno(id); return '<span class="st in sem" style="min-height:44px;padding:4px 6px 4px 12px">' + esc(a.nome) + ' <button type="button" class="bt dc" style="min-height:40px;padding:4px 10px" data-acao="ocRem" data-id="' + id + '" aria-label="Tirar ' + esc(a.nome) + '">' + ic("x") + "</button></span>"; }).join("") : '<span class="nota">Nenhum aluno escolhido ainda.</span>'; }
   A.ocBusca = function (i) { var tp = P.perfil == "professor" ? U.turmasProf().map(function (t) { return t.id; }) : null; document.getElementById("oc-res").innerHTML = buscar(i.value, tp ? 400 : 5).filter(function (a) { return V.ocSel.indexOf(a.id) < 0 && (!tp || tp.indexOf(a.turma) > -1); }).slice(0, 5).map(function (a) { return '<button type="button" class="ra" data-acao="ocAdd" data-id="' + a.id + '">' + av(a.nome) + "<div><b>" + esc(a.nome) + "</b><small>" + esc(nomeT(a.turma)) + "</small></div>" + ic("mais") + "</button>"; }).join(""); };
-  A.ocAdd = function (b) { V.ocSel.push(b.dataset.id); document.getElementById("oc-sel").innerHTML = chipsOc(); document.getElementById("oc-res").innerHTML = ""; var q = document.getElementById("oc-q"); q.value = ""; q.focus(); };
-  A.ocRem = function (b) { V.ocSel = V.ocSel.filter(function (x) { return x != b.dataset.id; }); document.getElementById("oc-sel").innerHTML = chipsOc(); };
-  A.ocTipoNovo = function (c) { document.getElementById("oc-ct").innerHTML = CT[c.value] ? alertaCT({ tipo: c.value, ct: { em: "", por: "" } }).replace(/<p><b>Comunicado[\s\S]*?<\/p>/, "<p>Depois de registrar, a direção marca aqui se fez a comunicação.</p>") : RESTRITO[c.value] ? '<p class="trava" style="margin-top:4px">' + ic("trava") + " Este tipo fica com acesso restrito à coordenação e à direção.</p>" : ""; };
+  A.ocAdd = function (b) { V.ocSel.push(b.dataset.id); document.getElementById("oc-sel").innerHTML = chipsOc(); A.ocResumo(); document.getElementById("oc-res").innerHTML = ""; var q = document.getElementById("oc-q"); q.value = ""; q.focus(); };
+  A.ocRem = function (b) { V.ocSel = V.ocSel.filter(function (x) { return x != b.dataset.id; }); document.getElementById("oc-sel").innerHTML = chipsOc(); A.ocResumo(); };
+  A.ocTipoNovo = function (c) { setTimeout(A.ocResumo, 0); document.getElementById("oc-ct").innerHTML = CT[c.value] ? alertaCT({ tipo: c.value, ct: { em: "", por: "" } }).replace(/<p><b>Comunicado[\s\S]*?<\/p>/, "<p>Depois de registrar, a direção marca aqui se fez a comunicação.</p>") : RESTRITO[c.value] ? '<p class="trava" style="margin-top:4px">' + ic("trava") + " Este tipo fica com acesso restrito à coordenação e à direção.</p>" : ""; };
   F.novaOc = function (f) {
     var e = f.querySelector(".erro"), tipo = radio(f, "tipo");
     if (!V.ocSel.length) { e.textContent = "Inclua pelo menos um aluno."; document.getElementById("oc-q").focus(); return; }
@@ -286,7 +304,7 @@
     if (!f.relato.value.trim()) { e.textContent = "Escreva o relato."; f.relato.focus(); return; }
     var com = f.comunicar.checked, id = "OC-" + P.seq(), hist = [{ st: "Aberta", em: HOJE, por: P.nomePerfil() }];
     if (com) hist.push({ st: "Família comunicada", em: HOJE, por: P.nomePerfil() });
-    S().ocorrencias.unshift({ id: id, alunos: V.ocSel.slice(), tipo: tipo, grav: radio(f, "grav") || "Leve", relato: corta(f.relato.value, 600), prov: corta(f.prov.value, 400) || "Em definição pela coordenação.", status: com ? "Família comunicada" : "Aberta", data: HOJE, hora: f.hora.value || P.agora(), por: P.PERFIS[P.perfil].pessoa, local: f.local.value, ciencia: null, hist: hist, ct: null, medida: f.medida.value, imped: f.medida.value == "Suspensão" && f.imped.value > HOJE ? f.imped.value : "" });
+    S().ocorrencias.unshift({ id: id, alunos: V.ocSel.slice(), tipo: tipo, grav: radio(f, "grav") || "Leve", relato: corta(f.relato.value, 600), prov: corta(f.prov.value, 400) || "Em definição pela coordenação.", status: com ? "Família comunicada" : "Aberta", data: HOJE, hora: f.hora.value || P.agora(), por: P.PERFIS[P.perfil].pessoa, resp: P.perfil == "coordenacao" ? P.PERFIS.coordenacao.pessoa : (P.contas().filter(function (c) { return c.papel == "coordenacao" && P.contaAtiva(c); })[0] || {}).nome || P.PERFIS[P.perfil].pessoa, local: f.local.value, ciencia: null, hist: hist, ct: null, medida: f.medida.value, imped: f.medida.value == "Suspensão" && f.imped.value > HOJE ? f.imped.value : "" });
     V.ocSel = []; P.log("Registrou uma ocorrência" + (RESTRITO[tipo] ? " de acesso restrito" : "")); P.salvar(); V.ocNova = id; P.toast("Ocorrência " + id + " registrada."); P.ir("#/ocorrencias/" + id);
   };
   // guarda de celular
@@ -350,7 +368,7 @@
       (aut && p.dados ? "<div><dt>Pessoa</dt><dd>" + esc(p.dados.nome) + " · " + esc(p.dados.par) + "<br>Documento final " + esc(p.dados.doc) + " · vale até " + fdc(p.dados.val) + (p.dados.ret ? "<br>Retira: " + esc(p.dados.ret.toLowerCase()) + (p.dados.veic ? ", " + esc(p.dados.veic) : "") : "") + (p.dados.obs ? "<br>" + esc(p.dados.obs) : "") + "</dd></div>" : "") + "</dl></section>";
     h += '<section class="cx"><h2>Andamento</h2>';
     if (!pode) h += so();
-    else if (aut && p.status == "Aguardando aprovação") h += '<div class="form"><p>Confira os dados com a família antes de aprovar. Depois de aprovado, a pessoa aparece na lista da portaria.</p><div class="acoes"><button class="bt ok gr" type="button" data-acao="autAprovar" data-id="' + p.id + '">' + ic("check") + 'Aprovar e incluir na ficha</button><button class="bt dc gr" type="button" data-acao="autRecusar" data-id="' + p.id + '">Recusar</button></div></div>';
+    else if (aut && p.status == "Aguardando aprovação") h += '<div class="form"><p>Confira os dados com a família antes de aprovar.</p>' + U.aoSalvar([esc(p.dados.nome) + " passa a aparecer na lista de quem pode buscar " + (p.alunos || [p.aluno]).map(function (id) { return esc(P.primeiro(P.aluno(id).nome)); }).join(" e "), esc(p.solicitante.split(" ")[0]) + " recebe a confirmação no Portal do Aluno e da Família"]) + '<div class="acoes"><button class="bt ok gr" type="button" data-acao="autAprovar" data-id="' + p.id + '">' + ic("check") + 'Aprovar e incluir na ficha</button><button class="bt dc gr" type="button" data-acao="autRecusar" data-id="' + p.id + '">Recusar</button></div></div>';
     else if (!aut && i < 3) h += '<div class="acoes">' + FLUXO_P.slice(i + 1, i + 2).map(function (e) { return '<button class="bt" type="button" data-acao="pMover" data-id="' + p.id + '" data-v="' + e + '">Marcar como ' + e.toLowerCase() + "</button>"; }).join("") + (p.tipo == "Segunda via de boleto" ? '<a class="bt ln" href="https://minhasfaturas.educbank.com.br/" target="_blank" rel="noopener">' + ic("externo") + "Abrir a educbank</a>" : "") + "</div>" +
       '<div class="campo" style="margin-top:14px"><label for="p-resp">Responsável interno</label>' + sel("resp", B.F.filter(function (f) { return f.setor == "Secretaria" || f.setor == "Coordenação"; }).map(function (f) { return f.nome; }), p.resp, "p-resp", ' data-muda="pResp" data-id="' + p.id + '"') + "</div>";
     h += '<ul class="lista" style="margin-top:12px">' + p.hist.slice().reverse().map(function (x) { return '<li><span class="ic ok">' + ic("check") + '</span><div><div class="t">' + esc(x.st) + '</div><div class="d">' + fdc(x.em) + (x.por ? " · " + esc(x.por) : "") + "</div></div></li>"; }).join("") + "</ul></section></div>";
@@ -371,7 +389,7 @@
       '<form class="cx form" data-form="novoP" style="max-width:760px"><div class="busca"><label class="sr" for="np-q">Aluno</label>' + ic("busca") + '<input type="search" id="np-q" data-digita="npBusca" placeholder="Buscar aluno pelo nome" autocomplete="off"></div><div class="res" id="np-res"></div><input type="hidden" name="aluno" id="np-al">' +
       '<fieldset><legend>Tipo</legend>' + opcs("tipo", TIPOS_P.map(function (t) { return t[0]; }), "", ' data-muda="npTipo"') + '</fieldset><p class="nota" id="np-nota"></p>' +
       '<fieldset><legend>Chegou por</legend>' + opcs("canal", ["Balcão", "Telefone", "WhatsApp", "E-mail"], "Balcão") + "</fieldset>" +
-      '<div class="campo"><label for="np-o">Observação (opcional)</label><input type="text" id="np-o" name="obs" autocomplete="off"></div><p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Abrir protocolo</button></form>';
+      '<div class="campo"><label for="np-o">Observação (opcional)</label><input type="text" id="np-o" name="obs" autocomplete="off"></div>' + U.aoSalvar(["a família recebe o protocolo e o prazo no Portal do Aluno e da Família", "o pedido entra na fila da secretaria, com uma pessoa responsável"]) + '<p class="erro" role="alert"></p><button class="bt lj gr" type="submit">Abrir protocolo</button></form>';
   }
   A.npBusca = function (i) { document.getElementById("np-res").innerHTML = buscar(i.value, 5).map(function (a) { return '<button type="button" class="ra" data-acao="npEsc" data-id="' + a.id + '">' + av(a.nome) + "<div><b>" + esc(a.nome) + "</b><small>" + esc(nomeT(a.turma)) + " · " + esc(P.respPrincipal(a).nome) + "</small></div>" + ic("check") + "</button>"; }).join(""); };
   A.npEsc = function (b) { var a = P.aluno(b.dataset.id); document.getElementById("np-al").value = a.id; document.getElementById("np-q").value = a.nome; document.getElementById("np-res").innerHTML = '<p class="nota">Pedido de ' + esc(P.respPrincipal(a).nome) + " para " + esc(a.nome) + ".</p>"; };
