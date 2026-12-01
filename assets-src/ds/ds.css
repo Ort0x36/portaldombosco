@@ -117,6 +117,8 @@
 .ds-ajuda{font-size:var(--fs-apoio);line-height:1.45;color:var(--muted);margin:0}
 .ds-erro{display:flex;gap:6px;align-items:flex-start;font:700 var(--fs-apoio)/1.4 var(--f-tx);color:var(--danger-t);margin:0}
 .ds-erro[hidden]{display:none}
+.ds-campo[data-reserva] .ds-erro{min-height:21px}
+.ds-campo[data-reserva] .ds-erro[hidden]{display:flex;visibility:hidden}
 .ds-erro:before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--danger-t);color:var(--surface);font:800 13px/18px var(--f-tx);text-align:center;margin-top:1px}
 .ds-senha{position:relative}
 .ds-senha input{padding-right:52px}
