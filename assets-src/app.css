@@ -599,3 +599,4 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .perfil-portaria .cx-h a,.perfil-portaria .lk{display:inline-flex;align-items:center}
 .perfil-portaria .opcs span{padding:10px 16px;font-size:16px}
 .perfil-portaria .lista .t a,.perfil-portaria .lista a{display:inline-flex;align-items:center;min-height:48px}
+.kpi.kpi-tx{cursor:default}.kpi.kpi-tx:hover{transform:none}

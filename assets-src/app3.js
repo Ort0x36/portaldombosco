@@ -35,7 +35,7 @@
     if (sub == "atraso") return a ? telaAtraso(a) : telaEscolher("atraso");
     if (sub == "saida") return a ? telaSaida(a) : telaEscolher("saida");
     if (sub == "visitantes") return telaVisitantes();
-    if (sub == "hoje") return telaHoje();
+    if (sub == "hoje") return telaHoje(r);
     V.bq = V.bqModo == "home" ? V.bq : ""; V.bqModo = "home";
     var s = S(), dentro = s.visitantes.filter(function (v) { return !v.saida; }).length;
     var h = ph("Portaria · " + P.fdl(HOJE) + " · " + P.agora(), "Quem está chegando ou saindo?", "Busque o aluno pelo nome ou pela turma.");
@@ -200,7 +200,8 @@
   A.visSaida = function (b) { var v = S().visitantes.filter(function (x) { return x.id == b.dataset.id; })[0]; v.saida = P.agora(); P.log("Registrou a saída de um visitante"); P.salvar(); P.toast("Saída de " + v.nome + " registrada às " + v.saida + "."); P.rerender(true); };
 
   // ----- registros de hoje -----
-  function telaHoje() {
+  function telaHoje(r) {
+    if (r && r.q.f) { V.hojeF = r.q.f; history.replaceState(null, "", "#/portaria/hoje"); }
     var s = S(); V.hojeF = V.hojeF || "tudo";
     var alertas = s.saidas.filter(function (x) { return !x.autorizado; }).length;
     return '<a class="lk" href="#/portaria">Voltar para a portaria</a>' + ph("Portaria · " + P.fdl(HOJE), "Registros de hoje", "Tudo o que a portaria registrou hoje, do mais recente para o mais antigo.") +
@@ -225,8 +226,9 @@
     if (r.seg[0] == "nova" && P.total("ocorrencias")) return telaNovaOc(r);
     if (r.seg[0] == "celular") return telaCelular();
     if (r.seg[0] && oc(r.seg[0])) return telaOc(oc(r.seg[0]));
+    if (r.q.f) { V.ocF = r.q.f; history.replaceState(null, "", "#/ocorrencias"); }
     var s = S(), prof = P.perfil == "professor"; V.ocF = V.ocF || (prof ? "todas" : "abertas");
-    var L = s.ocorrencias.filter(function (o) { return !prof || o.por == P.PERFIS.professor.pessoa; }).filter(function (o) { return V.ocF == "todas" || (V.ocF == "abertas" ? o.status != "Encerrada" : V.ocF == "ciencia" ? o.status == "Família comunicada" && !o.ciencia : o.status == "Encerrada"); });
+    var L = s.ocorrencias.filter(function (o) { return !prof || o.por == P.PERFIS.professor.pessoa; }).filter(function (o) { return V.ocF == "todas" || (V.ocF == "abertas" ? o.status != "Encerrada" : V.ocF == "novas" ? o.status == "Aberta" : V.ocF == "ciencia" ? o.status == "Família comunicada" && !o.ciencia : o.status == "Encerrada"); });
     if (V.ocT) L = L.filter(function (o) { return o.tipo == V.ocT; });
     var rows = L.map(function (o) {
       var al = o.alunos.map(function (id) { return P.aluno(id).nome; }).join(", ");
@@ -235,7 +237,7 @@
     var ab = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }).length, ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length;
     return ph("Coordenação", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") + (P.perfil == "coordenacao" ? U.blocoHoje() : "") +
       abas([["ocorrencias", "Ocorrências"], ["ocorrencias/celular", "Guarda de celular", celVis().filter(function (c) { return c.status == "Guardado"; }).length]], "ocorrencias") +
-      filtros([["abertas", "Em aberto", ab], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
+      filtros([["abertas", "Em aberto", ab], ["novas", "Sem acompanhamento", s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
       '<div class="campo" style="max-width:360px"><label for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div>" +
       '<section class="cx tbx">' + tabela([{ t: "Nº", c: "prim" }, { t: "Data" }, { t: "Aluno(s)" }, { t: "Tipo" }, { t: "Gravidade" }, { t: "Situação" }, { t: "Ciência da família" }], rows, "Nenhuma ocorrência com esse filtro.") + "</section>";
   };

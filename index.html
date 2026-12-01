@@ -871,6 +871,7 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .perfil-portaria .cx-h a,.perfil-portaria .lk{display:inline-flex;align-items:center}
 .perfil-portaria .opcs span{padding:10px 16px;font-size:16px}
 .perfil-portaria .lista .t a,.perfil-portaria .lista a{display:inline-flex;align-items:center;min-height:48px}
+.kpi.kpi-tx{cursor:default}.kpi.kpi-tx:hover{transform:none}
 
 /* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
 .tela-login main,.com-login main{padding:0}
@@ -2160,7 +2161,7 @@ var P = (function () {
   };
   function contagem(alvo) {
     if (alvo == "pedidos") return S.pedidos.filter(function (p) { return (p.status == "Novo" || p.status == "Em andamento" || p.status == "Aguardando aprovação") && p.prazo <= DADOS.addUteis(HOJE, 1); }).length;
-    if (alvo == "ocorrencias") return S.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length;
+    if (alvo == "ocorrencias") return S.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length;  // mesmo número do filtro "Sem acompanhamento" (EQ3)
     if (alvo == "funcionarios" || alvo == "funcionarios/substituicoes") return S.aulas.filter(function (a) { return !a.cobre; }).length;
     if (alvo == "matriculas") return S.leads.filter(function (l) { return l.etapa == "Interessado" && l.novo; }).length;
     return 0;
@@ -2353,15 +2354,16 @@ var P = (function () {
     var tarde = s.atrasos.filter(function (x) { return x.hora >= "12:00"; }).length;
     var abertas = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }), graves = abertas.filter(function (o) { return o.grav == "Grave"; }).length;
     var venc = s.pedidos.filter(vencendo), ausHoje = s.ausencias.filter(function (a) { return a.data <= HOJE && a.ate >= HOJE; }), desc = s.aulas.filter(function (a) { return !a.cobre; });
-    function kpi(v, r, sub, href, cls) { return '<a class="kpi ' + (cls || "") + '" href="' + href + '"><span class="v" data-conta="' + v + '">' + v + '</span><span class="r">' + r + "</span><small>" + sub + "</small></a>"; }
+    // EQ3: cada número abre a lista filtrada pelo mesmo critério que contou; sem lista com esse filtro, o número vira texto
+    function kpi(v, r, sub, href, cls) { var tag = href ? "a" : "div"; return "<" + tag + ' class="kpi ' + (cls || "") + (href ? "" : " kpi-tx") + '"' + (href ? ' href="' + href + '"' : "") + '><span class="v" data-conta="' + v + '">' + v + '</span><span class="r">' + r + "</span><small>" + sub + "</small></" + tag + ">"; }
     var h = ph("Direção · " + fdl(HOJE), "Painel do dia", "O que está acontecendo na escola agora, com os números de matrícula e rematrícula de 2027.");
     h += '<section class="kpis k7" aria-label="Hoje na escola">' +
-      kpi(tot - faltas - saidas, "Presentes (estimativa)", "de " + tot + " alunos, menos faltas avisadas e saídas", "#/alunos", "ok") +
-      kpi(s.atrasos.length, "Atrasos hoje", tarde ? tarde + " no turno da tarde" : "todos no turno da manhã", "#/portaria/hoje", s.atrasos.length > 6 ? "al" : "") +
-      kpi(saidas, "Saídas antecipadas", "com autorizado conferido", "#/portaria/hoje") +
-      kpi(abertas.length, "Ocorrências abertas", graves ? P.plural(graves, "grave", "graves") : "nenhuma grave", "#/ocorrencias", graves ? "al" : "") +
+      kpi(tot - faltas - saidas, "Presentes (estimativa)", "de " + tot + " alunos, menos faltas avisadas e saídas", "", "ok") +
+      kpi(s.atrasos.length, "Atrasos hoje", tarde ? tarde + " no turno da tarde" : "todos no turno da manhã", "#/portaria/hoje?f=atraso", s.atrasos.length > 6 ? "al" : "") +
+      kpi(saidas, "Saídas antecipadas", "com autorizado conferido", "#/portaria/hoje?f=saida") +
+      kpi(abertas.length, "Ocorrências abertas", graves ? P.plural(graves, "grave", "graves") : "nenhuma grave", "#/ocorrencias?f=abertas", graves ? "al" : "") +
       kpi(venc.length, "Pedidos vencendo", "prazo até amanhã ou vencido", "#/pedidos?f=vencendo", venc.length ? "al" : "") +
-      kpi(ausHoje.length, "Funcionários ausentes", "atestados e faltas de hoje", "#/funcionarios/ausencias") +
+      kpi(ausHoje.length, "Funcionários ausentes", "atestados e faltas de hoje", "#/funcionarios/ausencias?quando=hoje") +
       kpi(desc.length, "Aulas sem professor", desc.length ? "precisam de substituto" : "todas cobertas", "#/funcionarios/substituicoes", desc.length ? "pe" : "ok") +
       "</section>";
     // funil e vagas
@@ -2837,7 +2839,7 @@ var P = (function () {
     if (sub == "atraso") return a ? telaAtraso(a) : telaEscolher("atraso");
     if (sub == "saida") return a ? telaSaida(a) : telaEscolher("saida");
     if (sub == "visitantes") return telaVisitantes();
-    if (sub == "hoje") return telaHoje();
+    if (sub == "hoje") return telaHoje(r);
     V.bq = V.bqModo == "home" ? V.bq : ""; V.bqModo = "home";
     var s = S(), dentro = s.visitantes.filter(function (v) { return !v.saida; }).length;
     var h = ph("Portaria · " + P.fdl(HOJE) + " · " + P.agora(), "Quem está chegando ou saindo?", "Busque o aluno pelo nome ou pela turma.");
@@ -3002,7 +3004,8 @@ var P = (function () {
   A.visSaida = function (b) { var v = S().visitantes.filter(function (x) { return x.id == b.dataset.id; })[0]; v.saida = P.agora(); P.log("Registrou a saída de um visitante"); P.salvar(); P.toast("Saída de " + v.nome + " registrada às " + v.saida + "."); P.rerender(true); };
 
   // ----- registros de hoje -----
-  function telaHoje() {
+  function telaHoje(r) {
+    if (r && r.q.f) { V.hojeF = r.q.f; history.replaceState(null, "", "#/portaria/hoje"); }
     var s = S(); V.hojeF = V.hojeF || "tudo";
     var alertas = s.saidas.filter(function (x) { return !x.autorizado; }).length;
     return '<a class="lk" href="#/portaria">Voltar para a portaria</a>' + ph("Portaria · " + P.fdl(HOJE), "Registros de hoje", "Tudo o que a portaria registrou hoje, do mais recente para o mais antigo.") +
@@ -3027,8 +3030,9 @@ var P = (function () {
     if (r.seg[0] == "nova" && P.total("ocorrencias")) return telaNovaOc(r);
     if (r.seg[0] == "celular") return telaCelular();
     if (r.seg[0] && oc(r.seg[0])) return telaOc(oc(r.seg[0]));
+    if (r.q.f) { V.ocF = r.q.f; history.replaceState(null, "", "#/ocorrencias"); }
     var s = S(), prof = P.perfil == "professor"; V.ocF = V.ocF || (prof ? "todas" : "abertas");
-    var L = s.ocorrencias.filter(function (o) { return !prof || o.por == P.PERFIS.professor.pessoa; }).filter(function (o) { return V.ocF == "todas" || (V.ocF == "abertas" ? o.status != "Encerrada" : V.ocF == "ciencia" ? o.status == "Família comunicada" && !o.ciencia : o.status == "Encerrada"); });
+    var L = s.ocorrencias.filter(function (o) { return !prof || o.por == P.PERFIS.professor.pessoa; }).filter(function (o) { return V.ocF == "todas" || (V.ocF == "abertas" ? o.status != "Encerrada" : V.ocF == "novas" ? o.status == "Aberta" : V.ocF == "ciencia" ? o.status == "Família comunicada" && !o.ciencia : o.status == "Encerrada"); });
     if (V.ocT) L = L.filter(function (o) { return o.tipo == V.ocT; });
     var rows = L.map(function (o) {
       var al = o.alunos.map(function (id) { return P.aluno(id).nome; }).join(", ");
@@ -3037,7 +3041,7 @@ var P = (function () {
     var ab = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }).length, ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length;
     return ph("Coordenação", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") + (P.perfil == "coordenacao" ? U.blocoHoje() : "") +
       abas([["ocorrencias", "Ocorrências"], ["ocorrencias/celular", "Guarda de celular", celVis().filter(function (c) { return c.status == "Guardado"; }).length]], "ocorrencias") +
-      filtros([["abertas", "Em aberto", ab], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
+      filtros([["abertas", "Em aberto", ab], ["novas", "Sem acompanhamento", s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
       '<div class="campo" style="max-width:360px"><label for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div>" +
       '<section class="cx tbx">' + tabela([{ t: "Nº", c: "prim" }, { t: "Data" }, { t: "Aluno(s)" }, { t: "Tipo" }, { t: "Gravidade" }, { t: "Situação" }, { t: "Ciência da família" }], rows, "Nenhuma ocorrência com esse filtro.") + "</section>";
   };
@@ -3255,7 +3259,7 @@ var P = (function () {
   T.funcionarios = function (r) {
     var sub = r.seg[0] || "";
     if (P.perfil != "direcao" && ["ausencias", "substituicoes", "escala"].indexOf(sub) < 0) sub = "substituicoes";
-    if (sub == "ausencias") return telaAus();
+    if (sub == "ausencias") return telaAus(r.q.quando == "hoje");
     if (sub == "substituicoes") return telaSub();
     if (sub == "documentos") return telaDocs();
     if (sub == "escala") return telaEscala();
@@ -3291,7 +3295,7 @@ var P = (function () {
     if (a.entregue) { var h = (Date.parse(a.entregue.replace(" ", "T")) - Date.parse(a.data + "T07:00")) / 36e5; return st("Entregue " + fd(a.entregue) + (h <= 48 ? ", no prazo" : ", fora do prazo"), h <= 48 ? "ok" : "al"); }
     return st("Pendente: entregar até " + fd(DADOS.addDias(a.data, 2)), "al");
   }
-  function telaAus() {
+  function telaAus(soHoje) {
     var s = S(), pode = P.perfil == "direcao", hoje = s.ausencias.filter(function (a) { return a.data <= HOJE && a.ate >= HOJE; }), ant = s.ausencias.filter(function (a) { return !(a.data <= HOJE && a.ate >= HOJE); });
     var cols = [{ t: "Funcionário", c: "prim" }, { t: "Tipo" }, { t: "Período" }, { t: "Atestado (48 h)" }, { t: "Observação" }];
     var row = function (a) { var f = P.func(a.func); return { cells: [pes(f.nome, esc(f.cargo)), esc(a.tipo), fd(a.data) + (a.ate != a.data ? " a " + fd(a.ate) : ""), atestadoTxt(a), esc(a.obs || "")] }; };
@@ -3300,7 +3304,8 @@ var P = (function () {
     if (pd && P.contaAtiva(pd)) h += '<div class="alerta al" role="alert"><h3>Encerrar o acesso de ' + esc(pd.nome) + ' agora?</h3><p>' + esc(pd.nome.split(" ")[0]) + ' foi registrada como desligada, mas a conta dela no portal continua ativa. Encerrar agora bloqueia a entrada e passa as pendências para outra pessoa.</p><div class="acoes"><a class="bt pe" href="#/config/contas/' + pd.id + '/encerrar">Encerrar o acesso agora</a><button class="bt dc" type="button" data-acao="deslDepois">Depois</button></div></div>';
     h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Hoje (' + hoje.length + ")</h2>" + tabela(cols, hoje.map(row), "Ninguém ausente hoje.") + "</section>";
     if (pode) h += '<form class="cx form" data-form="ausencia" style="max-width:860px"><h2>Registrar ausência</h2><div class="campo"><label for="au-f">Funcionário</label>' + sel("func", B.F.map(function (f) { return [f.id, f.nome + " · " + f.cargo]; }), "", "au-f") + '</div><fieldset><legend>Tipo</legend>' + opcs("tipo", ["Atestado médico", "Consulta médica", "Falta justificada", "Falta sem justificativa", "Luto ou casamento", "Desligamento"], "Atestado médico") + '</fieldset><div class="linha2"><div class="campo"><label for="au-d">De</label><input type="date" id="au-d" name="de" value="' + HOJE + '"></div><div class="campo"><label for="au-a">Até</label><input type="date" id="au-a" name="ate" value="' + HOJE + '"></div></div><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="entregue" style="width:24px;height:24px;flex:none">Atestado já entregue</label><div class="campo"><label for="au-o">Observação (opcional)</label><input type="text" id="au-o" name="obs" autocomplete="off"></div><p class="nota">Se for professor, as aulas de hoje aparecem em Substituições para alguém cobrir.</p><button class="bt lj gr" type="submit">Registrar ausência</button></form>';
-    h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Antes de hoje</h2>' + tabela(cols, ant.map(row)) + "</section>";
+    if (soHoje) h += '<p><a class="lk" href="#/funcionarios/ausencias">Ver também as ausências anteriores</a></p>';
+    else h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Antes de hoje</h2>' + tabela(cols, ant.map(row)) + "</section>";
     return h;
   }
   F.ausencia = function (f) {
@@ -3836,8 +3841,8 @@ var P = (function () {
       var au = s.pedidos.filter(function (p) { return p.tipo == "Inclusão de autorizado" && p.status == "Aguardando aprovação"; }).length; add(au, "al", "alunos", P.plural(au, "autorizado para aprovar", "autorizados para aprovar"), "Pedidos das famílias pelo Portal da Família.", "#/pedidos?f=autorizados");
       var lp = s.leads.filter(function (l) { return l.etapa != "Matriculado" && l.data <= HOJE; }).length; add(lp, "", "matriculas", P.plural(lp, "família para responder hoje", "famílias para responder hoje"), "Em Matrículas 2027, Precisa de ação.", "#/matriculas");
     } else if (pf == "coordenacao") {
-      var ab = s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length; add(ab, "pe", "ocorrencias", P.plural(ab, "ocorrência aberta", "ocorrências abertas"), "Ainda sem acompanhamento.", "#/ocorrencias");
-      var ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length; add(ci, "al", "ocorrencias", P.plural(ci, "família sem ciência", "famílias sem ciência"), "Ocorrências comunicadas e ainda não lidas.", "#/ocorrencias");
+      var ab = s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length; add(ab, "pe", "ocorrencias", P.plural(ab, "ocorrência aberta", "ocorrências abertas"), "Ainda sem acompanhamento.", "#/ocorrencias?f=novas");
+      var ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length; add(ci, "al", "ocorrencias", P.plural(ci, "família sem ciência", "famílias sem ciência"), "Ocorrências comunicadas e ainda não lidas.", "#/ocorrencias?f=ciencia");
       var de = s.aulas.filter(function (a) { return !a.cobre; }).length; add(de, "pe", "funcionarios", P.plural(de, "aula sem professor", "aulas sem professor"), "Escolha quem cobre.", "#/funcionarios/substituicoes");
       var ba = B.A.filter(function (a) { return a.faltasSeg && !(s.buscaAtiva || {})[a.id]; }).length; add(ba, "al", "busca", P.plural(ba, "aluno faltando há dias", "alunos faltando há dias"), "Busca ativa: falar com a família.", "#/alunos/busca-ativa");
     } else if (pf == "portaria") {

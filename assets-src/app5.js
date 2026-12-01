@@ -291,8 +291,8 @@
       var au = s.pedidos.filter(function (p) { return p.tipo == "Inclusão de autorizado" && p.status == "Aguardando aprovação"; }).length; add(au, "al", "alunos", P.plural(au, "autorizado para aprovar", "autorizados para aprovar"), "Pedidos das famílias pelo Portal da Família.", "#/pedidos?f=autorizados");
       var lp = s.leads.filter(function (l) { return l.etapa != "Matriculado" && l.data <= HOJE; }).length; add(lp, "", "matriculas", P.plural(lp, "família para responder hoje", "famílias para responder hoje"), "Em Matrículas 2027, Precisa de ação.", "#/matriculas");
     } else if (pf == "coordenacao") {
-      var ab = s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length; add(ab, "pe", "ocorrencias", P.plural(ab, "ocorrência aberta", "ocorrências abertas"), "Ainda sem acompanhamento.", "#/ocorrencias");
-      var ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length; add(ci, "al", "ocorrencias", P.plural(ci, "família sem ciência", "famílias sem ciência"), "Ocorrências comunicadas e ainda não lidas.", "#/ocorrencias");
+      var ab = s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length; add(ab, "pe", "ocorrencias", P.plural(ab, "ocorrência aberta", "ocorrências abertas"), "Ainda sem acompanhamento.", "#/ocorrencias?f=novas");
+      var ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length; add(ci, "al", "ocorrencias", P.plural(ci, "família sem ciência", "famílias sem ciência"), "Ocorrências comunicadas e ainda não lidas.", "#/ocorrencias?f=ciencia");
       var de = s.aulas.filter(function (a) { return !a.cobre; }).length; add(de, "pe", "funcionarios", P.plural(de, "aula sem professor", "aulas sem professor"), "Escolha quem cobre.", "#/funcionarios/substituicoes");
       var ba = B.A.filter(function (a) { return a.faltasSeg && !(s.buscaAtiva || {})[a.id]; }).length; add(ba, "al", "busca", P.plural(ba, "aluno faltando há dias", "alunos faltando há dias"), "Busca ativa: falar com a família.", "#/alunos/busca-ativa");
     } else if (pf == "portaria") {

@@ -72,15 +72,16 @@
     var tarde = s.atrasos.filter(function (x) { return x.hora >= "12:00"; }).length;
     var abertas = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }), graves = abertas.filter(function (o) { return o.grav == "Grave"; }).length;
     var venc = s.pedidos.filter(vencendo), ausHoje = s.ausencias.filter(function (a) { return a.data <= HOJE && a.ate >= HOJE; }), desc = s.aulas.filter(function (a) { return !a.cobre; });
-    function kpi(v, r, sub, href, cls) { return '<a class="kpi ' + (cls || "") + '" href="' + href + '"><span class="v" data-conta="' + v + '">' + v + '</span><span class="r">' + r + "</span><small>" + sub + "</small></a>"; }
+    // EQ3: cada número abre a lista filtrada pelo mesmo critério que contou; sem lista com esse filtro, o número vira texto
+    function kpi(v, r, sub, href, cls) { var tag = href ? "a" : "div"; return "<" + tag + ' class="kpi ' + (cls || "") + (href ? "" : " kpi-tx") + '"' + (href ? ' href="' + href + '"' : "") + '><span class="v" data-conta="' + v + '">' + v + '</span><span class="r">' + r + "</span><small>" + sub + "</small></" + tag + ">"; }
     var h = ph("Direção · " + fdl(HOJE), "Painel do dia", "O que está acontecendo na escola agora, com os números de matrícula e rematrícula de 2027.");
     h += '<section class="kpis k7" aria-label="Hoje na escola">' +
-      kpi(tot - faltas - saidas, "Presentes (estimativa)", "de " + tot + " alunos, menos faltas avisadas e saídas", "#/alunos", "ok") +
-      kpi(s.atrasos.length, "Atrasos hoje", tarde ? tarde + " no turno da tarde" : "todos no turno da manhã", "#/portaria/hoje", s.atrasos.length > 6 ? "al" : "") +
-      kpi(saidas, "Saídas antecipadas", "com autorizado conferido", "#/portaria/hoje") +
-      kpi(abertas.length, "Ocorrências abertas", graves ? P.plural(graves, "grave", "graves") : "nenhuma grave", "#/ocorrencias", graves ? "al" : "") +
+      kpi(tot - faltas - saidas, "Presentes (estimativa)", "de " + tot + " alunos, menos faltas avisadas e saídas", "", "ok") +
+      kpi(s.atrasos.length, "Atrasos hoje", tarde ? tarde + " no turno da tarde" : "todos no turno da manhã", "#/portaria/hoje?f=atraso", s.atrasos.length > 6 ? "al" : "") +
+      kpi(saidas, "Saídas antecipadas", "com autorizado conferido", "#/portaria/hoje?f=saida") +
+      kpi(abertas.length, "Ocorrências abertas", graves ? P.plural(graves, "grave", "graves") : "nenhuma grave", "#/ocorrencias?f=abertas", graves ? "al" : "") +
       kpi(venc.length, "Pedidos vencendo", "prazo até amanhã ou vencido", "#/pedidos?f=vencendo", venc.length ? "al" : "") +
-      kpi(ausHoje.length, "Funcionários ausentes", "atestados e faltas de hoje", "#/funcionarios/ausencias") +
+      kpi(ausHoje.length, "Funcionários ausentes", "atestados e faltas de hoje", "#/funcionarios/ausencias?quando=hoje") +
       kpi(desc.length, "Aulas sem professor", desc.length ? "precisam de substituto" : "todas cobertas", "#/funcionarios/substituicoes", desc.length ? "pe" : "ok") +
       "</section>";
     // funil e vagas

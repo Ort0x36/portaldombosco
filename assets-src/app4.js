@@ -18,7 +18,7 @@
   T.funcionarios = function (r) {
     var sub = r.seg[0] || "";
     if (P.perfil != "direcao" && ["ausencias", "substituicoes", "escala"].indexOf(sub) < 0) sub = "substituicoes";
-    if (sub == "ausencias") return telaAus();
+    if (sub == "ausencias") return telaAus(r.q.quando == "hoje");
     if (sub == "substituicoes") return telaSub();
     if (sub == "documentos") return telaDocs();
     if (sub == "escala") return telaEscala();
@@ -54,7 +54,7 @@
     if (a.entregue) { var h = (Date.parse(a.entregue.replace(" ", "T")) - Date.parse(a.data + "T07:00")) / 36e5; return st("Entregue " + fd(a.entregue) + (h <= 48 ? ", no prazo" : ", fora do prazo"), h <= 48 ? "ok" : "al"); }
     return st("Pendente: entregar até " + fd(DADOS.addDias(a.data, 2)), "al");
   }
-  function telaAus() {
+  function telaAus(soHoje) {
     var s = S(), pode = P.perfil == "direcao", hoje = s.ausencias.filter(function (a) { return a.data <= HOJE && a.ate >= HOJE; }), ant = s.ausencias.filter(function (a) { return !(a.data <= HOJE && a.ate >= HOJE); });
     var cols = [{ t: "Funcionário", c: "prim" }, { t: "Tipo" }, { t: "Período" }, { t: "Atestado (48 h)" }, { t: "Observação" }];
     var row = function (a) { var f = P.func(a.func); return { cells: [pes(f.nome, esc(f.cargo)), esc(a.tipo), fd(a.data) + (a.ate != a.data ? " a " + fd(a.ate) : ""), atestadoTxt(a), esc(a.obs || "")] }; };
@@ -63,7 +63,8 @@
     if (pd && P.contaAtiva(pd)) h += '<div class="alerta al" role="alert"><h3>Encerrar o acesso de ' + esc(pd.nome) + ' agora?</h3><p>' + esc(pd.nome.split(" ")[0]) + ' foi registrada como desligada, mas a conta dela no portal continua ativa. Encerrar agora bloqueia a entrada e passa as pendências para outra pessoa.</p><div class="acoes"><a class="bt pe" href="#/config/contas/' + pd.id + '/encerrar">Encerrar o acesso agora</a><button class="bt dc" type="button" data-acao="deslDepois">Depois</button></div></div>';
     h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Hoje (' + hoje.length + ")</h2>" + tabela(cols, hoje.map(row), "Ninguém ausente hoje.") + "</section>";
     if (pode) h += '<form class="cx form" data-form="ausencia" style="max-width:860px"><h2>Registrar ausência</h2><div class="campo"><label for="au-f">Funcionário</label>' + sel("func", B.F.map(function (f) { return [f.id, f.nome + " · " + f.cargo]; }), "", "au-f") + '</div><fieldset><legend>Tipo</legend>' + opcs("tipo", ["Atestado médico", "Consulta médica", "Falta justificada", "Falta sem justificativa", "Luto ou casamento", "Desligamento"], "Atestado médico") + '</fieldset><div class="linha2"><div class="campo"><label for="au-d">De</label><input type="date" id="au-d" name="de" value="' + HOJE + '"></div><div class="campo"><label for="au-a">Até</label><input type="date" id="au-a" name="ate" value="' + HOJE + '"></div></div><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="entregue" style="width:24px;height:24px;flex:none">Atestado já entregue</label><div class="campo"><label for="au-o">Observação (opcional)</label><input type="text" id="au-o" name="obs" autocomplete="off"></div><p class="nota">Se for professor, as aulas de hoje aparecem em Substituições para alguém cobrir.</p><button class="bt lj gr" type="submit">Registrar ausência</button></form>';
-    h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Antes de hoje</h2>' + tabela(cols, ant.map(row)) + "</section>";
+    if (soHoje) h += '<p><a class="lk" href="#/funcionarios/ausencias">Ver também as ausências anteriores</a></p>';
+    else h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Antes de hoje</h2>' + tabela(cols, ant.map(row)) + "</section>";
     return h;
   }
   F.ausencia = function (f) {

@@ -227,7 +227,7 @@ var P = (function () {
   };
   function contagem(alvo) {
     if (alvo == "pedidos") return S.pedidos.filter(function (p) { return (p.status == "Novo" || p.status == "Em andamento" || p.status == "Aguardando aprovação") && p.prazo <= DADOS.addUteis(HOJE, 1); }).length;
-    if (alvo == "ocorrencias") return S.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length;
+    if (alvo == "ocorrencias") return S.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length;  // mesmo número do filtro "Sem acompanhamento" (EQ3)
     if (alvo == "funcionarios" || alvo == "funcionarios/substituicoes") return S.aulas.filter(function (a) { return !a.cobre; }).length;
     if (alvo == "matriculas") return S.leads.filter(function (l) { return l.etapa == "Interessado" && l.novo; }).length;
     return 0;
