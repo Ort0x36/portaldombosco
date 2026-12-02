@@ -183,8 +183,10 @@ var P = (function () {
       history.replaceState(null, "", dest); r = rota();
     }
     var mod = r.mod == "turmas" ? "alunos" : r.mod;
+    var semSessao = !conta;  // ninguém tinha entrado: a prévia é que coloca uma conta na sessão
     if (!perfil) setPerfil(PADRAO[r.mod] || "direcao");
-    if (r.q.lead && mod == "matriculas" && (!pode("matriculas") || !conta)) { if (perfil != "secretaria" || !conta) trocouSec = true; setPerfil("secretaria"); } // pedido vindo do site abre sempre na secretaria
+    // pedido vindo do site abre sempre na secretaria; o aviso aparece sempre que a prévia pôs a Secretaria na sessão (inclusive sem sessão anterior)
+    if (r.q.lead && mod == "matriculas" && (!pode("matriculas") || semSessao)) { trocouSec = true; setPerfil("secretaria"); }
     ent.hidden = true; app.hidden = false; body.classList.toggle("perfil-portaria", perfil == "portaria"); body.classList.add("com-perfil"); body.classList.remove("sem-perfil"); body.classList.remove("tela-login");
     montarMenu(); atualizarAcoes();
     var html;
