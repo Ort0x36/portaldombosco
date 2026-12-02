@@ -120,7 +120,8 @@ var P = (function () {
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
   function vinculoEnc(a, nome) { return ((S.vinculosEnc || {})[a.id] || []).filter(function (x) { return x.resp == nome; })[0] || null; }
-  function ativo(a) { return !(S.inativos || {})[a.id]; }
+  function ativo(a) { return !(S.inativos || {})[a.id] && !a.futuro; }  // futuro: matriculado para 2027, ainda não está na escola
+  function addAluno(a) { if (!AL[a.id]) { B.A.push(a); AL[a.id] = a; } }
   function auts(a) { return a.aut.concat(S.autExtra[a.id] || []).filter(function (u) { return !vinculoEnc(a, u.nome); }); }
   function autVencida(u) { return u.val && u.val < HOJE; }
   function seq() { S.seq = (S.seq || 500) + 1; return S.seq; }
@@ -260,7 +261,7 @@ var P = (function () {
   var setMenu = function () { };
   function fecharMenu() { setMenu(false); }
   function iniciarMenu() {
-    var bt = document.querySelector(".menu-bt"), m = document.getElementById("menu"), hd = document.querySelector("header"), H = document.documentElement, topo = document.querySelector(".topo");
+    var bt = document.querySelector(".menu-bt"), m = document.getElementById("menu"), hd = document.getElementById("hd"), H = document.documentElement, topo = document.querySelector(".topo");
     function alt() { H.style.setProperty("--hh", hd.getBoundingClientRect().height + "px"); H.style.setProperty("--th", topo.getBoundingClientRect().height + "px"); }
     var Y = 0, trav = false;
     function trava(on) {
@@ -358,6 +359,6 @@ var P = (function () {
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
     vinculoEnc: vinculoEnc, ativo: ativo, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
-    aoRender: function (f) { depois.push(f); }, addFunc: addFunc, reduz: reduz, get: function () { return S; }
+    aoRender: function (f) { depois.push(f); }, addFunc: addFunc, addAluno: addAluno, reduz: reduz, get: function () { return S; }
   };
 })();

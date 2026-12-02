@@ -59,6 +59,7 @@
     s.leads.forEach(function (l) { var i = ETAPAS.indexOf(l.etapa); if (i < 3) return; l.filhos.forEach(function (f) { var t = alvo(serie27(f.serie), l.per == "Tarde" ? "Tarde" : "Manhã"); if (!t) return; if (i >= 5) R[t.id].novos++; else R[t.id].res++; }); });
     return R;
   }
+  P.U.vagas27 = vagas27;
   function remCont() { var c = { "Confirmada": 0, "Pendente": 0, "Não volta": 0 }; for (var k in S().rematr) c[S().rematr[k].st]++; return c; }
   function docsEquipe() { var L = []; B.F.forEach(function (f) { f.docs.forEach(function (d) { var dd = P.difDias(d.val); L.push({ f: f, d: d, s: dd < 0 ? "Vencido" : dd <= 30 ? "Vence em 30 dias" : "Em dia" }); }); }); return L; }
   // faltas: 30% dos 25% permitidos (LDB, art. 12, VIII). Leitura a confirmar com a secretaria e a supervisão de ensino.
@@ -174,6 +175,7 @@
     var sub = r.seg[0];
     if (sub == "vagas") return telaVagas();
     if (sub == "rematricula") return telaRemat();
+    if (sub == "lead" && lead(r.seg[1]) && r.seg[2] == "concluir" && T.concluirLead) return T.concluirLead(lead(r.seg[1]));
     if (sub == "lead" && lead(r.seg[1])) return telaLead(lead(r.seg[1]));
     if (sub == "novo" && P.total("matriculas")) return telaNovoLead();
     return telaFunil();
@@ -242,6 +244,7 @@
       '<span class="lr-p' + (atr ? " atr" : "") + '">' + esc(l.prox) + " · <b>" + rel(l.data) + "</b></span></a>" +
       '<div class="lr-d">' + etq(l.etapa) + (pode && i < 6 ? '<button class="bt dc lr-b" type="button" data-acao="avancar" data-id="' + l.id + '" aria-label="Avançar ' + esc(l.resp) + " para " + ETAPAS[i + 1] + '">Avançar ' + ic("seta") + "</button>" : "") + "</div></li>";
   }
+  P.U.moverLead = function (l, e) { moverLead(l, e); };
   function moverLead(l, etapa) {
     var i = ETAPAS.indexOf(etapa); if (i < 0 || l.etapa == etapa) return;
     l.etapa = etapa; l.novo = false; l.prox = PROX[i]; l.data = i == 1 ? DADOS.addUteis(HOJE, 2) : DADOS.addUteis(HOJE, 1);
@@ -266,6 +269,7 @@
   A.avancar = function (b) {
     var l = lead(b.dataset.id); if (!l) return;
     var i = ETAPAS.indexOf(l.etapa); if (i >= 6) return;
+    if (i == 5 && T.concluirLead && P.total("matriculas")) { P.ir("#/matriculas/lead/" + l.id + "/concluir"); return; }  // Contrato -> Matriculado: concluir a matrícula cria o aluno
     var el = document.getElementById("ld-" + l.id), r0 = el.getBoundingClientRect();
     moverLead(l, ETAPAS[i + 1]);
     document.getElementById("m-lista").innerHTML = listaFunil();
@@ -316,6 +320,7 @@
   };
   F.etapaLead = function (f) {
     var l = lead(f.dataset.id), e = f.etapa.value;
+    if (e == "Matriculado" && l.etapa != "Matriculado" && T.concluirLead && !(l.alunos || []).length) { P.ir("#/matriculas/lead/" + l.id + "/concluir"); return; }  // virar Matriculado cria o aluno
     if (e != l.etapa) moverLead(l, e);
     l.prox = f.prox.value.trim() || l.prox; if (f.data.value) l.data = f.data.value;
     P.log("Atualizou o próximo passo de uma família"); P.salvar(); P.toast("Cartão atualizado."); P.rerender(true);
@@ -378,6 +383,7 @@
   T.alunos = function (r) {
     if (r.seg[0] == "turmas") return r.seg[1] && P.turma(r.seg[1]) ? telaTurma(P.turma(r.seg[1])) : telaTurmas();
     if (r.seg[0] == "busca-ativa") return telaBusca();
+    if (r.seg[0] == "novo" && T.novoAluno) return T.novoAluno();
     if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarAluno) return T.desativarAluno(P.aluno(r.seg[0]));
     if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "financeiro") {  // decisão 6: o endereço do financeiro também respeita o perfil
       if (!veFin()) return DS.cabecalho({ area: "Alunos e turmas", titulo: "Financeiro do aluno", trilha: [{ rotulo: "Alunos e turmas", href: "#/alunos" }, { rotulo: P.aluno(r.seg[0]).nome, href: "#/alunos/" + r.seg[0] }, { rotulo: "Financeiro" }] }) + DS.vazio({ tom: "bloqueio", titulo: "O financeiro fica com a direção e a secretaria", texto: "A coordenação vê a vida escolar do aluno, mas não a situação das mensalidades.", acao: DS.botao({ rotulo: "Voltar para a ficha", tipo: "secundario", href: "#/alunos/" + r.seg[0] }) });
@@ -388,7 +394,7 @@
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
     var segs = [["", "Todos os segmentos"]].concat(Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }));
     var tur = [["", "Todas as turmas"]].concat(B.T.filter(function (t) { return !V.alSeg || t.seg == V.alSeg; }).map(function (t) { return [t.id, t.nome]; }));
-    return ph("Alunos e turmas", "Alunos e turmas", B.A.length + " alunos em 30 turmas. Toque no aluno para ver a ficha com responsáveis, autorizados de busca, saúde e documentos.") +
+    return ph("Alunos e turmas", "Alunos e turmas", B.A.filter(P.ativo).length + " alunos em 30 turmas. Toque no aluno para ver a ficha com responsáveis, autorizados de busca, saúde e documentos.", (P.perfil == "direcao" || P.perfil == "secretaria") ? DS.botao({ rotulo: "Cadastrar aluno", tipo: "primario", href: "#/alunos/novo", icone: "mais" }) : "") +
       abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa"]], "alunos") +
       '<div class="busca"><label class="sr" for="al-q">Buscar aluno</label>' + ic("busca") + '<input type="search" id="al-q" placeholder="Buscar pelo nome do aluno ou do responsável" data-digita="alBusca" value="' + esc(V.alQ || "") + '" autocomplete="off"></div>' +
       '<div class="linha2"><div class="campo"><label for="al-seg">Segmento</label>' + sel("seg", segs, V.alSeg || "", "al-seg", ' data-muda="alSeg"') + '</div><div class="campo"><label for="al-tu">Turma</label>' + sel("tu", tur, V.alTu || "", "al-tu", ' data-muda="alTu"') + "</div></div>" +
@@ -409,7 +415,7 @@
   }
   function listaAlunos() {
     var q = norm(V.alQ);
-    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) : P.ativo(a)) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
+    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) && !a.futuro : P.ativo(a) || a.futuro) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
     var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span class="ds-grupo" style="justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
     return '<p class="nota" style="margin-bottom:8px">' + P.plural(L.length, "aluno encontrado", "alunos encontrados") + "</p>" + tabela([{ t: "Aluno", c: "prim" }, { t: "Turma" }, { t: "Responsável" }, { t: "Atenção" }], rows, "Nenhum aluno encontrado.") + (L.length > V.alN ? '<p style="margin-top:12px"><button class="bt ln" type="button" data-acao="alMais">Mostrar mais (' + (L.length - V.alN) + " restantes)</button></p>" : "");
   }
@@ -458,8 +464,9 @@
     var ab = V.fichaAba || "visao", resp = P.respPrincipal(a), fin = a.resp.filter(function (r) { return r.fin; })[0] || a.resp[0];
     var ocAb = s.ocorrencias.filter(function (o) { return o.alunos.indexOf(a.id) > -1 && o.status != "Encerrada"; }).length;
     var h = DS.trilha([{ rotulo: "Alunos e turmas", href: "#/alunos" }].concat(V.fichaDeTurma && V.fichaDeTurma == a.turma ? [{ rotulo: nomeT(a.turma), href: "#/alunos/turmas/" + a.turma }] : []).concat([{ rotulo: a.nome }]));
-    h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
+    h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (a.novo ? st(a.futuro ? "Novo · começa em 2027" : "Novo", "in") : rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
     if (T.alunoStatus) h += T.alunoStatus(a);
+    if (T.notaNovo) h += T.notaNovo(a);
     h += '<div class="kpis"><div class="kpi ' + (a.faltas >= LIM_FALTAS ? "pe" : "ok") + '"><span class="v">' + String(Math.round((100 - a.faltas) * 10) / 10).replace(".", ",") + '%</span><span class="r">Frequência</span><small>' + String(a.faltas).replace(".", ",") + '% de faltas no ano</small></div><div class="kpi ' + ((s.atrasosMes[a.id] || 0) >= 3 ? "al" : "") + '"><span class="v">' + (s.atrasosMes[a.id] || 0) + '</span><span class="r">Atrasos no mês</span><small>registrados pela portaria</small></div><div class="kpi ' + (ocAb ? "al" : "") + '"><span class="v">' + ocAb + '</span><span class="r">Ocorrências abertas</span><small>coordenação</small></div>' + (veFin() ? '<div class="kpi"><span class="v" style="font-size:30px">Em dia</span><span class="r">Financeiro</span><small>na educbank (exemplo)</small></div>' : "") + '</div>';
     h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"]].concat(veFin() ? [["financeiro", "Financeiro"]] : []).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {

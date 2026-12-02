@@ -24,7 +24,7 @@
 .lg-tt .lead{color:#C9D6EA;font-size:18px;line-height:1.55;max-width:44ch}
 .lg-cr{position:relative;z-index:2;font-size:14px;color:#AFC0DA}
 .lg-dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
-@media (min-width:900px){.tela-login header{display:none}}
+@media (min-width:900px){.tela-login #hd{display:none}}
 @media (max-width:899px){
  .lg-1{grid-template-columns:minmax(0,1fr)}
  .lg-pn{padding:22px 20px 26px;gap:12px}

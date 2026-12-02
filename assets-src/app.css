@@ -25,8 +25,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .topo{position:sticky;top:0;z-index:30}
 .faixa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:4px 16px;background:var(--marinhoD);color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;text-align:center}
 .faixa:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amarelo);flex:none}
-header{background:var(--surface);border-bottom:1px solid var(--linha);color:var(--marinho)}
-header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 0;margin:0 16px}
+#hd{background:var(--surface);border-bottom:1px solid var(--linha);color:var(--marinho)}
+#hd .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 0;margin:0 16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;min-width:0}
 .logo svg{width:46px;height:32px;flex:none}
 .logo .lt{display:grid;line-height:1}
@@ -38,7 +38,7 @@ header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px
 .com-perfil .quem{display:flex}
 .quem .av{width:40px;height:40px;font-size:15px}
 @media (max-width:640px){.com-perfil .quem{display:none}}
-@media (max-width:359px){.logo b{font-size:20px}.logo svg{width:38px;height:27px}header .hd{gap:8px}}
+@media (max-width:359px){.logo b{font-size:20px}.logo svg{width:38px;height:27px}#hd .hd{gap:8px}}
 
 /* menu do celular (modelo menu-celular.html) + menu lateral no computador */
 .logo{margin-right:auto}
@@ -55,9 +55,9 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;text-decoration:none}
 html.menu-on,body.menu-on{overflow:hidden}
-body.menu-on header{position:fixed;left:0;right:0;top:0;z-index:31}
+body.menu-on #hd{position:fixed;left:0;right:0;top:0;z-index:31}
 body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala,body.menu-on #toast{display:none!important}
-@media (max-width:980px){ header nav{display:none} .menu-bt{display:inline-flex} }
+@media (max-width:980px){ #hd nav{display:none} .menu-bt{display:inline-flex} }
 
 .menu .mperfil{display:grid;gap:8px;padding:6px 0 14px;border-bottom:1px solid var(--linha);margin-bottom:6px}
 .menu .mperfil label{font-size:14px;font-weight:700;color:var(--suave)}
@@ -625,3 +625,9 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 /* botão nunca herda o estilo de link do cartão ou da tabela (causa do sublinhado no Encerrar acesso) */
 
 a.bt,a.bt:hover,a.bt:focus,a.ds-bt,a.ds-bt:hover,a.ds-bt:focus{text-decoration:none}
+/* ---------- cadastro de aluno e de funcionário ---------- */
+.form-aluno{display:grid;gap:16px;max-width:880px}
+.form-sec{display:grid;gap:16px;margin:0;padding:18px 20px 20px}
+.form-sec>legend{float:left;width:100%;font:700 22px/1.2 var(--f-tt);color:var(--marinho);padding:0;margin-bottom:4px}
+.form-sec .linha2{align-items:start}
+.form-aluno>.ds-bt-primario{justify-self:start}

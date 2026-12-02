@@ -318,8 +318,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .topo{position:sticky;top:0;z-index:30}
 .faixa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:4px 16px;background:var(--marinhoD);color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;text-align:center}
 .faixa:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amarelo);flex:none}
-header{background:var(--surface);border-bottom:1px solid var(--linha);color:var(--marinho)}
-header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 0;margin:0 16px}
+#hd{background:var(--surface);border-bottom:1px solid var(--linha);color:var(--marinho)}
+#hd .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 0;margin:0 16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;min-width:0}
 .logo svg{width:46px;height:32px;flex:none}
 .logo .lt{display:grid;line-height:1}
@@ -331,7 +331,7 @@ header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px
 .com-perfil .quem{display:flex}
 .quem .av{width:40px;height:40px;font-size:15px}
 @media (max-width:640px){.com-perfil .quem{display:none}}
-@media (max-width:359px){.logo b{font-size:20px}.logo svg{width:38px;height:27px}header .hd{gap:8px}}
+@media (max-width:359px){.logo b{font-size:20px}.logo svg{width:38px;height:27px}#hd .hd{gap:8px}}
 
 /* menu do celular (modelo menu-celular.html) + menu lateral no computador */
 .logo{margin-right:auto}
@@ -348,9 +348,9 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;text-decoration:none}
 html.menu-on,body.menu-on{overflow:hidden}
-body.menu-on header{position:fixed;left:0;right:0;top:0;z-index:31}
+body.menu-on #hd{position:fixed;left:0;right:0;top:0;z-index:31}
 body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala,body.menu-on #toast{display:none!important}
-@media (max-width:980px){ header nav{display:none} .menu-bt{display:inline-flex} }
+@media (max-width:980px){ #hd nav{display:none} .menu-bt{display:inline-flex} }
 
 .menu .mperfil{display:grid;gap:8px;padding:6px 0 14px;border-bottom:1px solid var(--linha);margin-bottom:6px}
 .menu .mperfil label{font-size:14px;font-weight:700;color:var(--suave)}
@@ -918,6 +918,12 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 /* botão nunca herda o estilo de link do cartão ou da tabela (causa do sublinhado no Encerrar acesso) */
 
 a.bt,a.bt:hover,a.bt:focus,a.ds-bt,a.ds-bt:hover,a.ds-bt:focus{text-decoration:none}
+/* ---------- cadastro de aluno e de funcionário ---------- */
+.form-aluno{display:grid;gap:16px;max-width:880px}
+.form-sec{display:grid;gap:16px;margin:0;padding:18px 20px 20px}
+.form-sec>legend{float:left;width:100%;font:700 22px/1.2 var(--f-tt);color:var(--marinho);padding:0;margin-bottom:4px}
+.form-sec .linha2{align-items:start}
+.form-aluno>.ds-bt-primario{justify-self:start}
 
 /* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
 .tela-login main,.com-login main{padding:0}
@@ -1005,7 +1011,7 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .lg-tt .lead{color:#C9D6EA;font-size:18px;line-height:1.55;max-width:44ch}
 .lg-cr{position:relative;z-index:2;font-size:14px;color:#AFC0DA}
 .lg-dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
-@media (min-width:900px){.tela-login header{display:none}}
+@media (min-width:900px){.tela-login #hd{display:none}}
 @media (max-width:899px){
  .lg-1{grid-template-columns:minmax(0,1fr)}
  .lg-pn{padding:22px 20px 26px;gap:12px}
@@ -2122,7 +2128,8 @@ var P = (function () {
   function primeiro(n) { return String(n).split(" ")[0]; }
   function idade(nasc) { var p = nasc.split("-").map(Number), h = HOJE.split("-").map(Number), a = h[0] - p[0]; if (h[1] < p[1] || (h[1] == p[1] && h[2] < p[2])) a--; return a; }
   function vinculoEnc(a, nome) { return ((S.vinculosEnc || {})[a.id] || []).filter(function (x) { return x.resp == nome; })[0] || null; }
-  function ativo(a) { return !(S.inativos || {})[a.id]; }
+  function ativo(a) { return !(S.inativos || {})[a.id] && !a.futuro; }  // futuro: matriculado para 2027, ainda não está na escola
+  function addAluno(a) { if (!AL[a.id]) { B.A.push(a); AL[a.id] = a; } }
   function auts(a) { return a.aut.concat(S.autExtra[a.id] || []).filter(function (u) { return !vinculoEnc(a, u.nome); }); }
   function autVencida(u) { return u.val && u.val < HOJE; }
   function seq() { S.seq = (S.seq || 500) + 1; return S.seq; }
@@ -2262,7 +2269,7 @@ var P = (function () {
   var setMenu = function () { };
   function fecharMenu() { setMenu(false); }
   function iniciarMenu() {
-    var bt = document.querySelector(".menu-bt"), m = document.getElementById("menu"), hd = document.querySelector("header"), H = document.documentElement, topo = document.querySelector(".topo");
+    var bt = document.querySelector(".menu-bt"), m = document.getElementById("menu"), hd = document.getElementById("hd"), H = document.documentElement, topo = document.querySelector(".topo");
     function alt() { H.style.setProperty("--hh", hd.getBoundingClientRect().height + "px"); H.style.setProperty("--th", topo.getBoundingClientRect().height + "px"); }
     var Y = 0, trav = false;
     function trava(on) {
@@ -2360,7 +2367,7 @@ var P = (function () {
     pode: pode, total: total, restritoOk: restritoOk, nomePerfil: nomePerfil, setPerfil: setPerfil, ic: ic, esc: esc, ini: ini, av: av, fd: fd, fdc: fdc, fdl: fdl, rel: rel, difDias: difDias, st: st, agora: agora,
     vinculoEnc: vinculoEnc, ativo: ativo, aluno: aluno, turma: turma, func: func, turmaDe: turmaDe, primeiro: primeiro, idade: idade, auts: auts, autVencida: autVencida, seq: seq, log: log, plural: plural, respPrincipal: respPrincipal,
     toast: toast, PREVIA_WA: PREVIA_WA, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, iniciar: iniciar,
-    aoRender: function (f) { depois.push(f); }, addFunc: addFunc, reduz: reduz, get: function () { return S; }
+    aoRender: function (f) { depois.push(f); }, addFunc: addFunc, addAluno: addAluno, reduz: reduz, get: function () { return S; }
   };
 })();
 
@@ -2425,6 +2432,7 @@ var P = (function () {
     s.leads.forEach(function (l) { var i = ETAPAS.indexOf(l.etapa); if (i < 3) return; l.filhos.forEach(function (f) { var t = alvo(serie27(f.serie), l.per == "Tarde" ? "Tarde" : "Manhã"); if (!t) return; if (i >= 5) R[t.id].novos++; else R[t.id].res++; }); });
     return R;
   }
+  P.U.vagas27 = vagas27;
   function remCont() { var c = { "Confirmada": 0, "Pendente": 0, "Não volta": 0 }; for (var k in S().rematr) c[S().rematr[k].st]++; return c; }
   function docsEquipe() { var L = []; B.F.forEach(function (f) { f.docs.forEach(function (d) { var dd = P.difDias(d.val); L.push({ f: f, d: d, s: dd < 0 ? "Vencido" : dd <= 30 ? "Vence em 30 dias" : "Em dia" }); }); }); return L; }
   // faltas: 30% dos 25% permitidos (LDB, art. 12, VIII). Leitura a confirmar com a secretaria e a supervisão de ensino.
@@ -2540,6 +2548,7 @@ var P = (function () {
     var sub = r.seg[0];
     if (sub == "vagas") return telaVagas();
     if (sub == "rematricula") return telaRemat();
+    if (sub == "lead" && lead(r.seg[1]) && r.seg[2] == "concluir" && T.concluirLead) return T.concluirLead(lead(r.seg[1]));
     if (sub == "lead" && lead(r.seg[1])) return telaLead(lead(r.seg[1]));
     if (sub == "novo" && P.total("matriculas")) return telaNovoLead();
     return telaFunil();
@@ -2608,6 +2617,7 @@ var P = (function () {
       '<span class="lr-p' + (atr ? " atr" : "") + '">' + esc(l.prox) + " · <b>" + rel(l.data) + "</b></span></a>" +
       '<div class="lr-d">' + etq(l.etapa) + (pode && i < 6 ? '<button class="bt dc lr-b" type="button" data-acao="avancar" data-id="' + l.id + '" aria-label="Avançar ' + esc(l.resp) + " para " + ETAPAS[i + 1] + '">Avançar ' + ic("seta") + "</button>" : "") + "</div></li>";
   }
+  P.U.moverLead = function (l, e) { moverLead(l, e); };
   function moverLead(l, etapa) {
     var i = ETAPAS.indexOf(etapa); if (i < 0 || l.etapa == etapa) return;
     l.etapa = etapa; l.novo = false; l.prox = PROX[i]; l.data = i == 1 ? DADOS.addUteis(HOJE, 2) : DADOS.addUteis(HOJE, 1);
@@ -2632,6 +2642,7 @@ var P = (function () {
   A.avancar = function (b) {
     var l = lead(b.dataset.id); if (!l) return;
     var i = ETAPAS.indexOf(l.etapa); if (i >= 6) return;
+    if (i == 5 && T.concluirLead && P.total("matriculas")) { P.ir("#/matriculas/lead/" + l.id + "/concluir"); return; }  // Contrato -> Matriculado: concluir a matrícula cria o aluno
     var el = document.getElementById("ld-" + l.id), r0 = el.getBoundingClientRect();
     moverLead(l, ETAPAS[i + 1]);
     document.getElementById("m-lista").innerHTML = listaFunil();
@@ -2682,6 +2693,7 @@ var P = (function () {
   };
   F.etapaLead = function (f) {
     var l = lead(f.dataset.id), e = f.etapa.value;
+    if (e == "Matriculado" && l.etapa != "Matriculado" && T.concluirLead && !(l.alunos || []).length) { P.ir("#/matriculas/lead/" + l.id + "/concluir"); return; }  // virar Matriculado cria o aluno
     if (e != l.etapa) moverLead(l, e);
     l.prox = f.prox.value.trim() || l.prox; if (f.data.value) l.data = f.data.value;
     P.log("Atualizou o próximo passo de uma família"); P.salvar(); P.toast("Cartão atualizado."); P.rerender(true);
@@ -2744,6 +2756,7 @@ var P = (function () {
   T.alunos = function (r) {
     if (r.seg[0] == "turmas") return r.seg[1] && P.turma(r.seg[1]) ? telaTurma(P.turma(r.seg[1])) : telaTurmas();
     if (r.seg[0] == "busca-ativa") return telaBusca();
+    if (r.seg[0] == "novo" && T.novoAluno) return T.novoAluno();
     if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "desativar" && P.perfil == "direcao" && T.desativarAluno) return T.desativarAluno(P.aluno(r.seg[0]));
     if (r.seg[0] && P.aluno(r.seg[0]) && r.seg[1] == "financeiro") {  // decisão 6: o endereço do financeiro também respeita o perfil
       if (!veFin()) return DS.cabecalho({ area: "Alunos e turmas", titulo: "Financeiro do aluno", trilha: [{ rotulo: "Alunos e turmas", href: "#/alunos" }, { rotulo: P.aluno(r.seg[0]).nome, href: "#/alunos/" + r.seg[0] }, { rotulo: "Financeiro" }] }) + DS.vazio({ tom: "bloqueio", titulo: "O financeiro fica com a direção e a secretaria", texto: "A coordenação vê a vida escolar do aluno, mas não a situação das mensalidades.", acao: DS.botao({ rotulo: "Voltar para a ficha", tipo: "secundario", href: "#/alunos/" + r.seg[0] }) });
@@ -2754,7 +2767,7 @@ var P = (function () {
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
     var segs = [["", "Todos os segmentos"]].concat(Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }));
     var tur = [["", "Todas as turmas"]].concat(B.T.filter(function (t) { return !V.alSeg || t.seg == V.alSeg; }).map(function (t) { return [t.id, t.nome]; }));
-    return ph("Alunos e turmas", "Alunos e turmas", B.A.length + " alunos em 30 turmas. Toque no aluno para ver a ficha com responsáveis, autorizados de busca, saúde e documentos.") +
+    return ph("Alunos e turmas", "Alunos e turmas", B.A.filter(P.ativo).length + " alunos em 30 turmas. Toque no aluno para ver a ficha com responsáveis, autorizados de busca, saúde e documentos.", (P.perfil == "direcao" || P.perfil == "secretaria") ? DS.botao({ rotulo: "Cadastrar aluno", tipo: "primario", href: "#/alunos/novo", icone: "mais" }) : "") +
       abas([["alunos", "Alunos", B.A.length], ["alunos/turmas", "Turmas", 30], ["alunos/busca-ativa", "Busca ativa"]], "alunos") +
       '<div class="busca"><label class="sr" for="al-q">Buscar aluno</label>' + ic("busca") + '<input type="search" id="al-q" placeholder="Buscar pelo nome do aluno ou do responsável" data-digita="alBusca" value="' + esc(V.alQ || "") + '" autocomplete="off"></div>' +
       '<div class="linha2"><div class="campo"><label for="al-seg">Segmento</label>' + sel("seg", segs, V.alSeg || "", "al-seg", ' data-muda="alSeg"') + '</div><div class="campo"><label for="al-tu">Turma</label>' + sel("tu", tur, V.alTu || "", "al-tu", ' data-muda="alTu"') + "</div></div>" +
@@ -2775,7 +2788,7 @@ var P = (function () {
   }
   function listaAlunos() {
     var q = norm(V.alQ);
-    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) : P.ativo(a)) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
+    var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) && !a.futuro : P.ativo(a) || a.futuro) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
     var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span class="ds-grupo" style="justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
     return '<p class="nota" style="margin-bottom:8px">' + P.plural(L.length, "aluno encontrado", "alunos encontrados") + "</p>" + tabela([{ t: "Aluno", c: "prim" }, { t: "Turma" }, { t: "Responsável" }, { t: "Atenção" }], rows, "Nenhum aluno encontrado.") + (L.length > V.alN ? '<p style="margin-top:12px"><button class="bt ln" type="button" data-acao="alMais">Mostrar mais (' + (L.length - V.alN) + " restantes)</button></p>" : "");
   }
@@ -2824,8 +2837,9 @@ var P = (function () {
     var ab = V.fichaAba || "visao", resp = P.respPrincipal(a), fin = a.resp.filter(function (r) { return r.fin; })[0] || a.resp[0];
     var ocAb = s.ocorrencias.filter(function (o) { return o.alunos.indexOf(a.id) > -1 && o.status != "Encerrada"; }).length;
     var h = DS.trilha([{ rotulo: "Alunos e turmas", href: "#/alunos" }].concat(V.fichaDeTurma && V.fichaDeTurma == a.turma ? [{ rotulo: nomeT(a.turma), href: "#/alunos/turmas/" + a.turma }] : []).concat([{ rotulo: a.nome }]));
-    h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
+    h += '<section class="cx"><div class="ficha-top">' + av(a.nome, true) + '<div class="ph" style="gap:4px"><span class="eb">Aluno 360 · ' + esc(B.SEG[t.seg]) + "</span><h1>" + esc(a.nome) + '</h1><p class="sub">' + esc(t.nome) + " · " + P.idade(a.nasc) + " anos · responsável: " + esc(resp.nome) + '</p></div></div><p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' + (a.novo ? st(a.futuro ? "Novo · começa em 2027" : "Novo", "in") : rm ? st("Rematrícula 2027 " + rm.st.toLowerCase(), rm.st == "Confirmada" ? "ok" : rm.st == "Pendente" ? "al" : "in") : st("Concluinte em 2026", "in")) + st("No Dom Bosco desde " + a.desde, "sem") + st("Matrícula " + a.mat, "sem") + "</p></section>";
     if (T.alunoStatus) h += T.alunoStatus(a);
+    if (T.notaNovo) h += T.notaNovo(a);
     h += '<div class="kpis"><div class="kpi ' + (a.faltas >= LIM_FALTAS ? "pe" : "ok") + '"><span class="v">' + String(Math.round((100 - a.faltas) * 10) / 10).replace(".", ",") + '%</span><span class="r">Frequência</span><small>' + String(a.faltas).replace(".", ",") + '% de faltas no ano</small></div><div class="kpi ' + ((s.atrasosMes[a.id] || 0) >= 3 ? "al" : "") + '"><span class="v">' + (s.atrasosMes[a.id] || 0) + '</span><span class="r">Atrasos no mês</span><small>registrados pela portaria</small></div><div class="kpi ' + (ocAb ? "al" : "") + '"><span class="v">' + ocAb + '</span><span class="r">Ocorrências abertas</span><small>coordenação</small></div>' + (veFin() ? '<div class="kpi"><span class="v" style="font-size:30px">Em dia</span><span class="r">Financeiro</span><small>na educbank (exemplo)</small></div>' : "") + '</div>';
     h += '<div class="abas" role="tablist" aria-label="Partes da ficha">' + [["visao", "Visão geral"], ["academico", "Acadêmico"], ["frequencia", "Frequência"], ["comunicacao", "Comunicação"], ["documentos", "Documentos"], ["saude", "Saúde e autorizações"]].concat(veFin() ? [["financeiro", "Financeiro"]] : []).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] == ab) + '" aria-pressed="' + (x[0] == ab) + '" data-acao="fichaAba" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
     if (ab == "visao") {
@@ -3705,6 +3719,7 @@ var P = (function () {
   V.lg = V.lg || { passo: 1 };
   // Decisão 1: CPF fictício e válido de cada conta (calculado do nome, sem mudar o estado salvo)
   function cpfConta(c) {
+    if (c.cpf) return DS.mascarar("cpf", DS.digitos(c.cpf));  // quem foi cadastrado com o CPF de verdade entra com ele
     var h = 7; String(c.nome).split("").forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) % 1000000007; });
     var n = String(100000000 + h % 899999999).slice(0, 9).split("").map(Number), s = 0, i;
     for (i = 0; i < 9; i++) s += n[i] * (10 - i); n.push((s * 10) % 11 % 10); s = 0; for (i = 0; i < 10; i++) s += n[i] * (11 - i); n.push((s * 10) % 11 % 10);
@@ -3909,8 +3924,8 @@ var P = (function () {
     professor: [["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "aluno briga celular bullying"], ["Fazer a chamada", "#/professor/chamada", "lista", "presença falta frequência"], ["Ver a agenda da escola", "#/comunicados/agenda", "comunicados", "reunião evento"]],
     portaria: [["Registrar atraso", "#/portaria/atraso", "relogio", "atrasado chegou tarde"], ["Saída antecipada", "#/portaria/saida", "saida", "buscar sair cedo autorizado"], ["Registrar visitante", "#/portaria/visitantes", "visitante", "visita entrada fornecedor"]],
     coordenacao: [["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying violência"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Guardar celular", "#/ocorrencias/celular", "lista", "celular guarda"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Procurar quem está faltando", "#/alunos/busca-ativa", "busca", "faltas busca ativa"]],
-    secretaria: [["Novo pedido", "#/pedidos/novo", "pedidos", "declaração histórico transferência requerimento boleto"], ["Nova família interessada", "#/matriculas/novo", "matriculas", "matrícula visita interessado"], ["Aprovar autorizados", "#/pedidos?f=autorizados", "alunos", "autorizado buscar"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"]],
-    direcao: [["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Registrar ausência de funcionário", "#/funcionarios/ausencias", "funcionarios", "atestado falta desligamento demissão"], ["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying"], ["Encerrar o acesso de alguém", "#/config/contas", "config", "demissão desligar senha conta acesso"], ["Importar planilha", "#/implantacao/importar", "pedidos", "importar planilha csv excel implantação alunos funcionários"], ["Ver resultados e metas", "#/resultados", "painel", "receita meta matrícula site visitas financeiro"]]
+    secretaria: [["Novo pedido", "#/pedidos/novo", "pedidos", "declaração histórico transferência requerimento boleto"], ["Nova família interessada", "#/matriculas/novo", "matriculas", "matrícula visita interessado"], ["Aprovar autorizados", "#/pedidos?f=autorizados", "alunos", "autorizado buscar"], ["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Cadastrar aluno", "#/alunos/novo", "alunos", "aluno novo transferência matrícula cadastro"]],
+    direcao: [["Avisar as famílias", "#/comunicados/novo", "comunicados", "comunicado aviso recado"], ["Publicar evento", "#/comunicados/agenda/novo", "comunicados", "reunião festa agenda"], ["Faltou professor", "#/funcionarios/substituicoes", "funcionarios", "substituição atestado cobrir aula"], ["Registrar ausência de funcionário", "#/funcionarios/ausencias", "funcionarios", "atestado falta desligamento demissão"], ["Registrar ocorrência", "#/ocorrencias/nova", "ocorrencias", "briga bullying"], ["Encerrar o acesso de alguém", "#/config/contas", "config", "demissão desligar senha conta acesso"], ["Cadastrar aluno", "#/alunos/novo", "alunos", "aluno novo transferência matrícula cadastro"], ["Cadastrar funcionário", "#/funcionarios/novo", "funcionarios", "funcionário professor contratação equipe cadastro"]]
   };
   function abrir(el) { fecharCamadas(true); el.hidden = false; document.getElementById("veu2").hidden = false; document.documentElement.classList.add("camada-on"); }
   function fecharCamadas(silencio) {
@@ -4421,6 +4436,124 @@ var P = (function () {
   }
 })();
 
+// Portal Dom Bosco | Equipe: cadastro de aluno (pedido do Wendel: "e quando entra aluno novo?").
+// Dois caminhos: "Concluir matrícula" no fim do funil (o interessado vira aluno de 2027) e "Cadastrar aluno" direto
+// (transferência no meio do ano ou quem chega no balcão). Só direção e secretaria; rascunho guardado; prévia no localStorage.
+(function () {
+  "use strict";
+  var T = P.TELAS, A = P.ACOES, F = P.FORMS, B = P.B, HOJE = P.HOJE, V = P.V, U = P.U;
+  var esc = P.esc;
+  function S() { return P.S; }
+  var KR = "pdb-rascunho-aluno";
+  var DOCS = ["Certidão de nascimento", "CPF do aluno", "RG e CPF dos responsáveis", "Comprovante de residência", "Carteira de vacinação", "Histórico ou declaração de transferência", "Contrato assinado"];
+  var MENINAS = DADOS.NOMES.MENINAS;
+  function pode() { return P.perfil == "direcao" || P.perfil == "secretaria"; }
+  // alunos criados na prévia entram na base ao carregar (Restaurar a prévia recarrega e some com eles)
+  (S().alunosNovos || []).forEach(P.addAluno);
+
+  function ocupacao(t, futuro) {
+    if (futuro) { var v = U.vagas27 ? U.vagas27()[t.id] : null; var n = v ? v.rem + v.novos + v.res : 0; return { n: n, cap: t.cap }; }
+    return { n: B.A.filter(function (a) { return a.turma == t.id && P.ativo(a); }).length, cap: t.cap };
+  }
+  function opcoesTurma(serie, per, futuro, sel) {
+    var L = B.T.filter(function (t) { return !serie || t.serie == serie; });
+    if (per && L.some(function (t) { return t.per == per; })) L.sort(function (a, b) { return (a.per == per ? 0 : 1) - (b.per == per ? 0 : 1); });
+    return L.map(function (t) { var o = ocupacao(t, futuro), vg = o.cap - o.n; return [t.id, t.nome + " · " + (vg > 0 ? P.plural(vg, "vaga", "vagas") : "lotada")]; });
+  }
+  function novoMat() { var m = 0; B.A.forEach(function (a) { m = Math.max(m, +a.mat || 0); }); return String(m + 1); }
+  function rascunho() { try { return JSON.parse(sessionStorage.getItem(KR) || "{}"); } catch (e) { return {}; } }
+
+  function formAluno(o) {
+    var r = o.rasc || {}, v = function (k, d) { return r[k] != null ? r[k] : (d || ""); };
+    var fut = !!o.lead, sec = function (t, corpo) { return '<fieldset class="cx form-sec"><legend>' + t + "</legend>" + corpo + "</fieldset>"; };
+    return '<form class="form-aluno" data-form="novoAluno" data-lead="' + (o.lead ? o.lead.id : "") + '" data-filho="' + (o.filho || 0) + '" novalidate>' +
+      sec("Dados pessoais", '<div class="linha2">' + DS.campo({ id: "na-nome", nome: "nome", rotulo: "Nome completo do aluno", valor: v("nome", o.nome) }) + DS.campo({ id: "na-nasc", nome: "nasc", rotulo: "Data de nascimento", tipo: "data", valor: v("nasc", o.nasc) }) + "</div>" + DS.campo({ id: "na-cpf", nome: "cpf", rotulo: "CPF do aluno", opcional: true, mascara: "cpf", valor: v("cpf") })) +
+      sec("Dados escolares", DS.campo({ id: "na-turma", nome: "turma", rotulo: fut ? "Turma de 2027" : "Turma", tipo: "select", opcoes: [["", "Escolha a turma"]].concat(opcoesTurma(o.serie, o.per, fut)), valor: v("turma"), ajuda: fut ? "Vagas de 2027: rematrículas confirmadas, matrículas novas e reservas, contra a capacidade." : "Vagas de hoje, contra a capacidade da turma." }) + (fut ? "" : DS.campo({ id: "na-ini", nome: "inicio", rotulo: "Começa em", tipo: "data", valor: v("inicio", HOJE) }))) +
+      sec("Responsáveis", '<div class="linha2">' + DS.campo({ id: "na-r1", nome: "r1", rotulo: "Responsável principal", valor: v("r1", o.resp) }) + DS.campo({ id: "na-r1p", nome: "r1p", rotulo: "Parentesco", tipo: "select", opcoes: ["Mãe", "Pai", "Avó", "Avô", "Tia", "Tio", "Responsável legal"], valor: v("r1p", "Mãe") }) + "</div>" +
+        '<div class="linha2">' + DS.campo({ id: "na-r1c", nome: "r1c", rotulo: "CPF do responsável", mascara: "cpf", valor: v("r1c"), ajuda: "É o login dele no Portal do Aluno e da Família." }) + DS.campo({ id: "na-r1t", nome: "r1t", rotulo: "Celular com DDD", mascara: "telefone", valor: v("r1t", o.tel) }) + "</div>" +
+        '<div class="linha2">' + DS.campo({ id: "na-r2", nome: "r2", rotulo: "Segundo responsável", opcional: true, valor: v("r2") }) + DS.campo({ id: "na-r2t", nome: "r2t", rotulo: "Celular do segundo responsável", opcional: true, mascara: "telefone", valor: v("r2t") }) + "</div>" +
+        DS.opcoes({ nome: "fin", legenda: "Quem assina o contrato", itens: [["1", "Responsável principal"], ["2", "Segundo responsável"]], valor: v("fin", "1") })) +
+      sec("Saúde e autorizações", '<div class="linha2">' + DS.campo({ id: "na-al", nome: "alergias", rotulo: "Alergias", opcional: true, valor: v("alergias"), ajuda: "Separe por vírgula." }) + DS.campo({ id: "na-med", nome: "med", rotulo: "Medicação de uso contínuo", opcional: true, valor: v("med") }) + "</div>" +
+        DS.opcoes({ nome: "sozinho", legenda: "Pode sair sozinho(a)?", itens: [["nao", "Não"], ["sim", "Sim, com autorização escrita"]], valor: v("sozinho", "nao") }) +
+        DS.opcoes({ nome: "img", legenda: "Uso de imagem", itens: [["sim", "Autoriza"], ["nao", "Não autoriza"]], valor: v("img", "nao") }) +
+        '<p class="nota">Autorizados de busca: dá para incluir depois, na ficha do aluno, ou a família pede pelo Portal do Aluno e da Família.</p>') +
+      sec("Documentos entregues", DS.opcoes({ nome: "docs", legenda: "Marque o que a família já entregou", multiplo: true, itens: DOCS, valor: r.docs || [] })) +
+      '<div id="na-resumo">' + resumo(o) + "</div>" +
+      DS.botao({ rotulo: fut ? "Concluir a matrícula" : "Cadastrar aluno", tipo: "primario", grande: true, submit: true }) + "</form>";
+  }
+  function resumo(o) {
+    return DS.aoSalvar(["o aluno entra em Alunos e turmas com matrícula " + novoMat() + " e o selo Novo", o.lead ? "o interessado vai para Matriculado no funil, com o aluno ligado no histórico" : "ele entra na ocupação da turma e nos números do Painel", "o responsável principal passa a entrar no Portal do Aluno e da Família com o CPF cadastrado (na prévia, simulado)"]);
+  }
+
+  // ---------- telas ----------
+  T.novoAluno = function () {
+    if (!pode()) return DS.cabecalho({ area: "Alunos e turmas", titulo: "Cadastrar aluno" }) + DS.vazio({ tom: "bloqueio", titulo: "O cadastro de aluno é da secretaria e da direção", texto: "Seu perfil consulta os alunos, mas não cadastra.", acao: DS.botao({ rotulo: "Ver os alunos", tipo: "secundario", href: "#/alunos" }) });
+    var r = rascunho(); r = r.tipo == "direto" ? r : {};
+    return DS.cabecalho({ area: "Alunos e turmas", titulo: "Cadastrar aluno", voltar: { href: "#/alunos", rotulo: "Voltar para os alunos" }, sobre: "Para transferência no meio do ano ou quem chega no balcão. Quem vem pelo funil de matrículas é cadastrado em Concluir matrícula." }) +
+      (r.nome ? DS.alerta({ tom: "info", titulo: "Rascunho recuperado", texto: "Você saiu desta tela no meio do cadastro. Os campos voltaram como estavam.", acoesHtml: DS.botao({ rotulo: "Começar de novo", tipo: "discreto", acao: "naLimpar" }) }) : "") +
+      formAluno({ rasc: r });
+  };
+  T.concluirLead = function (l) {
+    if (!pode()) return DS.vazio({ tom: "bloqueio", titulo: "Concluir matrícula é da secretaria e da direção", texto: "Seu perfil consulta o funil, mas não matricula.", acao: DS.botao({ rotulo: "Voltar para o funil", tipo: "secundario", href: "#/matriculas" }) });
+    var fi = l.filhos.findIndex(function (f, i) { return !(l.alunos || [])[i]; }); if (fi < 0) fi = 0;
+    var f = l.filhos[fi], r = rascunho(); r = r.tipo == "lead" && r.lead == l.id ? r : {};
+    var serie = U.serie27(f.serie), per = l.per == "Tarde" ? "Tarde" : l.per == "Manhã" ? "Manhã" : "";
+    return DS.cabecalho({ area: "Matrículas 2027", titulo: "Concluir matrícula", trilha: [{ rotulo: "Matrículas 2027", href: "#/matriculas" }, { rotulo: l.resp, href: "#/matriculas/lead/" + l.id }, { rotulo: "Concluir matrícula" }], sobre: "O que o interessado já informou vem preenchido. Falta só a turma, os dados de saúde, as autorizações e os documentos." }) +
+      (l.filhos.length > 1 ? DS.alerta({ tom: "info", titulo: P.primeiro(f.nome) + ": " + (fi + 1) + "º de " + l.filhos.length + " filhos", texto: "Depois de concluir, o portal abre a matrícula do próximo filho." }) : "") +
+      formAluno({ lead: l, filho: fi, nome: f.nome, nasc: f.nasc, serie: serie, per: per, resp: l.resp, tel: l.tel, rasc: r });
+  };
+
+  // rascunho: cada mudança no formulário fica guardada nesta aba do navegador
+  document.addEventListener("input", function (e) { var f = e.target.closest("form[data-form=novoAluno]"); if (f) guardar(f); });
+  document.addEventListener("change", function (e) { var f = e.target.closest("form[data-form=novoAluno]"); if (f) guardar(f); });
+  function guardar(f) {
+    var o = { tipo: f.dataset.lead ? "lead" : "direto", lead: f.dataset.lead }; new FormData(f).forEach(function (val, k) { if (k == "docs") (o.docs = o.docs || []).push(val); else o[k] = val; });
+    try { sessionStorage.setItem(KR, JSON.stringify(o)); } catch (e) { }
+  }
+  A.naLimpar = function () { try { sessionStorage.removeItem(KR); } catch (e) { } P.rerender(false); };
+
+  // ---------- salvar ----------
+  F.novoAluno = function (f) {
+    var conf = f.dataset.lotadaOk == "1"; delete f.dataset.lotadaOk;
+    DS.limparErros(f);
+    var g = function (k) { return String((f[k] && f[k].value) || "").trim(); }, l = f.dataset.lead ? (S().leads.filter(function (x) { return x.id == f.dataset.lead; })[0]) : null;
+    var nome = g("nome").replace(/\s+/g, " "), nasc = g("nasc"), tid = g("turma"), erros = 0;
+    function erro(c, m) { erros++; DS.erroCampo(f, c, m, erros > 1); }
+    if (nome.split(" ").length < 2) erro("nome", "Escreva o nome completo do aluno.");
+    if (!nasc) erro("nasc", "Informe a data de nascimento.");
+    if (g("cpf") && !DS.cpfValido(g("cpf"))) erro("cpf", "Confira o CPF do aluno: os dígitos não batem.");
+    if (!tid) erro("turma", "Escolha a turma.");
+    if (g("r1").split(" ").length < 2) erro("r1", "Escreva o nome completo do responsável.");
+    if (!DS.cpfValido(g("r1c"))) erro("r1c", DS.digitos(g("r1c")).length < 11 ? "CPF do responsável incompleto: são 11 números." : "Confira o CPF do responsável: os dígitos não batem.");
+    if (DS.digitos(g("r1t")).length < 10) erro("r1t", "Sem celular, o responsável não recebe o código de acesso nem os avisos.");
+    if (g("r2") && DS.digitos(g("r2t")).length < 10) erro("r2t", "Informe o celular do segundo responsável, ou deixe o nome em branco.");
+    var dup = nome && nasc && B.A.filter(function (a) { return P.U.norm(a.nome) == P.U.norm(nome) && a.nasc == nasc; })[0];
+    if (dup) erro("nome", "Este aluno já está cadastrado (" + dup.nome + ", matrícula " + dup.mat + "). Abra a ficha em vez de cadastrar de novo.");
+    if (erros) return;
+    var t = P.turma(tid), oc = ocupacao(t, !!l);
+    if (oc.n >= oc.cap && !conf) {
+      DS.confirmar({ titulo: "A turma " + t.nome + " está lotada", texto: "Ela tem " + oc.n + " alunos para " + oc.cap + " vagas. Matricular acima da capacidade precisa do aval da direção.", aoSalvar: ["o aluno entra na turma acima da capacidade", "a ocupação passa a mostrar " + (oc.n + 1) + " de " + oc.cap], confirmar: "Matricular mesmo assim", aoConfirmar: function () { f.dataset.lotadaOk = "1"; F.novoAluno(f); } });
+      return;
+    }
+    var first = nome.split(" ")[0], s = S(); s.alunosNovos = s.alunosNovos || [];
+    var r1 = { nome: g("r1"), par: g("r1p") || "Mãe", tel: g("r1t"), cpf: g("r1c"), fin: g("fin") != "2", ped: true }, resp = [r1];
+    if (g("r2")) resp.push({ nome: g("r2"), par: "Responsável", tel: g("r2t"), fin: g("fin") == "2", ped: true });
+    var docs = {}; DOCS.forEach(function (d) { docs[d] = false; }); Array.prototype.forEach.call(f.querySelectorAll("[name=docs]:checked"), function (c) { docs[c.value] = true; });
+    var a = { id: "an" + (s.alunosNovos.length + 1), nome: nome, fem: MENINAS.indexOf(first) > -1, turma: tid, nasc: nasc, mat: novoMat(), resp: resp,
+      aut: resp.map(function (r, i) { return { id: "un" + (s.alunosNovos.length + 1) + i, nome: r.nome, par: r.par, doc: DS.digitos(r.cpf || "000").slice(-3) || "000", val: "", ret: "A pé", veic: "" }; }),
+      saude: { alergias: g("alergias") ? g("alergias").split(",").map(function (x) { return x.trim(); }).filter(Boolean) : [], med: g("med"), obs: "", emerg: P.primeiro(r1.nome) + " (" + r1.par.toLowerCase() + ") " + r1.tel },
+      img: g("img") == "sim", sozinho: g("sozinho") == "sim", desde: l ? 2027 : +HOJE.slice(0, 4), docs: docs, faltasSeg: 0, faltas: 0, novo: true, futuro: !!l, inicio: l ? "2027-02-01" : (g("inicio") || HOJE), lead: l ? l.id : null };
+    s.alunosNovos.push(a); P.addAluno(a);
+    if (l) { l.alunos = l.alunos || []; l.alunos[+f.dataset.filho] = a.id; l.hist.push({ etapa: "Matrícula concluída: " + a.nome + " (" + a.mat + ")", em: HOJE, por: P.nomePerfil(), hora: P.agora() }); if (l.etapa != "Matriculado") U.moverLead(l, "Matriculado"); }
+    try { sessionStorage.removeItem(KR); } catch (e) { }
+    P.log((l ? "Concluiu a matrícula de " : "Cadastrou o aluno ") + a.nome); P.salvar();
+    var prox = l && l.filhos.findIndex(function (x, i) { return !(l.alunos || [])[i]; });
+    DS.toast((l ? "Matrícula concluída: " : "Aluno cadastrado: ") + a.nome + ", matrícula " + a.mat + ".", { tipo: "ok" });
+    P.ir(l && prox > -1 ? "#/matriculas/lead/" + l.id + "/concluir" : "#/alunos/" + a.id);
+  };
+  T.notaNovo = function (a) { return a.novo ? DS.alerta({ tom: "info", titulo: a.futuro ? "Aluno novo, começa em 2027" : "Aluno novo", texto: "Prévia: na versão real, o responsável já entra no Portal do Aluno e da Família com o CPF cadastrado." }) : ""; };
+})();
+
 // Portal Dom Bosco | Equipe: app instalável (PWA), aviso "Instalar" e convite de primeiro acesso.
 // Igual ao Portal do Aluno e da Família (sistema/login-opcoes/PWA.md): service worker, aviso uma vez por aparelho
 // depois do login (Android/Chrome com beforeinstallprompt, iPhone com o passo a passo, computador), nunca já instalado.
@@ -4526,7 +4659,7 @@ var P = (function () {
   function login(n) { return n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(" ").filter(function (x, i, l) { return i == 0 || i == l.length - 1; }).join(".") + "@dombosco.exemplo"; }
   function criarConta(f, papel) {
     var s = S(), id = "k" + (s.contas.length + 1); while (P.contaPor(id)) id += "x";
-    var c = { id: id, func: f.id, nome: f.nome, papel: papel, login: f.email || login(f.nome), tel: f.tel, status: "Ativa", aparelhos: [], ultimo: "", sessoes: 0, convite: { st: "Enviado", em: HOJE, env: HOJE, tok: token() } };
+    var c = { id: id, func: f.id, nome: f.nome, papel: papel, login: f.email || login(f.nome), tel: f.tel, cpf: f.cpf || "", status: "Ativa", aparelhos: [], ultimo: "", sessoes: 0, convite: { st: "Enviado", em: HOJE, env: HOJE, tok: token() } };
     s.contas.push(c); s.avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "in", txt: "Conta de " + f.nome + " criada por " + ((P.contaAtual() || {}).nome || "Direção") + "; convite enviado." });
     P.log("Criou o acesso de " + f.nome + " (" + P.PERFIS[papel].nome + ") e enviou o convite"); P.salvar();
     return c;
@@ -4536,25 +4669,48 @@ var P = (function () {
 
   // cadastro de funcionário novo (com acesso e convite)
   (S().funcNovos || []).forEach(P.addFunc);
+  // Novo funcionário com os componentes do DS: CPF (login da equipe, decisão 1) com máscara, dígito e sem repetir; vínculo; acesso até (temporário); rascunho
+  var KRF = "pdb-rascunho-func";
+  function rascF() { try { return JSON.parse(sessionStorage.getItem(KRF) || "{}"); } catch (e) { return {}; } }
+  function cpfsEquipe() { var L = []; P.contas().forEach(function (c) { L.push(DS.digitos(U.cpfConta ? U.cpfConta(c) : "")); }); (S().funcNovos || []).forEach(function (f) { if (f.cpf) L.push(DS.digitos(f.cpf)); }); return L; }
   T.novoFunc = function () {
-    return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + U.ph("Funcionários", "Novo funcionário", "Cadastro de quem acabou de chegar. Se a pessoa vai usar o portal, o acesso e o convite saem daqui mesmo.") +
-      '<form class="cx form" data-form="novoFunc" style="max-width:760px" novalidate><div class="campo"><label for="nf-n">Nome completo</label><input type="text" id="nf-n" name="nome" autocomplete="off"></div>' +
-      '<div class="linha2"><div class="campo"><label for="nf-t">Celular com DDD</label><input type="tel" id="nf-t" name="tel" inputmode="tel" placeholder="(11) 91234-5678"></div><div class="campo"><label for="nf-e">E-mail da escola</label><input type="text" id="nf-e" name="email" inputmode="email" placeholder="nome.sobrenome@dombosco.exemplo"></div></div>' +
-      '<div class="linha2"><div class="campo"><label for="nf-c">Cargo</label><input type="text" id="nf-c" name="cargo" placeholder="Ex.: Professora do 2º ano"></div><div class="campo"><label for="nf-s">Setor</label>' + U.sel("setor", ["Pedagógico", "Secretaria", "Coordenação", "Portaria", "Direção", "Apoio", "Cozinha"], "Pedagógico", "nf-s") + "</div></div>" +
-      '<div class="campo"><label for="nf-u">Turno</label>' + U.sel("turno", ["Manhã", "Tarde", "Integral", "Manhã e tarde"], "Manhã", "nf-u") + "</div>" +
-      '<fieldset><legend>Acesso ao portal</legend>' + U.opcs("papel", [["", "Sem acesso"]].concat(PAPEIS), "professor") + "</fieldset>" +
-      U.aoSalvar(["a pessoa entra no cadastro da equipe", "se tiver acesso, a conta é criada e a mensagem de WhatsApp com o link para criar a senha fica pronta", "a situação aparece em Configurações, Contas e acessos: Convite enviado, depois Convite aceito"]) +
-      '<p class="erro" role="alert"></p><button class="bt gr" type="submit">Salvar e convidar</button></form>';
+    var r = rascF(), v = function (k, d) { return r[k] != null ? r[k] : (d || ""); };
+    return DS.cabecalho({ area: "Funcionários", titulo: "Novo funcionário", voltar: { href: "#/funcionarios", rotulo: "Voltar para a equipe" }, sobre: "Cadastro de quem acabou de chegar. Se a pessoa vai usar o portal, o acesso e o convite saem daqui mesmo." }) +
+      (r.nome ? DS.alerta({ tom: "info", titulo: "Rascunho recuperado", texto: "Você saiu desta tela no meio do cadastro. Os campos voltaram como estavam.", acoesHtml: DS.botao({ rotulo: "Começar de novo", tipo: "discreto", acao: "nfLimpar" }) }) : "") +
+      '<form class="form-aluno" data-form="novoFunc" novalidate>' +
+      '<fieldset class="cx form-sec"><legend>Dados pessoais</legend><div class="linha2">' + DS.campo({ id: "nf-n", nome: "nome", rotulo: "Nome completo", valor: v("nome") }) + DS.campo({ id: "nf-cpf", nome: "cpf", rotulo: "CPF", mascara: "cpf", valor: v("cpf"), ajuda: "Também serve para entrar no portal." }) + "</div>" +
+      '<div class="linha2">' + DS.campo({ id: "nf-t", nome: "tel", rotulo: "Celular com DDD", mascara: "telefone", valor: v("tel"), ajuda: "Recebe o convite e o código de acesso." }) + DS.campo({ id: "nf-e", nome: "email", rotulo: "E-mail da escola", opcional: true, valor: v("email"), placeholder: "nome.sobrenome@dombosco.exemplo" }) + "</div></fieldset>" +
+      '<fieldset class="cx form-sec"><legend>Trabalho</legend><div class="linha2">' + DS.campo({ id: "nf-c", nome: "cargo", rotulo: "Cargo", valor: v("cargo"), placeholder: "Ex.: Professora do 2º ano" }) + DS.campo({ id: "nf-s", nome: "setor", rotulo: "Setor", tipo: "select", opcoes: ["Pedagógico", "Secretaria", "Coordenação", "Portaria", "Direção", "Apoio", "Cozinha"], valor: v("setor", "Pedagógico") }) + "</div>" +
+      '<div class="linha2">' + DS.campo({ id: "nf-u", nome: "turno", rotulo: "Turno", tipo: "select", opcoes: ["Manhã", "Tarde", "Integral", "Manhã e tarde"], valor: v("turno", "Manhã") }) + DS.campo({ id: "nf-ad", nome: "admissao", rotulo: "Data de admissão", tipo: "data", opcional: true, valor: v("admissao") }) + "</div>" +
+      DS.opcoes({ nome: "vinculo", legenda: "Vínculo", itens: ["CLT", "Estágio", "Temporário"], valor: v("vinculo", "CLT"), aoMudar: "nfVinculo" }) +
+      '<div id="nf-ate-w"' + (v("vinculo") == "Temporário" ? "" : " hidden") + ">" + DS.campo({ id: "nf-ate", nome: "ate", rotulo: "Acesso até", tipo: "data", valor: v("ate"), ajuda: "No dia seguinte, a conta se encerra sozinha (como a do professor substituto)." }) + "</div></fieldset>" +
+      '<fieldset class="cx form-sec"><legend>Acesso ao portal</legend>' + DS.opcoes({ nome: "papel", legenda: "Papel no portal", itens: [["", "Sem acesso"]].concat(PAPEIS), valor: v("papel", "professor") }) + "</fieldset>" +
+      DS.aoSalvar(["a pessoa entra no cadastro da equipe", "se tiver acesso, a conta é criada e a mensagem de WhatsApp com o link para criar a senha fica pronta", "ela entra com o e-mail da escola ou com o CPF; a situação aparece em Configurações, Contas e acessos: Convite enviado, depois Convite aceito"]) +
+      DS.botao({ rotulo: "Salvar e convidar", tipo: "primario", grande: true, submit: true }) + "</form>";
   };
+  document.addEventListener("input", function (e) { var f = e.target.closest("form[data-form=novoFunc]"); if (f) guardarF(f); });
+  document.addEventListener("change", function (e) { var f = e.target.closest("form[data-form=novoFunc]"); if (f) guardarF(f); });
+  function guardarF(f) { var o = {}; new FormData(f).forEach(function (val, k) { o[k] = val; }); try { sessionStorage.setItem(KRF, JSON.stringify(o)); } catch (e) { } }
+  A.nfLimpar = function () { try { sessionStorage.removeItem(KRF); } catch (e) { } P.rerender(false); };
+  A.nfVinculo = function (c) { var w = document.getElementById("nf-ate-w"); if (w) w.hidden = c.value != "Temporário"; };
   F.novoFunc = function (f) {
-    var e = f.querySelector(".erro"), nome = f.nome.value.trim().replace(/\s+/g, " "), tel = f.tel.value.trim(), papel = (f.querySelector("[name=papel]:checked") || {}).value || "";
-    if (nome.split(" ").length < 2) { e.textContent = "Escreva o nome completo."; f.nome.focus(); return; }
-    if (papel && tel.replace(/\D/g, "").length < 10) { e.textContent = "Para receber o convite, a pessoa precisa de um celular com DDD."; f.tel.focus(); return; }
+    DS.limparErros(f);
+    var g = function (k) { var x = f.querySelector("[name=" + k + "]:checked") || f[k]; return String((x && x.value) || "").trim(); };
+    var nome = g("nome").replace(/\s+/g, " "), cpf = g("cpf"), tel = g("tel"), papel = g("papel"), vinc = g("vinculo") || "CLT", ate = g("ate"), n = 0;
+    function erro(c, m) { n++; DS.erroCampo(f, c, m, n > 1); }
+    if (nome.split(" ").length < 2) erro("nome", "Escreva o nome completo.");
+    if (!DS.cpfValido(cpf)) erro("cpf", DS.digitos(cpf).length < 11 ? "CPF incompleto: são 11 números." : "Confira o CPF: os dígitos não batem.");
+    else if (cpfsEquipe().indexOf(DS.digitos(cpf)) > -1) erro("cpf", "Este CPF já é de outra pessoa da equipe. Confira o número ou abra a ficha dela.");
+    if (papel && DS.digitos(tel).length < 10) erro("tel", "Para receber o convite, a pessoa precisa de um celular com DDD.");
+    if (vinc == "Temporário" && (!ate || ate < HOJE)) erro("ate", "Informe até quando vale o acesso (hoje ou depois).");
+    if (n) return;
     var s = S(); s.funcNovos = s.funcNovos || [];
-    var fu = { id: "fn" + (s.funcNovos.length + 1), nome: nome, cargo: f.cargo.value.trim() || "Professor", setor: f.setor.value, turno: f.turno.value, tel: tel || "não informado", email: f.email.value.trim(), desde: +HOJE.slice(0, 4), vinculo: "CLT", carga: "a definir", docs: [{ nome: "ASO admissional", val: HOJE }, { nome: "Certidão de antecedentes criminais", val: HOJE }, { nome: "Primeiros socorros (Lei Lucas)", val: HOJE }] };
+    var fu = { id: "fn" + (s.funcNovos.length + 1), nome: nome, cpf: DS.mascarar("cpf", cpf), cargo: g("cargo") || "Professor", setor: g("setor"), turno: g("turno"), tel: tel || "não informado", email: g("email"), desde: +(g("admissao") || HOJE).slice(0, 4), admissao: g("admissao"), vinculo: vinc, carga: "a definir", docs: [{ nome: "ASO admissional", val: HOJE }, { nome: "Certidão de antecedentes criminais", val: HOJE }, { nome: "Primeiros socorros (Lei Lucas)", val: HOJE }] };
     s.funcNovos.push(fu); P.addFunc(fu); P.log("Cadastrou o funcionário " + nome);
+    try { sessionStorage.removeItem(KRF); } catch (e) { }
     if (!papel) { P.salvar(); P.toast(nome + " entrou no cadastro da equipe."); P.ir("#/funcionarios/" + fu.id); return; }
-    var c = criarConta(fu, papel); P.ir("#/config/contas"); setTimeout(function () { abrirConviteDlg(c, true); }, 60);
+    var c = criarConta(fu, papel); if (vinc == "Temporário") { c.status = "Temporária"; c.ate = ate; c.motivo = "Vínculo temporário até " + P.fd(ate); P.salvar(); }
+    P.ir("#/config/contas"); setTimeout(function () { abrirConviteDlg(c, true); }, 60);
   };
 
   // ---------- tela Criar minha senha (no visual do login) ----------

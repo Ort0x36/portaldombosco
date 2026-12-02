@@ -103,7 +103,7 @@
   function login(n) { return n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(" ").filter(function (x, i, l) { return i == 0 || i == l.length - 1; }).join(".") + "@dombosco.exemplo"; }
   function criarConta(f, papel) {
     var s = S(), id = "k" + (s.contas.length + 1); while (P.contaPor(id)) id += "x";
-    var c = { id: id, func: f.id, nome: f.nome, papel: papel, login: f.email || login(f.nome), tel: f.tel, status: "Ativa", aparelhos: [], ultimo: "", sessoes: 0, convite: { st: "Enviado", em: HOJE, env: HOJE, tok: token() } };
+    var c = { id: id, func: f.id, nome: f.nome, papel: papel, login: f.email || login(f.nome), tel: f.tel, cpf: f.cpf || "", status: "Ativa", aparelhos: [], ultimo: "", sessoes: 0, convite: { st: "Enviado", em: HOJE, env: HOJE, tok: token() } };
     s.contas.push(c); s.avisosSeg.unshift({ em: HOJE + " " + P.agora(), tipo: "in", txt: "Conta de " + f.nome + " criada por " + ((P.contaAtual() || {}).nome || "Direção") + "; convite enviado." });
     P.log("Criou o acesso de " + f.nome + " (" + P.PERFIS[papel].nome + ") e enviou o convite"); P.salvar();
     return c;
@@ -113,25 +113,48 @@
 
   // cadastro de funcionário novo (com acesso e convite)
   (S().funcNovos || []).forEach(P.addFunc);
+  // Novo funcionário com os componentes do DS: CPF (login da equipe, decisão 1) com máscara, dígito e sem repetir; vínculo; acesso até (temporário); rascunho
+  var KRF = "pdb-rascunho-func";
+  function rascF() { try { return JSON.parse(sessionStorage.getItem(KRF) || "{}"); } catch (e) { return {}; } }
+  function cpfsEquipe() { var L = []; P.contas().forEach(function (c) { L.push(DS.digitos(U.cpfConta ? U.cpfConta(c) : "")); }); (S().funcNovos || []).forEach(function (f) { if (f.cpf) L.push(DS.digitos(f.cpf)); }); return L; }
   T.novoFunc = function () {
-    return '<a class="lk" href="#/funcionarios">Voltar para a equipe</a>' + U.ph("Funcionários", "Novo funcionário", "Cadastro de quem acabou de chegar. Se a pessoa vai usar o portal, o acesso e o convite saem daqui mesmo.") +
-      '<form class="cx form" data-form="novoFunc" style="max-width:760px" novalidate><div class="campo"><label for="nf-n">Nome completo</label><input type="text" id="nf-n" name="nome" autocomplete="off"></div>' +
-      '<div class="linha2"><div class="campo"><label for="nf-t">Celular com DDD</label><input type="tel" id="nf-t" name="tel" inputmode="tel" placeholder="(11) 91234-5678"></div><div class="campo"><label for="nf-e">E-mail da escola</label><input type="text" id="nf-e" name="email" inputmode="email" placeholder="nome.sobrenome@dombosco.exemplo"></div></div>' +
-      '<div class="linha2"><div class="campo"><label for="nf-c">Cargo</label><input type="text" id="nf-c" name="cargo" placeholder="Ex.: Professora do 2º ano"></div><div class="campo"><label for="nf-s">Setor</label>' + U.sel("setor", ["Pedagógico", "Secretaria", "Coordenação", "Portaria", "Direção", "Apoio", "Cozinha"], "Pedagógico", "nf-s") + "</div></div>" +
-      '<div class="campo"><label for="nf-u">Turno</label>' + U.sel("turno", ["Manhã", "Tarde", "Integral", "Manhã e tarde"], "Manhã", "nf-u") + "</div>" +
-      '<fieldset><legend>Acesso ao portal</legend>' + U.opcs("papel", [["", "Sem acesso"]].concat(PAPEIS), "professor") + "</fieldset>" +
-      U.aoSalvar(["a pessoa entra no cadastro da equipe", "se tiver acesso, a conta é criada e a mensagem de WhatsApp com o link para criar a senha fica pronta", "a situação aparece em Configurações, Contas e acessos: Convite enviado, depois Convite aceito"]) +
-      '<p class="erro" role="alert"></p><button class="bt gr" type="submit">Salvar e convidar</button></form>';
+    var r = rascF(), v = function (k, d) { return r[k] != null ? r[k] : (d || ""); };
+    return DS.cabecalho({ area: "Funcionários", titulo: "Novo funcionário", voltar: { href: "#/funcionarios", rotulo: "Voltar para a equipe" }, sobre: "Cadastro de quem acabou de chegar. Se a pessoa vai usar o portal, o acesso e o convite saem daqui mesmo." }) +
+      (r.nome ? DS.alerta({ tom: "info", titulo: "Rascunho recuperado", texto: "Você saiu desta tela no meio do cadastro. Os campos voltaram como estavam.", acoesHtml: DS.botao({ rotulo: "Começar de novo", tipo: "discreto", acao: "nfLimpar" }) }) : "") +
+      '<form class="form-aluno" data-form="novoFunc" novalidate>' +
+      '<fieldset class="cx form-sec"><legend>Dados pessoais</legend><div class="linha2">' + DS.campo({ id: "nf-n", nome: "nome", rotulo: "Nome completo", valor: v("nome") }) + DS.campo({ id: "nf-cpf", nome: "cpf", rotulo: "CPF", mascara: "cpf", valor: v("cpf"), ajuda: "Também serve para entrar no portal." }) + "</div>" +
+      '<div class="linha2">' + DS.campo({ id: "nf-t", nome: "tel", rotulo: "Celular com DDD", mascara: "telefone", valor: v("tel"), ajuda: "Recebe o convite e o código de acesso." }) + DS.campo({ id: "nf-e", nome: "email", rotulo: "E-mail da escola", opcional: true, valor: v("email"), placeholder: "nome.sobrenome@dombosco.exemplo" }) + "</div></fieldset>" +
+      '<fieldset class="cx form-sec"><legend>Trabalho</legend><div class="linha2">' + DS.campo({ id: "nf-c", nome: "cargo", rotulo: "Cargo", valor: v("cargo"), placeholder: "Ex.: Professora do 2º ano" }) + DS.campo({ id: "nf-s", nome: "setor", rotulo: "Setor", tipo: "select", opcoes: ["Pedagógico", "Secretaria", "Coordenação", "Portaria", "Direção", "Apoio", "Cozinha"], valor: v("setor", "Pedagógico") }) + "</div>" +
+      '<div class="linha2">' + DS.campo({ id: "nf-u", nome: "turno", rotulo: "Turno", tipo: "select", opcoes: ["Manhã", "Tarde", "Integral", "Manhã e tarde"], valor: v("turno", "Manhã") }) + DS.campo({ id: "nf-ad", nome: "admissao", rotulo: "Data de admissão", tipo: "data", opcional: true, valor: v("admissao") }) + "</div>" +
+      DS.opcoes({ nome: "vinculo", legenda: "Vínculo", itens: ["CLT", "Estágio", "Temporário"], valor: v("vinculo", "CLT"), aoMudar: "nfVinculo" }) +
+      '<div id="nf-ate-w"' + (v("vinculo") == "Temporário" ? "" : " hidden") + ">" + DS.campo({ id: "nf-ate", nome: "ate", rotulo: "Acesso até", tipo: "data", valor: v("ate"), ajuda: "No dia seguinte, a conta se encerra sozinha (como a do professor substituto)." }) + "</div></fieldset>" +
+      '<fieldset class="cx form-sec"><legend>Acesso ao portal</legend>' + DS.opcoes({ nome: "papel", legenda: "Papel no portal", itens: [["", "Sem acesso"]].concat(PAPEIS), valor: v("papel", "professor") }) + "</fieldset>" +
+      DS.aoSalvar(["a pessoa entra no cadastro da equipe", "se tiver acesso, a conta é criada e a mensagem de WhatsApp com o link para criar a senha fica pronta", "ela entra com o e-mail da escola ou com o CPF; a situação aparece em Configurações, Contas e acessos: Convite enviado, depois Convite aceito"]) +
+      DS.botao({ rotulo: "Salvar e convidar", tipo: "primario", grande: true, submit: true }) + "</form>";
   };
+  document.addEventListener("input", function (e) { var f = e.target.closest("form[data-form=novoFunc]"); if (f) guardarF(f); });
+  document.addEventListener("change", function (e) { var f = e.target.closest("form[data-form=novoFunc]"); if (f) guardarF(f); });
+  function guardarF(f) { var o = {}; new FormData(f).forEach(function (val, k) { o[k] = val; }); try { sessionStorage.setItem(KRF, JSON.stringify(o)); } catch (e) { } }
+  A.nfLimpar = function () { try { sessionStorage.removeItem(KRF); } catch (e) { } P.rerender(false); };
+  A.nfVinculo = function (c) { var w = document.getElementById("nf-ate-w"); if (w) w.hidden = c.value != "Temporário"; };
   F.novoFunc = function (f) {
-    var e = f.querySelector(".erro"), nome = f.nome.value.trim().replace(/\s+/g, " "), tel = f.tel.value.trim(), papel = (f.querySelector("[name=papel]:checked") || {}).value || "";
-    if (nome.split(" ").length < 2) { e.textContent = "Escreva o nome completo."; f.nome.focus(); return; }
-    if (papel && tel.replace(/\D/g, "").length < 10) { e.textContent = "Para receber o convite, a pessoa precisa de um celular com DDD."; f.tel.focus(); return; }
+    DS.limparErros(f);
+    var g = function (k) { var x = f.querySelector("[name=" + k + "]:checked") || f[k]; return String((x && x.value) || "").trim(); };
+    var nome = g("nome").replace(/\s+/g, " "), cpf = g("cpf"), tel = g("tel"), papel = g("papel"), vinc = g("vinculo") || "CLT", ate = g("ate"), n = 0;
+    function erro(c, m) { n++; DS.erroCampo(f, c, m, n > 1); }
+    if (nome.split(" ").length < 2) erro("nome", "Escreva o nome completo.");
+    if (!DS.cpfValido(cpf)) erro("cpf", DS.digitos(cpf).length < 11 ? "CPF incompleto: são 11 números." : "Confira o CPF: os dígitos não batem.");
+    else if (cpfsEquipe().indexOf(DS.digitos(cpf)) > -1) erro("cpf", "Este CPF já é de outra pessoa da equipe. Confira o número ou abra a ficha dela.");
+    if (papel && DS.digitos(tel).length < 10) erro("tel", "Para receber o convite, a pessoa precisa de um celular com DDD.");
+    if (vinc == "Temporário" && (!ate || ate < HOJE)) erro("ate", "Informe até quando vale o acesso (hoje ou depois).");
+    if (n) return;
     var s = S(); s.funcNovos = s.funcNovos || [];
-    var fu = { id: "fn" + (s.funcNovos.length + 1), nome: nome, cargo: f.cargo.value.trim() || "Professor", setor: f.setor.value, turno: f.turno.value, tel: tel || "não informado", email: f.email.value.trim(), desde: +HOJE.slice(0, 4), vinculo: "CLT", carga: "a definir", docs: [{ nome: "ASO admissional", val: HOJE }, { nome: "Certidão de antecedentes criminais", val: HOJE }, { nome: "Primeiros socorros (Lei Lucas)", val: HOJE }] };
+    var fu = { id: "fn" + (s.funcNovos.length + 1), nome: nome, cpf: DS.mascarar("cpf", cpf), cargo: g("cargo") || "Professor", setor: g("setor"), turno: g("turno"), tel: tel || "não informado", email: g("email"), desde: +(g("admissao") || HOJE).slice(0, 4), admissao: g("admissao"), vinculo: vinc, carga: "a definir", docs: [{ nome: "ASO admissional", val: HOJE }, { nome: "Certidão de antecedentes criminais", val: HOJE }, { nome: "Primeiros socorros (Lei Lucas)", val: HOJE }] };
     s.funcNovos.push(fu); P.addFunc(fu); P.log("Cadastrou o funcionário " + nome);
+    try { sessionStorage.removeItem(KRF); } catch (e) { }
     if (!papel) { P.salvar(); P.toast(nome + " entrou no cadastro da equipe."); P.ir("#/funcionarios/" + fu.id); return; }
-    var c = criarConta(fu, papel); P.ir("#/config/contas"); setTimeout(function () { abrirConviteDlg(c, true); }, 60);
+    var c = criarConta(fu, papel); if (vinc == "Temporário") { c.status = "Temporária"; c.ate = ate; c.motivo = "Vínculo temporário até " + P.fd(ate); P.salvar(); }
+    P.ir("#/config/contas"); setTimeout(function () { abrirConviteDlg(c, true); }, 60);
   };
 
   // ---------- tela Criar minha senha (no visual do login) ----------
