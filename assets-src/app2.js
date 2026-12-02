@@ -229,9 +229,11 @@
     var acao = L.filter(function (l) { return l.etapa != "Matriculado" && l.data <= HOJE; }).sort(ord);
     var prox = L.filter(function (l) { return l.etapa != "Matriculado" && l.data > HOJE; }).sort(ord);
     var feitos = L.filter(function (l) { return l.etapa == "Matriculado"; }).sort(ord);
-    function grupo(t, X, sub) { return X.length ? '<section class="lgr"><h2>' + t + ' <span class="muted">' + X.length + "</span></h2>" + (sub ? '<p class="nota">' + sub + "</p>" : "") + '<ul class="lfun">' + X.map(function (l) { return linha(l, pode); }).join("") + "</ul></section>" : ""; }
+    V.mN = V.mN || {};
+    function grupo(t, X, sub) { var lim = t == "Precisa de ação" ? 20 : 8, n = V.mN[t] || lim, tot = X.length; X = X.slice(0, n); return tot ? (function () { return '<section class="lgr"><h2>' + t + ' <span class="muted">' + X.length + "</span></h2>" + (sub ? '<p class="nota">' + sub + "</p>" : "") + '<ul class="lfun">' + X.map(function (l) { return linha(l, pode); }).join("") + "</ul>" + (tot > n ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (tot - n) + " restantes)", tipo: "secundario", acao: "mMais", dados: { g: t } }) + "</p>" : "") + "</section>"; })() : ""; }
     return grupo("Precisa de ação", acao, "Próximo passo para hoje ou já passou da data.") + grupo("Próximos dias", prox) + grupo("Matriculadas", feitos);
   }
+  A.mMais = function (b) { V.mN = V.mN || {}; V.mN[b.dataset.g] = (V.mN[b.dataset.g] || 8) + 20; P.rerender(true); };
   function linha(l, pode) {
     var i = ETAPAS.indexOf(l.etapa), atr = l.data < HOJE && i < 6;
     var alunos = l.filhos.map(function (f) { return (f.nome ? primeiroN(f.nome) : "Aluno") + " · " + (f.serie ? serie27(f.serie) : "série a confirmar"); }).join(", ");
@@ -382,7 +384,7 @@
       V.fichaId = r.seg[0]; V.fichaAba = "financeiro"; history.replaceState(null, "", "#/alunos/" + r.seg[0]);
     }
     if (r.seg[0] && P.aluno(r.seg[0])) return ficha(P.aluno(r.seg[0]));
-    V.alN = V.alN || 40;
+    V.alN = V.alN || 20;
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
     var segs = [["", "Todos os segmentos"]].concat(Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }));
     var tur = [["", "Todas as turmas"]].concat(B.T.filter(function (t) { return !V.alSeg || t.seg == V.alSeg; }).map(function (t) { return [t.id, t.nome]; }));
@@ -394,20 +396,21 @@
       '<label style="display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px"><input type="checkbox" data-muda="alFaltas"' + (V.alFaltas ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Só alunos com faltas acima de 30% do permitido</label>' +
       '<section class="cx tbx" id="al-lista">' + listaAlunos() + "</section>";
   };
-  A.alInat = function (c) { V.alInat = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
-  A.alFaltas = function (c) { V.alFaltas = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
+  A.alInat = function (c) { V.alInat = c.checked; V.alN = 20; document.getElementById("al-lista").innerHTML = listaAlunos(); };
+  A.alFaltas = function (c) { V.alFaltas = c.checked; V.alN = 20; document.getElementById("al-lista").innerHTML = listaAlunos(); };
   function alertasAluno(a) {
     var x = [];
     if (a.saude.alergias.length) x.push(st("Alergia", "pe"));
     if (Object.keys(a.docs).some(function (k) { return a.docs[k] === false; })) x.push(st("Documento pendente", "al"));
     if (P.auts(a).some(P.autVencida)) x.push(st("Autorizado vencido", "al"));
     if (a.faltas >= LIM_FALTAS) x.push(st("Faltas", "pe"));
-    return x.join(" ") || '<span class="nota">Nada pendente</span>';
+    if (!x.length) return '<span class="nota">Nada pendente</span>';
+    return x.slice(0, 2).join("") + (x.length > 2 ? '<span class="nota">e mais ' + (x.length - 2) + " na ficha</span>" : "");
   }
   function listaAlunos() {
     var q = norm(V.alQ);
     var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) : P.ativo(a)) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
-    var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
+    var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span class="ds-grupo" style="justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
     return '<p class="nota" style="margin-bottom:8px">' + P.plural(L.length, "aluno encontrado", "alunos encontrados") + "</p>" + tabela([{ t: "Aluno", c: "prim" }, { t: "Turma" }, { t: "Responsável" }, { t: "Atenção" }], rows, "Nenhum aluno encontrado.") + (L.length > V.alN ? '<p style="margin-top:12px"><button class="bt ln" type="button" data-acao="alMais">Mostrar mais (' + (L.length - V.alN) + " restantes)</button></p>" : "");
   }
   A.alBusca = function (i) { V.alQ = i.value; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
@@ -423,7 +426,7 @@
     V.fichaDeTurma = t.id;
     var L = B.A.filter(function (a) { return a.turma == t.id && P.ativo(a); }), n = L.length;
     return '<a class="lk" href="#/alunos/turmas">Voltar para as turmas</a>' + ph(B.SEG[t.seg], esc(t.nome), "Professor(a) responsável: " + esc(P.func(t.prof).nome) + " · " + n + " de " + t.cap + " vagas ocupadas · " + esc(t.sala)) +
-      '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Idade" }, { t: "Responsável" }, { t: "Atenção" }], L.map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), P.idade(a.nasc) + " anos", esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; })) + "</section>";
+      '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Idade" }, { t: "Responsável" }, { t: "Atenção" }], L.map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), P.idade(a.nasc) + " anos", esc(P.respPrincipal(a).nome), '<span class="ds-grupo" style="justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; })) + "</section>";
   }
   function autCard(u, extra) {
     var val = u.val ? (P.autVencida(u) ? st("Venceu em " + fdc(u.val), "pe") : st("Vale até " + fdc(u.val), "ok")) : st("Responsável legal", "in");

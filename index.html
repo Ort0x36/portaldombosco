@@ -114,6 +114,15 @@
 /* ---------- 2.5 status ---------- */
 .ds-status{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:3px 10px 3px 8px;border-radius:var(--r-pill);font:700 var(--fs-min)/1.2 var(--f-tx);white-space:nowrap;vertical-align:middle}
 .ds-status svg{width:16px;height:16px;flex:none}
+.ds-grupo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ds-nivel{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px;margin-right:8px}
+.ds-nivel i{width:4px;border-radius:2px;background:var(--line)}
+.ds-nivel i:nth-child(1){height:6px}.ds-nivel i:nth-child(2){height:11px}.ds-nivel i:nth-child(3){height:16px}
+.ds-nivel-1 i:nth-child(1){background:var(--ok-t)}
+.ds-nivel-2 i:nth-child(-n+2){background:var(--warn-t)}
+.ds-nivel-3 i{background:var(--danger-t)}
+.ds-ictx{display:inline-flex;vertical-align:-3px;color:var(--danger-t);margin-left:6px}
+.ds-ictx svg{width:18px;height:18px}
 .ds-status-ok{background:var(--ok-f);color:var(--ok-t)}
 .ds-status-atencao{background:var(--warn-f);color:var(--warn-t)}
 .ds-status-perigo,.ds-status-restrito{background:var(--danger-f);color:var(--danger-t)}
@@ -230,7 +239,7 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
  .ds-tabela td.ds-td-p a:after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}
- .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}}
+ .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}}
 
 /* ---------- 2.15 toast ---------- */
 .ds-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;display:flex;align-items:center;gap:var(--s3);max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:var(--r-lg);background:var(--deep);color:var(--on-deep);box-shadow:var(--sh-alta);font:600 var(--fs-corpo)/1.4 var(--f-tx);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s}
@@ -689,12 +698,12 @@ ol.lista .ic{font-weight:700}
 .lr-p{font-size:15px;color:var(--suave)}
 .lr-p b{color:var(--marinho)}
 .lr-p.atr b{color:var(--pe-t)}
-.lr-d{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.lr-d{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end}
 .etq{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap}
 .lr-b{min-height:44px;font-size:15px;padding:8px 14px}
 .lr-b svg{width:18px;height:18px}
 .lr.novo{box-shadow:inset 4px 0 0 var(--laranja);background:var(--al2-f)}
-.lr.novo .lr-a{padding-left:14px}
+.lr.novo{padding-inline:14px;border-radius:12px}
 .js .lr.chegou,.js .qc.chegou{animation:chega .9s cubic-bezier(.2,.9,.3,1.2) 1}
 .js .lr.mudou{animation:mudou 1.2s ease-out 1}
 @keyframes mudou{0%{background:var(--ok-f)}100%{background:var(--surface)}}
@@ -897,6 +906,11 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .conta-topo:empty{display:none}
 @media (max-width:639px){.conta-topo .ds-conta-n{display:none}.conta-topo .ds-conta-bt{padding:4px;border:0}}
 @media (max-width:419px){.conta-topo{display:none}}
+.oc-ctl{align-items:end}.oc-ctl .busca{margin:0}
+.mais-w{margin-top:12px;text-align:center}
+/* regra nova: etiquetas nunca coladas (QUALIDADE.md) */
+.tb td>.st+.st,.tb td>.st+span .st{margin-left:8px}
+.tb td .st{margin-top:2px;margin-bottom:2px}
 
 /* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
 .tela-login main,.com-login main{padding:0}
@@ -1290,6 +1304,12 @@ var DS = (function () {
     return '<button class="' + cls + '" type="' + (o.submit ? "submit" : "button") + '"' + (o.desabilitado ? " disabled" : "") + attrs(at) + ">" + conteudo + "</button>";
   }
   var ICS = { ok: "check", atencao: "relogio", perigo: "alerta", info: "info", neutro: "ponto", restrito: "trava" };
+  // grupo de etiquetas ou botões: sempre com espaço entre eles (8 px na linha e na coluna), nunca colados
+  function grupo(itens, cls) { return '<span class="ds-grupo' + (cls ? " " + cls : "") + '">' + [].concat(itens).filter(Boolean).join("") + "</span>"; }
+  // nível compacto (gravidade): 1, 2 ou 3 barras; a forma e o texto escondido dizem o nível, a cor só reforça
+  function nivel(n, texto, rotulo) { n = Math.max(1, Math.min(3, n)); return '<span class="ds-nivel ds-nivel-' + n + '" title="' + esc((rotulo ? rotulo + ": " : "") + texto) + '"><i></i><i></i><i></i><span class="ds-sr">' + esc((rotulo ? rotulo + ": " : "") + texto) + "</span></span>"; }
+  // ícone com texto só para leitor de tela (ex.: cadeado de "Restrita")
+  function icTexto(nome, texto) { return '<span class="ds-ictx" title="' + esc(texto) + '">' + ic(nome) + '<span class="ds-sr">' + esc(texto) + "</span></span>"; }
   function status(tipo, texto) { tipo = ICS[tipo] ? tipo : "neutro"; return '<span class="ds-status ds-status-' + tipo + '">' + ic(ICS[tipo]) + esc(texto) + "</span>"; }
   function vazio(o) {
     var bl = o.tom == "bloqueio";
@@ -1524,7 +1544,7 @@ var DS = (function () {
   return {
     esc: esc, ic: ic, IC: IC, iniciais: iniciais,
     cabecalho: cabecalho, trilha: trilha, voltar: voltar,
-    botao: botao, status: status, vazio: vazio, alerta: alerta,
+    botao: botao, status: status, grupo: grupo, nivel: nivel, icTexto: icTexto, vazio: vazio, alerta: alerta,
     campo: campo, erroCampo: erroCampo, limparErros: limparErros, digitos: digitos, cpfValido: cpfValido, mascarar: mascarar,
     opcoes: opcoes, aoSalvar: aoSalvar,
     cartao: cartao, numero: numero, precisa: precisa, lista: lista, itemLista: itemLista, tabela: tabela, abas: abas, passos: passos, conta: conta,
@@ -2568,9 +2588,11 @@ var P = (function () {
     var acao = L.filter(function (l) { return l.etapa != "Matriculado" && l.data <= HOJE; }).sort(ord);
     var prox = L.filter(function (l) { return l.etapa != "Matriculado" && l.data > HOJE; }).sort(ord);
     var feitos = L.filter(function (l) { return l.etapa == "Matriculado"; }).sort(ord);
-    function grupo(t, X, sub) { return X.length ? '<section class="lgr"><h2>' + t + ' <span class="muted">' + X.length + "</span></h2>" + (sub ? '<p class="nota">' + sub + "</p>" : "") + '<ul class="lfun">' + X.map(function (l) { return linha(l, pode); }).join("") + "</ul></section>" : ""; }
+    V.mN = V.mN || {};
+    function grupo(t, X, sub) { var lim = t == "Precisa de ação" ? 20 : 8, n = V.mN[t] || lim, tot = X.length; X = X.slice(0, n); return tot ? (function () { return '<section class="lgr"><h2>' + t + ' <span class="muted">' + X.length + "</span></h2>" + (sub ? '<p class="nota">' + sub + "</p>" : "") + '<ul class="lfun">' + X.map(function (l) { return linha(l, pode); }).join("") + "</ul>" + (tot > n ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (tot - n) + " restantes)", tipo: "secundario", acao: "mMais", dados: { g: t } }) + "</p>" : "") + "</section>"; })() : ""; }
     return grupo("Precisa de ação", acao, "Próximo passo para hoje ou já passou da data.") + grupo("Próximos dias", prox) + grupo("Matriculadas", feitos);
   }
+  A.mMais = function (b) { V.mN = V.mN || {}; V.mN[b.dataset.g] = (V.mN[b.dataset.g] || 8) + 20; P.rerender(true); };
   function linha(l, pode) {
     var i = ETAPAS.indexOf(l.etapa), atr = l.data < HOJE && i < 6;
     var alunos = l.filhos.map(function (f) { return (f.nome ? primeiroN(f.nome) : "Aluno") + " · " + (f.serie ? serie27(f.serie) : "série a confirmar"); }).join(", ");
@@ -2721,7 +2743,7 @@ var P = (function () {
       V.fichaId = r.seg[0]; V.fichaAba = "financeiro"; history.replaceState(null, "", "#/alunos/" + r.seg[0]);
     }
     if (r.seg[0] && P.aluno(r.seg[0])) return ficha(P.aluno(r.seg[0]));
-    V.alN = V.alN || 40;
+    V.alN = V.alN || 20;
     if (r.q.f == "faltas") { V.alFaltas = true; history.replaceState(null, "", "#/alunos"); }
     var segs = [["", "Todos os segmentos"]].concat(Object.keys(B.SEG).map(function (k) { return [k, B.SEG[k]]; }));
     var tur = [["", "Todas as turmas"]].concat(B.T.filter(function (t) { return !V.alSeg || t.seg == V.alSeg; }).map(function (t) { return [t.id, t.nome]; }));
@@ -2733,20 +2755,21 @@ var P = (function () {
       '<label style="display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px"><input type="checkbox" data-muda="alFaltas"' + (V.alFaltas ? " checked" : "") + ' style="width:24px;height:24px;flex:none">Só alunos com faltas acima de 30% do permitido</label>' +
       '<section class="cx tbx" id="al-lista">' + listaAlunos() + "</section>";
   };
-  A.alInat = function (c) { V.alInat = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
-  A.alFaltas = function (c) { V.alFaltas = c.checked; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
+  A.alInat = function (c) { V.alInat = c.checked; V.alN = 20; document.getElementById("al-lista").innerHTML = listaAlunos(); };
+  A.alFaltas = function (c) { V.alFaltas = c.checked; V.alN = 20; document.getElementById("al-lista").innerHTML = listaAlunos(); };
   function alertasAluno(a) {
     var x = [];
     if (a.saude.alergias.length) x.push(st("Alergia", "pe"));
     if (Object.keys(a.docs).some(function (k) { return a.docs[k] === false; })) x.push(st("Documento pendente", "al"));
     if (P.auts(a).some(P.autVencida)) x.push(st("Autorizado vencido", "al"));
     if (a.faltas >= LIM_FALTAS) x.push(st("Faltas", "pe"));
-    return x.join(" ") || '<span class="nota">Nada pendente</span>';
+    if (!x.length) return '<span class="nota">Nada pendente</span>';
+    return x.slice(0, 2).join("") + (x.length > 2 ? '<span class="nota">e mais ' + (x.length - 2) + " na ficha</span>" : "");
   }
   function listaAlunos() {
     var q = norm(V.alQ);
     var L = B.A.filter(function (a) { var t = P.turmaDe(a); return (V.alInat ? !P.ativo(a) : P.ativo(a)) && (!V.alSeg || t.seg == V.alSeg) && (!V.alTu || t.id == V.alTu) && (!V.alFaltas || a.faltas >= LIM_FALTAS) && (!q || norm(a.nome + " " + a.resp.map(function (r) { return r.nome; }).join(" ")).indexOf(q) > -1); });
-    var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
+    var rows = L.slice(0, V.alN).map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), esc(nomeT(a.turma)), esc(P.respPrincipal(a).nome), '<span class="ds-grupo" style="justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; });
     return '<p class="nota" style="margin-bottom:8px">' + P.plural(L.length, "aluno encontrado", "alunos encontrados") + "</p>" + tabela([{ t: "Aluno", c: "prim" }, { t: "Turma" }, { t: "Responsável" }, { t: "Atenção" }], rows, "Nenhum aluno encontrado.") + (L.length > V.alN ? '<p style="margin-top:12px"><button class="bt ln" type="button" data-acao="alMais">Mostrar mais (' + (L.length - V.alN) + " restantes)</button></p>" : "");
   }
   A.alBusca = function (i) { V.alQ = i.value; V.alN = 40; document.getElementById("al-lista").innerHTML = listaAlunos(); };
@@ -2762,7 +2785,7 @@ var P = (function () {
     V.fichaDeTurma = t.id;
     var L = B.A.filter(function (a) { return a.turma == t.id && P.ativo(a); }), n = L.length;
     return '<a class="lk" href="#/alunos/turmas">Voltar para as turmas</a>' + ph(B.SEG[t.seg], esc(t.nome), "Professor(a) responsável: " + esc(P.func(t.prof).nome) + " · " + n + " de " + t.cap + " vagas ocupadas · " + esc(t.sala)) +
-      '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Idade" }, { t: "Responsável" }, { t: "Atenção" }], L.map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), P.idade(a.nasc) + " anos", esc(P.respPrincipal(a).nome), '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; })) + "</section>";
+      '<section class="cx tbx">' + tabela([{ t: "Aluno", c: "prim" }, { t: "Idade" }, { t: "Responsável" }, { t: "Atenção" }], L.map(function (a) { return { href: "#/alunos/" + a.id, cells: [pes(a.nome, "Matrícula " + a.mat, "#/alunos/" + a.id), P.idade(a.nasc) + " anos", esc(P.respPrincipal(a).nome), '<span class="ds-grupo" style="justify-content:flex-end">' + alertasAluno(a) + "</span>"] }; })) + "</section>";
   }
   function autCard(u, extra) {
     var val = u.val ? (P.autVencida(u) ? st("Venceu em " + fdc(u.val), "pe") : st("Vale até " + fdc(u.val), "ok")) : st("Responsável legal", "in");
@@ -3108,20 +3131,25 @@ var P = (function () {
     var s = S(), prof = P.perfil == "professor"; V.ocF = V.ocF || (prof ? "todas" : "abertas");
     var L = s.ocorrencias.filter(function (o) { return !prof || o.por == P.PERFIS.professor.pessoa; }).filter(function (o) { return V.ocF == "todas" || (V.ocF == "abertas" ? o.status != "Encerrada" : V.ocF == "novas" ? o.status == "Aberta" : V.ocF == "ciencia" ? o.status == "Família comunicada" && !o.ciencia : o.status == "Encerrada"); });
     if (V.ocT) L = L.filter(function (o) { return o.tipo == V.ocT; });
+    var oq = norm(V.ocQ || "").trim(); if (oq.length >= 2) L = L.filter(function (o) { return norm(o.id + " " + o.tipo + " " + o.alunos.map(function (id) { return P.aluno(id).nome; }).join(" ")).indexOf(oq) > -1; });
+    var totL = L.length; V.ocN = V.ocN || 20; L = L.slice(0, V.ocN);
     // EQ4: tabela do DS; no celular cada ocorrência vira um cartão curto (número e tipo, gravidade e situação, aluno e data, ciência)
     var rows = L.map(function (o) {
       var al = o.alunos.map(function (id) { return P.aluno(id).nome; }).join(", ");
-      return { href: "#/ocorrencias/" + o.id, cells: ['<a href="#/ocorrencias/' + o.id + '">' + o.id + "</a> · " + esc(o.tipo), esc(al) + " · " + fd(o.data), dsSt(o.grav, o.grav == "Grave" ? "pe" : o.grav == "Média" ? "al" : "sem") + " " + dsStOc(o.status) + (o.ciencia ? " " + dsSt("Ciente " + fd(o.ciencia.em), "ok") : o.status == "Família comunicada" ? " " + dsSt("Aguardando ciência", "al") : "") + (RESTRITO[o.tipo] ? " " + DS.status("restrito", "Restrita") : "")] };
+      var sit = o.ciencia ? dsSt("Ciente " + fd(o.ciencia.em), "ok") : o.status == "Família comunicada" ? dsSt("Aguardando ciência", "al") : dsStOc(o.status);
+      return { href: "#/ocorrencias/" + o.id, cells: [DS.nivel(o.grav == "Grave" ? 3 : o.grav == "Média" ? 2 : 1, o.grav, "Gravidade") + '<a href="#/ocorrencias/' + o.id + '">' + o.id + "</a> · " + esc(o.tipo) + (RESTRITO[o.tipo] ? DS.icTexto("trava", "Acesso restrito") : ""), esc(al) + " · " + fd(o.data), DS.grupo([sit])] };
     });
     var ab = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }).length, ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length;
     return ph(P.perfil == "professor" ? "Ocorrências · as que você abriu" : "Ocorrências", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") + (P.perfil == "coordenacao" ? U.blocoHoje() : "") +
       abas([["ocorrencias", "Ocorrências"], ["ocorrencias/celular", "Guarda de celular", celVis().filter(function (c) { return c.status == "Guardado"; }).length]], "ocorrencias") +
       filtros([["abertas", "Em aberto", ab], ["novas", "Sem acompanhamento", s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
-      '<div class="campo" style="max-width:360px"><label for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div>" +
-      '<section class="cx tbx">' + DS.tabela({ rotulo: "Ocorrências", colunas: [{ t: "Ocorrência", principal: true }, { t: "Aluno(s) e data", cartao: true, semRotulo: true }, { t: "Gravidade, situação e ciência da família", status: true }], linhas: rows, vazio: { titulo: "Nenhuma ocorrência com esse filtro", texto: "Troque o filtro de situação ou de tipo para ver as outras.", acao: DS.botao({ rotulo: "Ver todas", tipo: "secundario", acao: "ocFiltro", dados: { v: "todas" } }) } }) + "</section>";
+      '<div class="linha2 oc-ctl"><div class="busca"><label class="sr" for="oc-bq">Buscar ocorrência</label>' + ic("busca") + '<input type="search" id="oc-bq" data-digita="ocBusca" placeholder="Buscar pelo aluno, número ou tipo" autocomplete="off" value="' + esc(V.ocQ || "") + '"></div><div class="campo"><label class="sr" for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div></div>" +
+      '<section class="cx tbx">' + DS.tabela({ rotulo: "Ocorrências", colunas: [{ t: "Ocorrência", principal: true }, { t: "Aluno(s) e data", cartao: true, semRotulo: true }, { t: "Situação", status: true }], linhas: rows, vazio: { titulo: "Nenhuma ocorrência com esse filtro", texto: "Troque o filtro de situação ou de tipo para ver as outras.", acao: DS.botao({ rotulo: "Ver todas", tipo: "secundario", acao: "ocFiltro", dados: { v: "todas" } }) } }) + (totL > L.length ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (totL - L.length) + " restantes)", tipo: "secundario", acao: "ocMais" }) + "</p>" : "") + "</section>";
   };
-  A.ocFiltro = function (b) { V.ocF = b.dataset.v; P.rerender(true); };
-  A.ocTipo = function (c) { V.ocT = c.value; P.rerender(true); };
+  A.ocFiltro = function (b) { V.ocF = b.dataset.v; V.ocN = 20; P.rerender(true); };
+  A.ocTipo = function (c) { V.ocT = c.value; V.ocN = 20; P.rerender(true); };
+  A.ocMais = function () { V.ocN = (V.ocN || 20) + 20; P.rerender(true); };
+  var ocT0 = null; A.ocBusca = function (i) { V.ocQ = i.value; V.ocN = 20; clearTimeout(ocT0); ocT0 = setTimeout(function () { P.rerender(true); var j = document.getElementById("oc-bq"); if (j) { j.focus(); j.setSelectionRange(j.value.length, j.value.length); } }, 250); };
   function msgOc(o, a) {
     var r = P.respPrincipal(a);
     return "Olá, " + r.nome.split(" ")[0] + ". Aqui é a coordenação do Colégio Dom Bosco Vila Matilde. Registramos hoje uma ocorrência com " + U.art(a) + " " + P.primeiro(a.nome) + " (" + o.tipo.toLowerCase() + "). O que fizemos: " + o.prov.charAt(0).toLowerCase() + o.prov.slice(1) + " O registro completo está no Portal da Família. Pedimos que confirme a leitura por lá. Se quiser conversar, podemos marcar um horário.";
@@ -3247,12 +3275,14 @@ var P = (function () {
     var aprovar = s.pedidos.filter(function (p) { return p.tipo == "Inclusão de autorizado" && p.status == "Aguardando aprovação"; });
     var L = s.pedidos.filter(function (p) { return V.pF == "todos" || (V.pF == "abertos" ? U.pedidoAberto(p) : V.pF == "vencendo" ? U.vencendo(p) : V.pF == "autorizados" ? p.tipo == "Inclusão de autorizado" : !U.pedidoAberto(p)); });
     L.sort(function (a, b) { return U.pedidoAberto(a) && U.pedidoAberto(b) ? (a.prazo < b.prazo ? -1 : 1) : 0; });
+    var totP = L.length; V.pN = V.pN || 20; L = L.slice(0, V.pN);
     var rows = L.map(function (p) { var a = P.aluno(p.aluno); return { href: "#/pedidos/" + p.id, cells: ['<a href="#/pedidos/' + p.id + '">' + p.id + "</a>", esc(p.tipo), esc(a.nome) + '<br><span class="nota">' + esc(nomeT(a.turma)) + "</span>", esc(p.solicitante) + '<br><span class="nota">' + esc(p.canal) + "</span>", prazoTxt(p), esc(p.resp), stP(p.status)] }; });
     return ph("Pedidos das famílias", "Pedidos das famílias", "Cada pedido ganha um protocolo, um prazo e uma pessoa responsável. A família acompanha pelo portal.", P.total("pedidos") ? '<a class="bt lj" href="#/pedidos/novo">' + ic("mais") + "Novo pedido</a>" : "") +
       filtros([["abertos", "Em aberto", s.pedidos.filter(U.pedidoAberto).length], ["vencendo", "Vencendo", s.pedidos.filter(U.vencendo).length], ["autorizados", "Autorizados para aprovar", aprovar.length], ["concluidos", "Concluídos"], ["todos", "Todos", s.pedidos.length]], V.pF, "pFiltro", "Situação dos pedidos") +
-      '<section class="cx tbx">' + tabela([{ t: "Protocolo", c: "prim" }, { t: "Tipo" }, { t: "Aluno" }, { t: "Pedido por" }, { t: "Prazo" }, { t: "Responsável" }, { t: "Situação" }], rows, "Nenhum pedido com esse filtro.") + "</section>";
+      '<section class="cx tbx">' + tabela([{ t: "Protocolo", c: "prim" }, { t: "Tipo" }, { t: "Aluno" }, { t: "Pedido por" }, { t: "Prazo" }, { t: "Responsável" }, { t: "Situação" }], rows, "Nenhum pedido com esse filtro.") + (totP > L.length ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (totP - L.length) + " restantes)", tipo: "secundario", acao: "pMais" }) + "</p>" : "") + "</section>";
   };
-  A.pFiltro = function (b) { V.pF = b.dataset.v; P.rerender(true); };
+  A.pFiltro = function (b) { V.pF = b.dataset.v; V.pN = 20; P.rerender(true); };
+  A.pMais = function () { V.pN = (V.pN || 20) + 20; P.rerender(true); };
   function msgP(p, a) {
     var r = p.solicitante.split(" ")[0];
     if (p.tipo == "Segunda via de boleto") return "Olá, " + r + ". Aqui é a secretaria do Colégio Dom Bosco Vila Matilde. A segunda via do boleto fica no portal de faturas da educbank: https://minhasfaturas.educbank.com.br/ . Protocolo " + p.id + ".";
@@ -3366,7 +3396,9 @@ var P = (function () {
       '<section class="cx tbx" id="f-lista">' + listaF(L) + "</section>";
   };
   function docsSt(f) { var v = f.docs.filter(function (d) { return d.val < HOJE; }).length, p = f.docs.filter(function (d) { return d.val >= HOJE && P.difDias(d.val) <= 30; }).length; return v ? st(P.plural(v, "vencido", "vencidos"), "pe") : p ? st("Vence em breve", "al") : st("Em dia", "ok"); }
-  function listaF(L) { return tabela([{ t: "Nome", c: "prim" }, { t: "Cargo" }, { t: "Setor" }, { t: "Turno" }, { t: "Contato" }, { t: "Documentos" }], L.map(function (f) { return { href: "#/funcionarios/" + f.id, cells: [pes(f.nome, "na escola desde " + f.desde, "#/funcionarios/" + f.id), esc(f.cargo), esc(f.setor), esc(f.turno), esc(f.tel), docsSt(f)] }; }), "Ninguém encontrado."); }
+  function listaF(L0) { V.fN = V.fN || 20; var L = L0.slice(0, V.fN); return tabelaF(L) + (L0.length > L.length ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (L0.length - L.length) + " restantes)", tipo: "secundario", acao: "fMais" }) + "</p>" : ""); }
+  A.fMais = function () { V.fN = (V.fN || 20) + 20; P.rerender(true); };
+  function tabelaF(L) { return tabela([{ t: "Nome", c: "prim" }, { t: "Cargo" }, { t: "Setor" }, { t: "Turno" }, { t: "Contato" }, { t: "Documentos" }], L.map(function (f) { return { href: "#/funcionarios/" + f.id, cells: [pes(f.nome, "na escola desde " + f.desde, "#/funcionarios/" + f.id), esc(f.cargo), esc(f.setor), esc(f.turno), esc(f.tel), docsSt(f)] }; }), "Ninguém encontrado."); }
   A.fBusca = function (i) { V.fQ = i.value; var q = norm(V.fQ); document.getElementById("f-lista").innerHTML = listaF(B.F.filter(function (f) { return (!V.fS || f.setor == V.fS) && (!q || norm(f.nome + " " + f.cargo).indexOf(q) > -1); })); };
   A.fSetor = function (c) { V.fS = c.value; P.rerender(true); };
   function telaFunc(f) {

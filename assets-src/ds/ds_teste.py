@@ -18,6 +18,9 @@ with sync_playwright() as p:
             r=pg.evaluate(CONTR); tag=f"{w} {tema}"
             ok(not r["contraste"],f"{tag}: contraste de todo texto ({r['contraste'][:3]})")
             ok(pg.evaluate("[...document.querySelectorAll('.ds-status')].every(s=>s.querySelector('svg')&&s.textContent.trim())"),f"{tag}: todo status com ícone e texto")
+            gp=pg.evaluate("(()=>{const g=document.querySelector('#grp .ds-grupo'),cs=getComputedStyle(g);return [cs.display,cs.flexWrap,cs.rowGap,cs.columnGap]})()")
+            ok(gp==["flex","wrap","8px","8px"],f"{tag}: grupo de etiquetas com 8 px de espaço na linha e na coluna ({gp})")
+            ok(pg.evaluate("[...document.querySelectorAll('.ds-nivel,.ds-ictx')].every(e=>e.querySelector('.ds-sr').textContent.trim().length>3)"),f"{tag}: nível e ícone com texto para leitor de tela")
             sr=pg.evaluate("(()=>{const b=document.getElementById('bt-sair'),cs=getComputedStyle(b);return [cs.color,cs.backgroundColor,!!b.querySelector('svg'),b.getBoundingClientRect().height]})()")
             ok(sr[1] in ("rgba(0, 0, 0, 0)","transparent") and sr[0] in ("rgb(179, 38, 30)","rgb(255, 138, 128)") and sr[2] and sr[3]>=44,f"{tag}: botão Sair vermelho de contorno, sem fundo, com ícone e 44 px ({sr})")
             pg.screenshot(path=str(OUT/f"ds-demo-{'cel' if mob else 'desk'}-{tema}.png"),full_page=True)

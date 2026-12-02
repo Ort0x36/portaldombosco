@@ -34,7 +34,9 @@
       '<section class="cx tbx" id="f-lista">' + listaF(L) + "</section>";
   };
   function docsSt(f) { var v = f.docs.filter(function (d) { return d.val < HOJE; }).length, p = f.docs.filter(function (d) { return d.val >= HOJE && P.difDias(d.val) <= 30; }).length; return v ? st(P.plural(v, "vencido", "vencidos"), "pe") : p ? st("Vence em breve", "al") : st("Em dia", "ok"); }
-  function listaF(L) { return tabela([{ t: "Nome", c: "prim" }, { t: "Cargo" }, { t: "Setor" }, { t: "Turno" }, { t: "Contato" }, { t: "Documentos" }], L.map(function (f) { return { href: "#/funcionarios/" + f.id, cells: [pes(f.nome, "na escola desde " + f.desde, "#/funcionarios/" + f.id), esc(f.cargo), esc(f.setor), esc(f.turno), esc(f.tel), docsSt(f)] }; }), "Ninguém encontrado."); }
+  function listaF(L0) { V.fN = V.fN || 20; var L = L0.slice(0, V.fN); return tabelaF(L) + (L0.length > L.length ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (L0.length - L.length) + " restantes)", tipo: "secundario", acao: "fMais" }) + "</p>" : ""); }
+  A.fMais = function () { V.fN = (V.fN || 20) + 20; P.rerender(true); };
+  function tabelaF(L) { return tabela([{ t: "Nome", c: "prim" }, { t: "Cargo" }, { t: "Setor" }, { t: "Turno" }, { t: "Contato" }, { t: "Documentos" }], L.map(function (f) { return { href: "#/funcionarios/" + f.id, cells: [pes(f.nome, "na escola desde " + f.desde, "#/funcionarios/" + f.id), esc(f.cargo), esc(f.setor), esc(f.turno), esc(f.tel), docsSt(f)] }; }), "Ninguém encontrado."); }
   A.fBusca = function (i) { V.fQ = i.value; var q = norm(V.fQ); document.getElementById("f-lista").innerHTML = listaF(B.F.filter(function (f) { return (!V.fS || f.setor == V.fS) && (!q || norm(f.nome + " " + f.cargo).indexOf(q) > -1); })); };
   A.fSetor = function (c) { V.fS = c.value; P.rerender(true); };
   function telaFunc(f) {

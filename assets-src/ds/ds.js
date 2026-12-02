@@ -57,6 +57,12 @@ var DS = (function () {
     return '<button class="' + cls + '" type="' + (o.submit ? "submit" : "button") + '"' + (o.desabilitado ? " disabled" : "") + attrs(at) + ">" + conteudo + "</button>";
   }
   var ICS = { ok: "check", atencao: "relogio", perigo: "alerta", info: "info", neutro: "ponto", restrito: "trava" };
+  // grupo de etiquetas ou botões: sempre com espaço entre eles (8 px na linha e na coluna), nunca colados
+  function grupo(itens, cls) { return '<span class="ds-grupo' + (cls ? " " + cls : "") + '">' + [].concat(itens).filter(Boolean).join("") + "</span>"; }
+  // nível compacto (gravidade): 1, 2 ou 3 barras; a forma e o texto escondido dizem o nível, a cor só reforça
+  function nivel(n, texto, rotulo) { n = Math.max(1, Math.min(3, n)); return '<span class="ds-nivel ds-nivel-' + n + '" title="' + esc((rotulo ? rotulo + ": " : "") + texto) + '"><i></i><i></i><i></i><span class="ds-sr">' + esc((rotulo ? rotulo + ": " : "") + texto) + "</span></span>"; }
+  // ícone com texto só para leitor de tela (ex.: cadeado de "Restrita")
+  function icTexto(nome, texto) { return '<span class="ds-ictx" title="' + esc(texto) + '">' + ic(nome) + '<span class="ds-sr">' + esc(texto) + "</span></span>"; }
   function status(tipo, texto) { tipo = ICS[tipo] ? tipo : "neutro"; return '<span class="ds-status ds-status-' + tipo + '">' + ic(ICS[tipo]) + esc(texto) + "</span>"; }
   function vazio(o) {
     var bl = o.tom == "bloqueio";
@@ -291,7 +297,7 @@ var DS = (function () {
   return {
     esc: esc, ic: ic, IC: IC, iniciais: iniciais,
     cabecalho: cabecalho, trilha: trilha, voltar: voltar,
-    botao: botao, status: status, vazio: vazio, alerta: alerta,
+    botao: botao, status: status, grupo: grupo, nivel: nivel, icTexto: icTexto, vazio: vazio, alerta: alerta,
     campo: campo, erroCampo: erroCampo, limparErros: limparErros, digitos: digitos, cpfValido: cpfValido, mascarar: mascarar,
     opcoes: opcoes, aoSalvar: aoSalvar,
     cartao: cartao, numero: numero, precisa: precisa, lista: lista, itemLista: itemLista, tabela: tabela, abas: abas, passos: passos, conta: conta,

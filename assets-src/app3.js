@@ -235,20 +235,25 @@
     var s = S(), prof = P.perfil == "professor"; V.ocF = V.ocF || (prof ? "todas" : "abertas");
     var L = s.ocorrencias.filter(function (o) { return !prof || o.por == P.PERFIS.professor.pessoa; }).filter(function (o) { return V.ocF == "todas" || (V.ocF == "abertas" ? o.status != "Encerrada" : V.ocF == "novas" ? o.status == "Aberta" : V.ocF == "ciencia" ? o.status == "Família comunicada" && !o.ciencia : o.status == "Encerrada"); });
     if (V.ocT) L = L.filter(function (o) { return o.tipo == V.ocT; });
+    var oq = norm(V.ocQ || "").trim(); if (oq.length >= 2) L = L.filter(function (o) { return norm(o.id + " " + o.tipo + " " + o.alunos.map(function (id) { return P.aluno(id).nome; }).join(" ")).indexOf(oq) > -1; });
+    var totL = L.length; V.ocN = V.ocN || 20; L = L.slice(0, V.ocN);
     // EQ4: tabela do DS; no celular cada ocorrência vira um cartão curto (número e tipo, gravidade e situação, aluno e data, ciência)
     var rows = L.map(function (o) {
       var al = o.alunos.map(function (id) { return P.aluno(id).nome; }).join(", ");
-      return { href: "#/ocorrencias/" + o.id, cells: ['<a href="#/ocorrencias/' + o.id + '">' + o.id + "</a> · " + esc(o.tipo), esc(al) + " · " + fd(o.data), dsSt(o.grav, o.grav == "Grave" ? "pe" : o.grav == "Média" ? "al" : "sem") + " " + dsStOc(o.status) + (o.ciencia ? " " + dsSt("Ciente " + fd(o.ciencia.em), "ok") : o.status == "Família comunicada" ? " " + dsSt("Aguardando ciência", "al") : "") + (RESTRITO[o.tipo] ? " " + DS.status("restrito", "Restrita") : "")] };
+      var sit = o.ciencia ? dsSt("Ciente " + fd(o.ciencia.em), "ok") : o.status == "Família comunicada" ? dsSt("Aguardando ciência", "al") : dsStOc(o.status);
+      return { href: "#/ocorrencias/" + o.id, cells: [DS.nivel(o.grav == "Grave" ? 3 : o.grav == "Média" ? 2 : 1, o.grav, "Gravidade") + '<a href="#/ocorrencias/' + o.id + '">' + o.id + "</a> · " + esc(o.tipo) + (RESTRITO[o.tipo] ? DS.icTexto("trava", "Acesso restrito") : ""), esc(al) + " · " + fd(o.data), DS.grupo([sit])] };
     });
     var ab = s.ocorrencias.filter(function (o) { return o.status != "Encerrada"; }).length, ci = s.ocorrencias.filter(function (o) { return o.status == "Família comunicada" && !o.ciencia; }).length;
     return ph(P.perfil == "professor" ? "Ocorrências · as que você abriu" : "Ocorrências", "Ocorrências", "Registro, acompanhamento e ciência da família. Bullying, violência, automutilação e saúde têm acesso restrito à coordenação e à direção.", P.total("ocorrencias") ? '<a class="bt lj" href="#/ocorrencias/nova">' + ic("mais") + "Nova ocorrência</a>" : "") + (P.perfil == "coordenacao" ? U.blocoHoje() : "") +
       abas([["ocorrencias", "Ocorrências"], ["ocorrencias/celular", "Guarda de celular", celVis().filter(function (c) { return c.status == "Guardado"; }).length]], "ocorrencias") +
       filtros([["abertas", "Em aberto", ab], ["novas", "Sem acompanhamento", s.ocorrencias.filter(function (o) { return o.status == "Aberta"; }).length], ["ciencia", "Aguardando ciência", ci], ["encerradas", "Encerradas"], ["todas", "Todas", s.ocorrencias.length]], V.ocF, "ocFiltro", "Situação") +
-      '<div class="campo" style="max-width:360px"><label for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div>" +
-      '<section class="cx tbx">' + DS.tabela({ rotulo: "Ocorrências", colunas: [{ t: "Ocorrência", principal: true }, { t: "Aluno(s) e data", cartao: true, semRotulo: true }, { t: "Gravidade, situação e ciência da família", status: true }], linhas: rows, vazio: { titulo: "Nenhuma ocorrência com esse filtro", texto: "Troque o filtro de situação ou de tipo para ver as outras.", acao: DS.botao({ rotulo: "Ver todas", tipo: "secundario", acao: "ocFiltro", dados: { v: "todas" } }) } }) + "</section>";
+      '<div class="linha2 oc-ctl"><div class="busca"><label class="sr" for="oc-bq">Buscar ocorrência</label>' + ic("busca") + '<input type="search" id="oc-bq" data-digita="ocBusca" placeholder="Buscar pelo aluno, número ou tipo" autocomplete="off" value="' + esc(V.ocQ || "") + '"></div><div class="campo"><label class="sr" for="oc-t">Tipo</label>' + sel("tipo", [["", "Todos os tipos"]].concat(TIPOS), V.ocT || "", "oc-t", ' data-muda="ocTipo"') + "</div></div>" +
+      '<section class="cx tbx">' + DS.tabela({ rotulo: "Ocorrências", colunas: [{ t: "Ocorrência", principal: true }, { t: "Aluno(s) e data", cartao: true, semRotulo: true }, { t: "Situação", status: true }], linhas: rows, vazio: { titulo: "Nenhuma ocorrência com esse filtro", texto: "Troque o filtro de situação ou de tipo para ver as outras.", acao: DS.botao({ rotulo: "Ver todas", tipo: "secundario", acao: "ocFiltro", dados: { v: "todas" } }) } }) + (totL > L.length ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (totL - L.length) + " restantes)", tipo: "secundario", acao: "ocMais" }) + "</p>" : "") + "</section>";
   };
-  A.ocFiltro = function (b) { V.ocF = b.dataset.v; P.rerender(true); };
-  A.ocTipo = function (c) { V.ocT = c.value; P.rerender(true); };
+  A.ocFiltro = function (b) { V.ocF = b.dataset.v; V.ocN = 20; P.rerender(true); };
+  A.ocTipo = function (c) { V.ocT = c.value; V.ocN = 20; P.rerender(true); };
+  A.ocMais = function () { V.ocN = (V.ocN || 20) + 20; P.rerender(true); };
+  var ocT0 = null; A.ocBusca = function (i) { V.ocQ = i.value; V.ocN = 20; clearTimeout(ocT0); ocT0 = setTimeout(function () { P.rerender(true); var j = document.getElementById("oc-bq"); if (j) { j.focus(); j.setSelectionRange(j.value.length, j.value.length); } }, 250); };
   function msgOc(o, a) {
     var r = P.respPrincipal(a);
     return "Olá, " + r.nome.split(" ")[0] + ". Aqui é a coordenação do Colégio Dom Bosco Vila Matilde. Registramos hoje uma ocorrência com " + U.art(a) + " " + P.primeiro(a.nome) + " (" + o.tipo.toLowerCase() + "). O que fizemos: " + o.prov.charAt(0).toLowerCase() + o.prov.slice(1) + " O registro completo está no Portal da Família. Pedimos que confirme a leitura por lá. Se quiser conversar, podemos marcar um horário.";
@@ -374,12 +379,14 @@
     var aprovar = s.pedidos.filter(function (p) { return p.tipo == "Inclusão de autorizado" && p.status == "Aguardando aprovação"; });
     var L = s.pedidos.filter(function (p) { return V.pF == "todos" || (V.pF == "abertos" ? U.pedidoAberto(p) : V.pF == "vencendo" ? U.vencendo(p) : V.pF == "autorizados" ? p.tipo == "Inclusão de autorizado" : !U.pedidoAberto(p)); });
     L.sort(function (a, b) { return U.pedidoAberto(a) && U.pedidoAberto(b) ? (a.prazo < b.prazo ? -1 : 1) : 0; });
+    var totP = L.length; V.pN = V.pN || 20; L = L.slice(0, V.pN);
     var rows = L.map(function (p) { var a = P.aluno(p.aluno); return { href: "#/pedidos/" + p.id, cells: ['<a href="#/pedidos/' + p.id + '">' + p.id + "</a>", esc(p.tipo), esc(a.nome) + '<br><span class="nota">' + esc(nomeT(a.turma)) + "</span>", esc(p.solicitante) + '<br><span class="nota">' + esc(p.canal) + "</span>", prazoTxt(p), esc(p.resp), stP(p.status)] }; });
     return ph("Pedidos das famílias", "Pedidos das famílias", "Cada pedido ganha um protocolo, um prazo e uma pessoa responsável. A família acompanha pelo portal.", P.total("pedidos") ? '<a class="bt lj" href="#/pedidos/novo">' + ic("mais") + "Novo pedido</a>" : "") +
       filtros([["abertos", "Em aberto", s.pedidos.filter(U.pedidoAberto).length], ["vencendo", "Vencendo", s.pedidos.filter(U.vencendo).length], ["autorizados", "Autorizados para aprovar", aprovar.length], ["concluidos", "Concluídos"], ["todos", "Todos", s.pedidos.length]], V.pF, "pFiltro", "Situação dos pedidos") +
-      '<section class="cx tbx">' + tabela([{ t: "Protocolo", c: "prim" }, { t: "Tipo" }, { t: "Aluno" }, { t: "Pedido por" }, { t: "Prazo" }, { t: "Responsável" }, { t: "Situação" }], rows, "Nenhum pedido com esse filtro.") + "</section>";
+      '<section class="cx tbx">' + tabela([{ t: "Protocolo", c: "prim" }, { t: "Tipo" }, { t: "Aluno" }, { t: "Pedido por" }, { t: "Prazo" }, { t: "Responsável" }, { t: "Situação" }], rows, "Nenhum pedido com esse filtro.") + (totP > L.length ? '<p class="mais-w">' + DS.botao({ rotulo: "Mostrar mais (" + (totP - L.length) + " restantes)", tipo: "secundario", acao: "pMais" }) + "</p>" : "") + "</section>";
   };
-  A.pFiltro = function (b) { V.pF = b.dataset.v; P.rerender(true); };
+  A.pFiltro = function (b) { V.pF = b.dataset.v; V.pN = 20; P.rerender(true); };
+  A.pMais = function () { V.pN = (V.pN || 20) + 20; P.rerender(true); };
   function msgP(p, a) {
     var r = p.solicitante.split(" ")[0];
     if (p.tipo == "Segunda via de boleto") return "Olá, " + r + ". Aqui é a secretaria do Colégio Dom Bosco Vila Matilde. A segunda via do boleto fica no portal de faturas da educbank: https://minhasfaturas.educbank.com.br/ . Protocolo " + p.id + ".";

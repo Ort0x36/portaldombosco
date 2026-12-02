@@ -80,6 +80,15 @@
 /* ---------- 2.5 status ---------- */
 .ds-status{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:3px 10px 3px 8px;border-radius:var(--r-pill);font:700 var(--fs-min)/1.2 var(--f-tx);white-space:nowrap;vertical-align:middle}
 .ds-status svg{width:16px;height:16px;flex:none}
+.ds-grupo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ds-nivel{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px;margin-right:8px}
+.ds-nivel i{width:4px;border-radius:2px;background:var(--line)}
+.ds-nivel i:nth-child(1){height:6px}.ds-nivel i:nth-child(2){height:11px}.ds-nivel i:nth-child(3){height:16px}
+.ds-nivel-1 i:nth-child(1){background:var(--ok-t)}
+.ds-nivel-2 i:nth-child(-n+2){background:var(--warn-t)}
+.ds-nivel-3 i{background:var(--danger-t)}
+.ds-ictx{display:inline-flex;vertical-align:-3px;color:var(--danger-t);margin-left:6px}
+.ds-ictx svg{width:18px;height:18px}
 .ds-status-ok{background:var(--ok-f);color:var(--ok-t)}
 .ds-status-atencao{background:var(--warn-f);color:var(--warn-t)}
 .ds-status-perigo,.ds-status-restrito{background:var(--danger-f);color:var(--danger-t)}
@@ -196,7 +205,7 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
  .ds-tabela td.ds-td-p a:after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}
- .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}}
+ .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}}
 
 /* ---------- 2.15 toast ---------- */
 .ds-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;display:flex;align-items:center;gap:var(--s3);max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:var(--r-lg);background:var(--deep);color:var(--on-deep);box-shadow:var(--sh-alta);font:600 var(--fs-corpo)/1.4 var(--f-tx);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s}

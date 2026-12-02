@@ -409,12 +409,12 @@ ol.lista .ic{font-weight:700}
 .lr-p{font-size:15px;color:var(--suave)}
 .lr-p b{color:var(--marinho)}
 .lr-p.atr b{color:var(--pe-t)}
-.lr-d{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.lr-d{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end}
 .etq{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap}
 .lr-b{min-height:44px;font-size:15px;padding:8px 14px}
 .lr-b svg{width:18px;height:18px}
 .lr.novo{box-shadow:inset 4px 0 0 var(--laranja);background:var(--al2-f)}
-.lr.novo .lr-a{padding-left:14px}
+.lr.novo{padding-inline:14px;border-radius:12px}
 .js .lr.chegou,.js .qc.chegou{animation:chega .9s cubic-bezier(.2,.9,.3,1.2) 1}
 .js .lr.mudou{animation:mudou 1.2s ease-out 1}
 @keyframes mudou{0%{background:var(--ok-f)}100%{background:var(--surface)}}
@@ -617,3 +617,8 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .conta-topo:empty{display:none}
 @media (max-width:639px){.conta-topo .ds-conta-n{display:none}.conta-topo .ds-conta-bt{padding:4px;border:0}}
 @media (max-width:419px){.conta-topo{display:none}}
+.oc-ctl{align-items:end}.oc-ctl .busca{margin:0}
+.mais-w{margin-top:12px;text-align:center}
+/* regra nova: etiquetas nunca coladas (QUALIDADE.md) */
+.tb td>.st+.st,.tb td>.st+span .st{margin-left:8px}
+.tb td .st{margin-top:2px;margin-bottom:2px}
