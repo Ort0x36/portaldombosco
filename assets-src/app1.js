@@ -248,7 +248,7 @@ var P = (function () {
       h = (cc ? '<div class="m-conta"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(cc.nome)) + '</span><div><b>' + esc(cc.nome) + "</b><small>" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</small></div></div>" : "") + '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
         var n = contagem(it[0]);
         return '<li><a href="#/' + it[0] + '"' + (ativo == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-      }).join("") + "</ul>" + (cc ? '<div class="m-sair-w"><button class="m-sair" type="button" data-acao="sair">' + ic("saida") + "<span>Sair</span></button></div>" : "");
+      }).join("") + "</ul>" + (cc ? '<div class="m-sair-w">' + DS.botao({ rotulo: "Sair", tipo: "sair", acao: "sair", largo: true, classe: "m-sair" }) + "</div>" : "");
       var ct = document.getElementById("conta-topo"); if (ct) ct.innerHTML = cc ? DS.conta({ nome: cc.nome, papel: PERFIS[perfil].nome, acao: "abrirConta" }) : "";
     }
     box.innerHTML = h;
@@ -334,7 +334,7 @@ var P = (function () {
     ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
     ACOES.abrirConta = function () {
       if (!conta) return; var car = conta.cargo || (FU[conta.func] && FU[conta.func].cargo) || PERFIS[perfil].papel;
-      DS.camada.abrir({ titulo: "Sua conta", lado: "baixo", corpoHtml: '<div class="ds-conta-topo"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(conta.nome)) + '</span><div><b>' + esc(conta.nome) + "</b><br><span class=\"muted\">" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</span><br><span class=\"muted\">" + esc(conta.login) + "</span></div></div>" + DS.botao({ rotulo: "Sair", tipo: "discreto", largo: true, acao: "sair", icone: "voltar" }) + '<p class="nota">Sair encerra a sessão neste aparelho. Na prévia, a troca de pessoa é pelo botão Contas de demonstração, na faixa do topo.</p>' });
+      DS.camada.abrir({ titulo: "Sua conta", lado: "baixo", corpoHtml: '<div class="ds-conta-topo"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(conta.nome)) + '</span><div><b>' + esc(conta.nome) + "</b><br><span class=\"muted\">" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</span><br><span class=\"muted\">" + esc(conta.login) + "</span></div></div>" + DS.botao({ rotulo: "Sair", tipo: "sair", largo: true, acao: "sair" }) + '<p class="nota">Sair encerra a sessão neste aparelho. Na prévia, a troca de pessoa é pelo botão Contas de demonstração, na faixa do topo.</p>' });
     };
     ACOES.sair = function () { if (typeof DS != "undefined") DS.camada.fecharTudo(true); if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
     marcarTema(); corBarra();

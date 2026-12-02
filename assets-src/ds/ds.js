@@ -20,6 +20,7 @@ var DS = (function () {
     busca: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     externo: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
     ponto: '<circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',
+    sair: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/>',
     olho: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     olhoFechado: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
   };
@@ -47,7 +48,8 @@ var DS = (function () {
   function botao(o) {
     var cls = "ds-bt ds-bt-" + (o.tipo || "secundario") + (o.grande ? " ds-bt-gr" : "") + (o.largo ? " ds-bt-largo" : "") + (o.classe ? " " + o.classe : "");
     if (o.tipo == "texto") cls = "ds-bt-texto" + (o.classe ? " " + o.classe : "");
-    var conteudo = (o.icone ? ic(o.icone) : "") + esc(o.rotulo);
+    var icone = o.icone || (o.tipo == "sair" ? "sair" : "");  // "sair": só nas ações que encerram a sessão (texto e contorno vermelhos, fundo transparente)
+    var conteudo = (icone ? ic(icone) : "") + esc(o.rotulo);
     var at = dados(o.dados); if (o.acao) at["data-acao"] = o.acao; if (o.umClique) at["data-um-clique"] = true; if (o.id) at.id = o.id; if (o.rotuloAcessivel) at["aria-label"] = o.rotuloAcessivel;
     if (o.href && !o.desabilitado) return '<a class="' + cls + '" href="' + esc(o.href) + '"' + attrs(at) + ">" + conteudo + "</a>";
     if (o.href) return '<a class="' + cls + '" aria-disabled="true" role="link"' + attrs(at) + ">" + conteudo + "</a>";

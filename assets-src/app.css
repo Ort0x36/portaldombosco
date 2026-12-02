@@ -612,8 +612,7 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .m-conta{display:flex;gap:10px;align-items:center;padding:4px 4px 14px;margin-bottom:10px;border-bottom:1px solid var(--linha)}
 .m-conta div{display:grid;line-height:1.25;min-width:0}.m-conta b{font-size:16px}.m-conta small{font-size:14px;color:var(--suave)}
 .m-sair-w{margin-top:10px;padding-top:10px;border-top:1px solid var(--linha)}
-.m-sair{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--tinta);font:600 16px var(--f-tx);cursor:pointer;text-align:left}
-.m-sair:hover{background:var(--nuvem)}.m-sair svg{width:22px;height:22px;color:var(--suave)}
+.m-sair{justify-content:flex-start}
 .conta-topo{display:flex;align-items:center}
 .conta-topo:empty{display:none}
 @media (max-width:639px){.conta-topo .ds-conta-n{display:none}.conta-topo .ds-conta-bt{padding:4px;border:0}}

@@ -42,7 +42,7 @@
  --brand:#12306B;--on-brand:#FFFFFF;--accent-txt:#B04F00;--teal-txt:#11696A;--cta:#FF891C;--on-cta:#1A1206;
  --deep:#0B1F49;--on-deep:#FFFFFF;--wa:#0F7B3F;--focus:#B04F00;--field-line:#74869F;--field:#FFFFFF;
  --ok-t:#0C5859;--ok-f:#E2F3F1;--warn-t:#8A5A00;--warn-f:#FFF1D6;--danger-t:#B3261E;--danger-f:#FDE8E7;--info-t:#12306B;--info-f:#E4EEF6;--ne-t:#3B475C;--ne-f:#EEF1F5;
- --okbt:#11696A;--on-okbt:#FFFFFF;--dangerbt:#B3261E;--on-dangerbt:#FFFFFF;
+ --okbt:#11696A;--on-okbt:#FFFFFF;--dangerbt:#B3261E;--on-dangerbt:#FFFFFF;--sair-t:#B3261E;--sair-f:#FDE8E7;
  --sh:0 1px 2px rgba(11,31,73,.06),0 10px 26px -16px rgba(11,31,73,.30);--sh-alta:0 24px 60px -20px rgba(7,15,32,.55);
  --f-tt:"Barlow Condensed",system-ui,sans-serif;--f-tx:Figtree,system-ui,sans-serif;
  --fs-h1:clamp(32px,4.4vw,44px);--fs-h2:28px;--fs-h3:22px;--fs-num:44px;--fs-lead:17px;--fs-corpo:16px;--fs-apoio:15px;--fs-min:14px;
@@ -53,12 +53,12 @@
  --bg:#0C1526;--surface:#131F35;--surface-2:#1B2A45;--line:#2C3D5C;--text:#E8EEF7;--muted:#A9B6CB;
  --brand:#8DB4F5;--on-brand:#0C1526;--accent-txt:#FFA24D;--teal-txt:#5CC9C6;--deep:#16294D;--focus:#FFB21C;--field-line:#6B80A3;--field:#0F1A2E;
  --ok-t:#5BD49A;--ok-f:#12302A;--warn-t:#FFB21C;--warn-f:#2A2312;--danger-t:#FF8A80;--danger-f:#2E1A1C;--info-t:#8DB4F5;--info-f:#1B2A45;--ne-t:#C9D3E3;--ne-f:#1B2A45;
- --okbt:#5CC9C6;--on-okbt:#0C1526;--dangerbt:#FF8A80;--on-dangerbt:#2A0E0E;--sh:0 0 0 transparent;--sh-alta:0 0 0 1px var(--line)}}
+ --okbt:#5CC9C6;--on-okbt:#0C1526;--dangerbt:#FF8A80;--on-dangerbt:#2A0E0E;--sair-t:#FF8A80;--sair-f:#2E1A1C;--sh:0 0 0 transparent;--sh-alta:0 0 0 1px var(--line)}}
 :root[data-tema="escuro"]{color-scheme:dark;
  --bg:#0C1526;--surface:#131F35;--surface-2:#1B2A45;--line:#2C3D5C;--text:#E8EEF7;--muted:#A9B6CB;
  --brand:#8DB4F5;--on-brand:#0C1526;--accent-txt:#FFA24D;--teal-txt:#5CC9C6;--deep:#16294D;--focus:#FFB21C;--field-line:#6B80A3;--field:#0F1A2E;
  --ok-t:#5BD49A;--ok-f:#12302A;--warn-t:#FFB21C;--warn-f:#2A2312;--danger-t:#FF8A80;--danger-f:#2E1A1C;--info-t:#8DB4F5;--info-f:#1B2A45;--ne-t:#C9D3E3;--ne-f:#1B2A45;
- --okbt:#5CC9C6;--on-okbt:#0C1526;--dangerbt:#FF8A80;--on-dangerbt:#2A0E0E;--sh:0 0 0 transparent;--sh-alta:0 0 0 1px var(--line)}
+ --okbt:#5CC9C6;--on-okbt:#0C1526;--dangerbt:#FF8A80;--on-dangerbt:#2A0E0E;--sair-t:#FF8A80;--sair-f:#2E1A1C;--sh:0 0 0 transparent;--sh-alta:0 0 0 1px var(--line)}
 
 /* ---------- utilitários ---------- */
 .ds-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -101,6 +101,9 @@
 .ds-bt-perigoso{background:var(--dangerbt);color:var(--on-dangerbt)}
 .ds-bt-ok{background:var(--okbt);color:var(--on-okbt)}
 .ds-bt-whats{background:var(--wa);color:#FFFFFF}
+/* sair: encerra a sessão. Vermelho no texto e no contorno, fundo transparente (não é o botão de perigo cheio) */
+.ds-bt-sair{background:transparent;color:var(--sair-t);box-shadow:inset 0 0 0 2px var(--sair-t)}
+.ds-bt-sair:hover,.ds-bt-sair:focus-visible{background:var(--sair-f);filter:none}
 .ds-bt-texto{display:inline-flex;align-items:center;gap:6px;min-height:var(--toque);padding:0 2px;background:none;border:0;color:var(--teal-txt);font:700 var(--fs-corpo)/1.2 var(--f-tx);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ds-bt-gr{min-height:var(--alt-bt-gr);font-size:17px;padding:12px 22px}
 .ds-bt-largo{width:100%}
@@ -889,8 +892,7 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 .m-conta{display:flex;gap:10px;align-items:center;padding:4px 4px 14px;margin-bottom:10px;border-bottom:1px solid var(--linha)}
 .m-conta div{display:grid;line-height:1.25;min-width:0}.m-conta b{font-size:16px}.m-conta small{font-size:14px;color:var(--suave)}
 .m-sair-w{margin-top:10px;padding-top:10px;border-top:1px solid var(--linha)}
-.m-sair{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--tinta);font:600 16px var(--f-tx);cursor:pointer;text-align:left}
-.m-sair:hover{background:var(--nuvem)}.m-sair svg{width:22px;height:22px;color:var(--suave)}
+.m-sair{justify-content:flex-start}
 .conta-topo{display:flex;align-items:center}
 .conta-topo:empty{display:none}
 @media (max-width:639px){.conta-topo .ds-conta-n{display:none}.conta-topo .ds-conta-bt{padding:4px;border:0}}
@@ -1251,6 +1253,7 @@ var DS = (function () {
     busca: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     externo: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
     ponto: '<circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',
+    sair: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/>',
     olho: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     olhoFechado: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
   };
@@ -1278,7 +1281,8 @@ var DS = (function () {
   function botao(o) {
     var cls = "ds-bt ds-bt-" + (o.tipo || "secundario") + (o.grande ? " ds-bt-gr" : "") + (o.largo ? " ds-bt-largo" : "") + (o.classe ? " " + o.classe : "");
     if (o.tipo == "texto") cls = "ds-bt-texto" + (o.classe ? " " + o.classe : "");
-    var conteudo = (o.icone ? ic(o.icone) : "") + esc(o.rotulo);
+    var icone = o.icone || (o.tipo == "sair" ? "sair" : "");  // "sair": só nas ações que encerram a sessão (texto e contorno vermelhos, fundo transparente)
+    var conteudo = (icone ? ic(icone) : "") + esc(o.rotulo);
     var at = dados(o.dados); if (o.acao) at["data-acao"] = o.acao; if (o.umClique) at["data-um-clique"] = true; if (o.id) at.id = o.id; if (o.rotuloAcessivel) at["aria-label"] = o.rotuloAcessivel;
     if (o.href && !o.desabilitado) return '<a class="' + cls + '" href="' + esc(o.href) + '"' + attrs(at) + ">" + conteudo + "</a>";
     if (o.href) return '<a class="' + cls + '" aria-disabled="true" role="link"' + attrs(at) + ">" + conteudo + "</a>";
@@ -2219,7 +2223,7 @@ var P = (function () {
       h = (cc ? '<div class="m-conta"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(cc.nome)) + '</span><div><b>' + esc(cc.nome) + "</b><small>" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</small></div></div>" : "") + '<p class="mt">' + esc(PERFIS[perfil].nome) + "</p><ul>" + L.map(function (it) {
         var n = contagem(it[0]);
         return '<li><a href="#/' + it[0] + '"' + (ativo == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-      }).join("") + "</ul>" + (cc ? '<div class="m-sair-w"><button class="m-sair" type="button" data-acao="sair">' + ic("saida") + "<span>Sair</span></button></div>" : "");
+      }).join("") + "</ul>" + (cc ? '<div class="m-sair-w">' + DS.botao({ rotulo: "Sair", tipo: "sair", acao: "sair", largo: true, classe: "m-sair" }) + "</div>" : "");
       var ct = document.getElementById("conta-topo"); if (ct) ct.innerHTML = cc ? DS.conta({ nome: cc.nome, papel: PERFIS[perfil].nome, acao: "abrirConta" }) : "";
     }
     box.innerHTML = h;
@@ -2305,7 +2309,7 @@ var P = (function () {
     ACOES.tema = function (b) { aplicarTema(b.dataset.temaBt); };
     ACOES.abrirConta = function () {
       if (!conta) return; var car = conta.cargo || (FU[conta.func] && FU[conta.func].cargo) || PERFIS[perfil].papel;
-      DS.camada.abrir({ titulo: "Sua conta", lado: "baixo", corpoHtml: '<div class="ds-conta-topo"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(conta.nome)) + '</span><div><b>' + esc(conta.nome) + "</b><br><span class=\"muted\">" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</span><br><span class=\"muted\">" + esc(conta.login) + "</span></div></div>" + DS.botao({ rotulo: "Sair", tipo: "discreto", largo: true, acao: "sair", icone: "voltar" }) + '<p class="nota">Sair encerra a sessão neste aparelho. Na prévia, a troca de pessoa é pelo botão Contas de demonstração, na faixa do topo.</p>' });
+      DS.camada.abrir({ titulo: "Sua conta", lado: "baixo", corpoHtml: '<div class="ds-conta-topo"><span class="ds-ini" aria-hidden="true">' + esc(DS.iniciais(conta.nome)) + '</span><div><b>' + esc(conta.nome) + "</b><br><span class=\"muted\">" + esc(car) + " · " + esc(PERFIS[perfil].nome) + "</span><br><span class=\"muted\">" + esc(conta.login) + "</span></div></div>" + DS.botao({ rotulo: "Sair", tipo: "sair", largo: true, acao: "sair" }) + '<p class="nota">Sair encerra a sessão neste aparelho. Na prévia, a troca de pessoa é pelo botão Contas de demonstração, na faixa do topo.</p>' });
     };
     ACOES.sair = function () { if (typeof DS != "undefined") DS.camada.fecharTudo(true); if (conta) { log("Saiu do portal"); salvar(); toast("Você saiu do portal."); } sairConta(); ir("#/"); };
     marcarTema(); corBarra();
@@ -3753,7 +3757,7 @@ var P = (function () {
     el.innerHTML = '<div class="acoes-top"><h2 id="demo-t">Contas de demonstração</h2><button class="bt dc g-x" type="button" data-acao="fecharCamadas" aria-label="Fechar">' + ic("x") + '</button></div>' +
       '<p class="muted" style="margin-bottom:12px">Só existe na prévia. "Usar esta conta" preenche o login e mostra o acesso acontecendo, com o papel que vem da conta.</p><ul class="demo-l">' +
       P.contas().map(function (c) { var ok = P.contaAtiva(c); return "<li>" + av(c.nome) + '<div class="demo-n"><b>' + esc(c.nome) + "</b><small>" + esc(papelNome(c) + " · " + cargo(c)) + "</small><small>" + esc(c.login) + (DECISOES.loginCpf ? " · CPF " + cpfConta(c) : "") + "</small><small>" + chipSit(c) + (eu && eu.id == c.id ? " " + st("Em uso agora", "in") : "") + '</small></div><button class="bt dc" type="button" data-acao="usarConta" data-id="' + c.id + '">Usar esta conta</button></li>'; }).join("") +
-      '</ul><div class="acoes" style="margin-top:14px">' + (eu ? '<button class="bt ln" type="button" data-acao="sairDemo">Sair da conta de ' + esc(primeiro(eu.nome)) + "</button>" : "") + '<button class="bt dc" type="button" data-acao="restaurarDemo">Restaurar a prévia</button></div><p class="nota" style="margin-top:10px">Tudo aqui é fictício e fica só neste aparelho.</p>';
+      '</ul><div class="acoes" style="margin-top:14px">' + (eu ? DS.botao({ rotulo: "Sair da conta de " + primeiro(eu.nome), tipo: "sair", acao: "sairDemo" }) : "") + '<button class="bt dc" type="button" data-acao="restaurarDemo">Restaurar a prévia</button></div><p class="nota" style="margin-top:10px">Tudo aqui é fictício e fica só neste aparelho.</p>';
     abrir(el); var x = el.querySelector("[data-acao=usarConta]"); if (x) x.focus();
   };
   A.sairDemo = function () { fecharCamadas(true); A.sair(); };

@@ -18,6 +18,8 @@ with sync_playwright() as p:
             r=pg.evaluate(CONTR); tag=f"{w} {tema}"
             ok(not r["contraste"],f"{tag}: contraste de todo texto ({r['contraste'][:3]})")
             ok(pg.evaluate("[...document.querySelectorAll('.ds-status')].every(s=>s.querySelector('svg')&&s.textContent.trim())"),f"{tag}: todo status com ícone e texto")
+            sr=pg.evaluate("(()=>{const b=document.getElementById('bt-sair'),cs=getComputedStyle(b);return [cs.color,cs.backgroundColor,!!b.querySelector('svg'),b.getBoundingClientRect().height]})()")
+            ok(sr[1] in ("rgba(0, 0, 0, 0)","transparent") and sr[0] in ("rgb(179, 38, 30)","rgb(255, 138, 128)") and sr[2] and sr[3]>=44,f"{tag}: botão Sair vermelho de contorno, sem fundo, com ícone e 44 px ({sr})")
             pg.screenshot(path=str(OUT/f"ds-demo-{'cel' if mob else 'desk'}-{tema}.png"),full_page=True)
             if tema=="escuro": c.close(); continue
             # alvos
@@ -28,7 +30,10 @@ with sync_playwright() as p:
             # máscaras
             pg.fill("#f-cpf",""); pg.type("#f-cpf","34812956005"); ok(pg.input_value("#f-cpf")=="348.129.560-05","máscara de CPF")
             pg.click("#f-tel"); ok(pg.evaluate("document.getElementById('f-cpf').getAttribute('aria-invalid')")=="false","CPF válido não acusa erro ao sair do campo")
+            y0=pg.evaluate("document.querySelector('#f [type=submit]').getBoundingClientRect().top+scrollY")
             pg.fill("#f-cpf",""); pg.type("#f-cpf","12345678900"); pg.click("#f-tel")
+            y1=pg.evaluate("document.querySelector('#f [type=submit]').getBoundingClientRect().top+scrollY")
+            ok(abs(y1-y0)<1,f"erro do CPF ao sair do campo não empurra o botão ({y0:.0f} e {y1:.0f})")
             ok(pg.evaluate("document.getElementById('f-cpf').getAttribute('aria-invalid')")=="true" and "dígitos não batem" in pg.inner_text("#f-cpf-er"),"CPF com dígito errado acusa ao sair do campo")
             pg.type("#f-tel","11912345678"); ok(pg.input_value("#f-tel")=="(11) 91234-5678","máscara de telefone")
             pg.type("#f-u","maria.silva@x"); ok(pg.input_value("#f-u")=="maria.silva@x","e-mail fica como e-mail")
