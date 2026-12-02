@@ -70,6 +70,10 @@
 /* sair: encerra a sessão. Vermelho no texto e no contorno, fundo transparente (não é o botão de perigo cheio) */
 .ds-bt-sair{background:transparent;color:var(--sair-t);box-shadow:inset 0 0 0 2px var(--sair-t)}
 .ds-bt-sair:hover,.ds-bt-sair:focus-visible{background:var(--sair-f);filter:none}
+/* perigo: ação séria que abre uma confirmação (Encerrar acesso, Excluir). Mesmo vermelho do sair, ícone de cadeado; nunca sublinhado */
+.ds-bt-perigo{background:transparent;color:var(--sair-t);box-shadow:inset 0 0 0 2px var(--sair-t);padding-inline:18px;min-height:44px}
+.ds-bt-perigo:hover,.ds-bt-perigo:focus-visible{background:var(--sair-f);filter:none}
+a.ds-bt,a.ds-bt:hover,a.ds-bt:focus{text-decoration:none}
 .ds-bt-texto{display:inline-flex;align-items:center;gap:6px;min-height:var(--toque);padding:0 2px;background:none;border:0;color:var(--teal-txt);font:700 var(--fs-corpo)/1.2 var(--f-tx);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ds-bt-gr{min-height:var(--alt-bt-gr);font-size:17px;padding:12px 22px}
 .ds-bt-largo{width:100%}
@@ -192,6 +196,7 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
 .ds-tabela th{text-align:left;font:700 var(--fs-min)/1.3 var(--f-tx);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--line)}
 .ds-tabela td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
 .ds-tabela tr[data-href]{cursor:pointer}
+.ds-tabela td.ds-td-p a{display:inline-block;padding:13px 0;margin:-13px 0}
 .ds-tabela tr[data-href]:hover td{background:var(--surface-2)}
 @media (max-width:759px){
  .ds-tabela,.ds-tabela tbody{display:block}
@@ -201,7 +206,6 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
  .ds-tabela td.ds-td-fora{display:none}
  .ds-tabela td.ds-td-p{font-weight:700;font-size:16px;line-height:1.35}
  .ds-tabela tr{position:relative}
- .ds-tabela td.ds-td-p a{display:inline-block;padding:13px 0;margin:-13px 0}
  .ds-tabela td.ds-td-p a:after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}

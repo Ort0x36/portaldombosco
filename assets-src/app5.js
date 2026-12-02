@@ -155,9 +155,9 @@
     h += '<p class="nota">Cada pessoa tem a própria conta. O setor é o papel da conta: encerrar o acesso de uma pessoa não mexe nas outras contas do mesmo setor.</p>';
     h += '<p class="nota">' + ic("info", "ii") + ' Onde a equipe entra: na versão real, pelo endereço próprio do Portal da Equipe ou pelo app instalado nos aparelhos da escola. O Portal da Equipe não aparece no site público da escola; lá fica só o link do Portal do Aluno e da Família.</p>';
     h += '<section class="cx tbx">' + U.tabela([{ t: "Pessoa", c: "prim" }, { t: "Papel" }, { t: "Situação" }, { t: "Último acesso" }, { t: "Aparelhos" }, { t: "Ação" }], s.contas.map(function (c) {
-      var acao = c.papel == "direcao" ? '<span class="nota">A direção não encerra o próprio acesso</span>' : P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "");
+      var acao = c.papel == "direcao" ? '<span class="nota">A direção não encerra o próprio acesso</span>' : P.contaAtiva(c) ? DS.botao({ rotulo: "Encerrar acesso", tipo: "perigo", href: "#/config/contas/" + c.id + "/encerrar" }) : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "");
       if (U.acaoConvite && U.acaoConvite(c)) acao = U.acaoConvite(c) + " " + acao;
-      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (U.notaConvite ? U.notaConvite(c) : "") + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11)), c.status == "Desligada" ? "0" : esc(c.aparelhos.join(", ")), acao] };
+      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (U.notaConvite ? U.notaConvite(c) : "") + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(U.ultimoAcesso(c)), c.status == "Desligada" ? "0" : !c.aparelhos.length ? '<span class="muted">Nenhum ainda</span>' : esc(c.aparelhos.join(", ")), acao] };
     })) + "</section>";
     h += '<p class="nota">Conta temporária (professor substituto, estagiário): tem data de fim e se encerra sozinha no dia seguinte.</p>';
     if (U.blocoConvidar) h += U.blocoConvidar();
@@ -296,6 +296,11 @@
     if (rod && fab) new IntersectionObserver(function (es) { fab.classList.toggle("some", es.some(function (x) { return x.isIntersecting; })); }, { rootMargin: "0px 0px 140px 0px" }).observe(rod);
   }
 
+  // último acesso sem texto solto: quem nunca entrou diz por quê; data faltando vira "Sem registro"
+  U.ultimoAcesso = function (c) {
+    if (!c.ultimo) return c.convite && c.convite.st == "Enviado" ? "Ainda não entrou (convite enviado em " + fd(c.convite.env || c.convite.em) + ")" : "Sem registro";
+    return fd(c.ultimo) + (c.ultimo.length > 11 ? " às " + c.ultimo.slice(11) : "");
+  };
   // ---------- "Precisa de você hoje" ----------
   U.precisaHoje = function () {
     var s = S(), pf = P.perfil, L = [];

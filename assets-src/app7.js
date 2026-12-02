@@ -45,7 +45,7 @@
   T.funcStatus = function (f) {
     if (P.perfil != "direcao") return "";
     var x = (S().funcInativos || {})[f.id], c = P.contas().filter(function (k) { return k.func == f.id; })[0];
-    if (x) return '<div class="alerta al"><h3>Funcionário inativo desde ' + fd(x.em) + " (" + esc(x.motivo.toLowerCase()) + ')</h3><p>O cadastro e o histórico ficam guardados.' + (c && P.contaAtiva(c) ? " A conta no portal ainda está ativa." : "") + '</p><div class="acoes">' + (c && P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar o acesso agora</a>' : "") + '<button class="bt dc" type="button" data-acao="reativarFunc" data-id="' + f.id + '">Reativar</button></div></div>';
+    if (x) return '<div class="alerta al"><h3>Funcionário inativo desde ' + fd(x.em) + " (" + esc(x.motivo.toLowerCase()) + ')</h3><p>O cadastro e o histórico ficam guardados.' + (c && P.contaAtiva(c) ? " A conta no portal ainda está ativa." : "") + '</p><div class="acoes">' + (c && P.contaAtiva(c) ? DS.botao({ rotulo: "Encerrar o acesso agora", tipo: "perigo", href: "#/config/contas/" + c.id + "/encerrar" }) : "") + '<button class="bt dc" type="button" data-acao="reativarFunc" data-id="' + f.id + '">Reativar</button></div></div>';
     return '<p><a class="bt dc" href="#/funcionarios/' + f.id + '/desativar">Desativar funcionário</a></p>';
   };
   T.desativarFunc = function (f) {

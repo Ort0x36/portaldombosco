@@ -48,7 +48,7 @@ var DS = (function () {
   function botao(o) {
     var cls = "ds-bt ds-bt-" + (o.tipo || "secundario") + (o.grande ? " ds-bt-gr" : "") + (o.largo ? " ds-bt-largo" : "") + (o.classe ? " " + o.classe : "");
     if (o.tipo == "texto") cls = "ds-bt-texto" + (o.classe ? " " + o.classe : "");
-    var icone = o.icone || (o.tipo == "sair" ? "sair" : "");  // "sair": só nas ações que encerram a sessão (texto e contorno vermelhos, fundo transparente)
+    var icone = o.icone || (o.tipo == "sair" ? "sair" : o.tipo == "perigo" ? "trava" : "");  // "perigo": contorno vermelho para ação séria (Encerrar acesso); o vermelho cheio ("perigoso") fica só na confirmação final  // "sair": só nas ações que encerram a sessão (texto e contorno vermelhos, fundo transparente)
     var conteudo = (icone ? ic(icone) : "") + esc(o.rotulo);
     var at = dados(o.dados); if (o.acao) at["data-acao"] = o.acao; if (o.umClique) at["data-um-clique"] = true; if (o.id) at.id = o.id; if (o.rotuloAcessivel) at["aria-label"] = o.rotuloAcessivel;
     if (o.href && !o.desabilitado) return '<a class="' + cls + '" href="' + esc(o.href) + '"' + attrs(at) + ">" + conteudo + "</a>";

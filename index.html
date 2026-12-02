@@ -104,6 +104,10 @@
 /* sair: encerra a sessão. Vermelho no texto e no contorno, fundo transparente (não é o botão de perigo cheio) */
 .ds-bt-sair{background:transparent;color:var(--sair-t);box-shadow:inset 0 0 0 2px var(--sair-t)}
 .ds-bt-sair:hover,.ds-bt-sair:focus-visible{background:var(--sair-f);filter:none}
+/* perigo: ação séria que abre uma confirmação (Encerrar acesso, Excluir). Mesmo vermelho do sair, ícone de cadeado; nunca sublinhado */
+.ds-bt-perigo{background:transparent;color:var(--sair-t);box-shadow:inset 0 0 0 2px var(--sair-t);padding-inline:18px;min-height:44px}
+.ds-bt-perigo:hover,.ds-bt-perigo:focus-visible{background:var(--sair-f);filter:none}
+a.ds-bt,a.ds-bt:hover,a.ds-bt:focus{text-decoration:none}
 .ds-bt-texto{display:inline-flex;align-items:center;gap:6px;min-height:var(--toque);padding:0 2px;background:none;border:0;color:var(--teal-txt);font:700 var(--fs-corpo)/1.2 var(--f-tx);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ds-bt-gr{min-height:var(--alt-bt-gr);font-size:17px;padding:12px 22px}
 .ds-bt-largo{width:100%}
@@ -226,6 +230,7 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
 .ds-tabela th{text-align:left;font:700 var(--fs-min)/1.3 var(--f-tx);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--line)}
 .ds-tabela td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
 .ds-tabela tr[data-href]{cursor:pointer}
+.ds-tabela td.ds-td-p a{display:inline-block;padding:13px 0;margin:-13px 0}
 .ds-tabela tr[data-href]:hover td{background:var(--surface-2)}
 @media (max-width:759px){
  .ds-tabela,.ds-tabela tbody{display:block}
@@ -235,7 +240,6 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
  .ds-tabela td.ds-td-fora{display:none}
  .ds-tabela td.ds-td-p{font-weight:700;font-size:16px;line-height:1.35}
  .ds-tabela tr{position:relative}
- .ds-tabela td.ds-td-p a{display:inline-block;padding:13px 0;margin:-13px 0}
  .ds-tabela td.ds-td-p a:after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}
@@ -385,8 +389,8 @@ main{min-width:0;padding:24px 16px 40px;outline:none}
 .cx>h2,.cx>h3,.cx-h h2,.cx-h h3{margin-bottom:12px}
 .cx-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
 .cx-h>*{margin:0!important;min-width:0}
-.cx-h a{font-weight:700;color:var(--tealD);text-decoration:none;padding:10px 0;display:inline-block}
-.cx-h a:hover{text-decoration:underline}
+.cx-h a:not(.bt):not(.ds-bt){font-weight:700;color:var(--tealD);text-decoration:none;padding:10px 0;display:inline-block}
+.cx-h a:not(.bt):not(.ds-bt):hover{text-decoration:underline}
 .grade{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
 .pilha-cx{display:grid;gap:16px;align-content:start;min-width:0}
 @media (min-width:760px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -458,8 +462,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .tb td{padding:12px;border-bottom:1px solid var(--linha);vertical-align:middle}
 .tb tr.cl{cursor:pointer}
 .tb tr.cl:hover td{background:var(--gelo)}
-.tb td a{color:var(--marinho);font-weight:700;text-decoration:none;display:inline-block;padding:10px 0}
-.tb td a:hover{text-decoration:underline}
+.tb td a:not(.bt):not(.ds-bt){color:var(--marinho);font-weight:700;text-decoration:none;display:inline-block;padding:10px 0}
+.tb td a:not(.bt):not(.ds-bt):hover{text-decoration:underline}
 .tb .num{text-align:right;font-variant-numeric:tabular-nums}
 .pes{display:flex;align-items:center;gap:12px;min-width:0}
 .pes>div{min-width:0}
@@ -911,6 +915,9 @@ input[readonly]{background:var(--nuvem);color:var(--suave)}
 /* regra nova: etiquetas nunca coladas (QUALIDADE.md) */
 .tb td>.st+.st,.tb td>.st+span .st{margin-left:8px}
 .tb td .st{margin-top:2px;margin-bottom:2px}
+/* botão nunca herda o estilo de link do cartão ou da tabela (causa do sublinhado no Encerrar acesso) */
+
+a.bt,a.bt:hover,a.bt:focus,a.ds-bt,a.ds-bt:hover,a.ds-bt:focus{text-decoration:none}
 
 /* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
 .tela-login main,.com-login main{padding:0}
@@ -1295,7 +1302,7 @@ var DS = (function () {
   function botao(o) {
     var cls = "ds-bt ds-bt-" + (o.tipo || "secundario") + (o.grande ? " ds-bt-gr" : "") + (o.largo ? " ds-bt-largo" : "") + (o.classe ? " " + o.classe : "");
     if (o.tipo == "texto") cls = "ds-bt-texto" + (o.classe ? " " + o.classe : "");
-    var icone = o.icone || (o.tipo == "sair" ? "sair" : "");  // "sair": só nas ações que encerram a sessão (texto e contorno vermelhos, fundo transparente)
+    var icone = o.icone || (o.tipo == "sair" ? "sair" : o.tipo == "perigo" ? "trava" : "");  // "perigo": contorno vermelho para ação séria (Encerrar acesso); o vermelho cheio ("perigoso") fica só na confirmação final  // "sair": só nas ações que encerram a sessão (texto e contorno vermelhos, fundo transparente)
     var conteudo = (icone ? ic(icone) : "") + esc(o.rotulo);
     var at = dados(o.dados); if (o.acao) at["data-acao"] = o.acao; if (o.umClique) at["data-um-clique"] = true; if (o.id) at.id = o.id; if (o.rotuloAcessivel) at["aria-label"] = o.rotuloAcessivel;
     if (o.href && !o.desabilitado) return '<a class="' + cls + '" href="' + esc(o.href) + '"' + attrs(at) + ">" + conteudo + "</a>";
@@ -3413,7 +3420,7 @@ var P = (function () {
     var c = P.contas().filter(function (x) { return x.func == f.id; })[0];
     if (!c) return '<section class="cx"><h2>Acesso ao portal</h2><p class="muted">' + esc(f.nome.split(" ")[0]) + " não tem conta no Portal da Equipe.</p></section>";
     var ok = P.contaAtiva(c);
-    return '<section class="cx"><div class="cx-h"><h2>Acesso ao portal</h2>' + (P.perfil == "direcao" && c.papel != "direcao" ? (ok ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "")) : "") + '</div><dl class="dl"><div><dt>Conta</dt><dd>' + esc(c.login) + "</dd></div><div><dt>Papel</dt><dd>" + esc(P.PERFIS[c.papel].nome) + "</dd></div><div><dt>Situação</dt><dd>" + st(P.situacao(c), ok ? (c.status == "Temporária" ? "al" : "ok") : "pe") + "</dd></div><div><dt>Último acesso</dt><dd>" + (c.status == "Desligada" ? "Sessões encerradas" : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11))) + "</dd></div><div><dt>Aparelhos</dt><dd>" + (c.status == "Desligada" ? "Nenhum" : esc(c.aparelhos.join(", "))) + '</dd></div></dl><p class="nota" style="margin-top:10px">Encerrar o acesso de uma pessoa não muda as outras contas do mesmo setor.</p></section>';
+    return '<section class="cx"><div class="cx-h"><h2>Acesso ao portal</h2>' + (P.perfil == "direcao" && c.papel != "direcao" ? (ok ? DS.botao({ rotulo: "Encerrar acesso", tipo: "perigo", href: "#/config/contas/" + c.id + "/encerrar" }) : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "")) : "") + '</div><dl class="dl"><div><dt>Conta</dt><dd>' + esc(c.login) + "</dd></div><div><dt>Papel</dt><dd>" + esc(P.PERFIS[c.papel].nome) + "</dd></div><div><dt>Situação</dt><dd>" + st(P.situacao(c), ok ? (c.status == "Temporária" ? "al" : "ok") : "pe") + "</dd></div><div><dt>Último acesso</dt><dd>" + (c.status == "Desligada" ? "Sessões encerradas" : esc(U.ultimoAcesso(c))) + "</dd></div><div><dt>Aparelhos</dt><dd>" + (c.status == "Desligada" ? "Nenhum" : c.aparelhos.length ? esc(c.aparelhos.join(", ")) : '<span class="muted">Nenhum aparelho conectado ainda</span>') + '</dd></div></dl><p class="nota" style="margin-top:10px">Encerrar o acesso de uma pessoa não muda as outras contas do mesmo setor.</p></section>';
   }
   function atestadoTxt(a) {
     if (!/Atestado/.test(a.tipo)) return '<span class="nota">Não se aplica</span>';
@@ -3426,7 +3433,7 @@ var P = (function () {
     var row = function (a) { var f = P.func(a.func); return { cells: [pes(f.nome, esc(f.cargo)), esc(a.tipo), fd(a.data) + (a.ate != a.data ? " a " + fd(a.ate) : ""), atestadoTxt(a), esc(a.obs || "")] }; };
     var h = ph("Funcionários", "Funcionários", "Ausências e atestados. Pela convenção dos professores, o atestado é abonado se entregue em até 48 horas.") + abasFunc("funcionarios/ausencias") + NAO_SUBST;
     var pd = V.perguntaDesl && P.contaPor(V.perguntaDesl);
-    if (pd && P.contaAtiva(pd)) h += '<div class="alerta al" role="alert"><h3>Encerrar o acesso de ' + esc(pd.nome) + ' agora?</h3><p>' + esc(pd.nome.split(" ")[0]) + ' foi registrada como desligada, mas a conta dela no portal continua ativa. Encerrar agora bloqueia a entrada e passa as pendências para outra pessoa.</p><div class="acoes"><a class="bt pe" href="#/config/contas/' + pd.id + '/encerrar">Encerrar o acesso agora</a><button class="bt dc" type="button" data-acao="deslDepois">Depois</button></div></div>';
+    if (pd && P.contaAtiva(pd)) h += '<div class="alerta al" role="alert"><h3>Encerrar o acesso de ' + esc(pd.nome) + ' agora?</h3><p>' + esc(pd.nome.split(" ")[0]) + ' foi registrada como desligada, mas a conta dela no portal continua ativa. Encerrar agora bloqueia a entrada e passa as pendências para outra pessoa.</p><div class="acoes">' + DS.botao({ rotulo: "Encerrar o acesso agora", tipo: "perigo", href: "#/config/contas/" + pd.id + "/encerrar" }) + '<button class="bt dc" type="button" data-acao="deslDepois">Depois</button></div></div>';
     h += '<section class="cx tbx"><h2 style="margin-bottom:12px">Hoje (' + hoje.length + ")</h2>" + tabela(cols, hoje.map(row), "Ninguém ausente hoje.") + "</section>";
     if (pode) h += '<form class="cx form" data-form="ausencia" style="max-width:860px"><h2>Registrar ausência</h2><div class="campo"><label for="au-f">Funcionário</label>' + sel("func", B.F.map(function (f) { return [f.id, f.nome + " · " + f.cargo]; }), "", "au-f") + '</div><fieldset><legend>Tipo</legend>' + opcs("tipo", ["Atestado médico", "Consulta médica", "Falta justificada", "Falta sem justificativa", "Luto ou casamento", "Desligamento"], "Atestado médico") + '</fieldset><div class="linha2"><div class="campo"><label for="au-d">De</label><input type="date" id="au-d" name="de" value="' + HOJE + '"></div><div class="campo"><label for="au-a">Até</label><input type="date" id="au-a" name="ate" value="' + HOJE + '"></div></div><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" name="entregue" style="width:24px;height:24px;flex:none">Atestado já entregue</label><div class="campo"><label for="au-o">Observação (opcional)</label><input type="text" id="au-o" name="obs" autocomplete="off"></div><p class="nota">Se for professor, as aulas de hoje aparecem em Substituições para alguém cobrir.</p><button class="bt lj gr" type="submit">Registrar ausência</button></form>';
     if (soHoje) h += '<p><a class="lk" href="#/funcionarios/ausencias">Ver também as ausências anteriores</a></p>';
@@ -3831,9 +3838,9 @@ var P = (function () {
     h += '<p class="nota">Cada pessoa tem a própria conta. O setor é o papel da conta: encerrar o acesso de uma pessoa não mexe nas outras contas do mesmo setor.</p>';
     h += '<p class="nota">' + ic("info", "ii") + ' Onde a equipe entra: na versão real, pelo endereço próprio do Portal da Equipe ou pelo app instalado nos aparelhos da escola. O Portal da Equipe não aparece no site público da escola; lá fica só o link do Portal do Aluno e da Família.</p>';
     h += '<section class="cx tbx">' + U.tabela([{ t: "Pessoa", c: "prim" }, { t: "Papel" }, { t: "Situação" }, { t: "Último acesso" }, { t: "Aparelhos" }, { t: "Ação" }], s.contas.map(function (c) {
-      var acao = c.papel == "direcao" ? '<span class="nota">A direção não encerra o próprio acesso</span>' : P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar acesso</a>' : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "");
+      var acao = c.papel == "direcao" ? '<span class="nota">A direção não encerra o próprio acesso</span>' : P.contaAtiva(c) ? DS.botao({ rotulo: "Encerrar acesso", tipo: "perigo", href: "#/config/contas/" + c.id + "/encerrar" }) : (c.status == "Desligada" ? '<button class="bt dc" type="button" data-acao="reativar" data-id="' + c.id + '">Reativar</button>' : "");
       if (U.acaoConvite && U.acaoConvite(c)) acao = U.acaoConvite(c) + " " + acao;
-      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (U.notaConvite ? U.notaConvite(c) : "") + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(fd(c.ultimo) + " às " + c.ultimo.slice(11)), c.status == "Desligada" ? "0" : esc(c.aparelhos.join(", ")), acao] };
+      return { cells: [U.pes(c.nome, esc(c.login)), esc(papelNome(c) + " · " + cargo(c)), chipSit(c) + (U.notaConvite ? U.notaConvite(c) : "") + (c.status == "Temporária" && c.motivo ? '<br><span class="nota">' + esc(c.motivo) + "</span>" : ""), c.status == "Desligada" ? '<span class="nota">Sessões encerradas</span>' : esc(U.ultimoAcesso(c)), c.status == "Desligada" ? "0" : !c.aparelhos.length ? '<span class="muted">Nenhum ainda</span>' : esc(c.aparelhos.join(", ")), acao] };
     })) + "</section>";
     h += '<p class="nota">Conta temporária (professor substituto, estagiário): tem data de fim e se encerra sozinha no dia seguinte.</p>';
     if (U.blocoConvidar) h += U.blocoConvidar();
@@ -3972,6 +3979,11 @@ var P = (function () {
     if (rod && fab) new IntersectionObserver(function (es) { fab.classList.toggle("some", es.some(function (x) { return x.isIntersecting; })); }, { rootMargin: "0px 0px 140px 0px" }).observe(rod);
   }
 
+  // último acesso sem texto solto: quem nunca entrou diz por quê; data faltando vira "Sem registro"
+  U.ultimoAcesso = function (c) {
+    if (!c.ultimo) return c.convite && c.convite.st == "Enviado" ? "Ainda não entrou (convite enviado em " + fd(c.convite.env || c.convite.em) + ")" : "Sem registro";
+    return fd(c.ultimo) + (c.ultimo.length > 11 ? " às " + c.ultimo.slice(11) : "");
+  };
   // ---------- "Precisa de você hoje" ----------
   U.precisaHoje = function () {
     var s = S(), pf = P.perfil, L = [];
@@ -4230,7 +4242,7 @@ var P = (function () {
   T.funcStatus = function (f) {
     if (P.perfil != "direcao") return "";
     var x = (S().funcInativos || {})[f.id], c = P.contas().filter(function (k) { return k.func == f.id; })[0];
-    if (x) return '<div class="alerta al"><h3>Funcionário inativo desde ' + fd(x.em) + " (" + esc(x.motivo.toLowerCase()) + ')</h3><p>O cadastro e o histórico ficam guardados.' + (c && P.contaAtiva(c) ? " A conta no portal ainda está ativa." : "") + '</p><div class="acoes">' + (c && P.contaAtiva(c) ? '<a class="bt pe" href="#/config/contas/' + c.id + '/encerrar">Encerrar o acesso agora</a>' : "") + '<button class="bt dc" type="button" data-acao="reativarFunc" data-id="' + f.id + '">Reativar</button></div></div>';
+    if (x) return '<div class="alerta al"><h3>Funcionário inativo desde ' + fd(x.em) + " (" + esc(x.motivo.toLowerCase()) + ')</h3><p>O cadastro e o histórico ficam guardados.' + (c && P.contaAtiva(c) ? " A conta no portal ainda está ativa." : "") + '</p><div class="acoes">' + (c && P.contaAtiva(c) ? DS.botao({ rotulo: "Encerrar o acesso agora", tipo: "perigo", href: "#/config/contas/" + c.id + "/encerrar" }) : "") + '<button class="bt dc" type="button" data-acao="reativarFunc" data-id="' + f.id + '">Reativar</button></div></div>';
     return '<p><a class="bt dc" href="#/funcionarios/' + f.id + '/desativar">Desativar funcionário</a></p>';
   };
   T.desativarFunc = function (f) {
